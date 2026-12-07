@@ -400,7 +400,7 @@ async function telaVotacao(vid) {
       <div class="row" style="justify-content:flex-start"><div style="width:32px;height:32px;border-radius:10px;background:var(--amar);display:flex;align-items:center;justify-content:center">${ICON.bolt}</div><h2 style="font-size:18px">Em 30 segundos</h2></div>
       ${r && r.resumo ? '' : '<p class="ptxt" style="font-weight:600">O resumo simples deste projeto ainda está sendo preparado. Por enquanto, este é o texto oficial:</p>'}
       <p class="ptxt">${esc(r && r.resumo ? r.resumo : (proj ? proj.ementa : v.descricao))}</p>
-      ${r && r.resumo ? `<span class="ai">${r.revisado ? 'Resumo revisado pela equipe' : (r.leu_texto_completo ? 'Resumo feito por IA a partir do texto completo do projeto, ainda não revisado' : 'Resumo feito por IA a partir da ementa oficial, ainda não revisado')}</span>`
+      ${r && r.resumo ? `<span class="ai">${r.revisado ? 'Resumo revisado pela equipe' : (r.texto_base === 'aprovado' ? 'Resumo feito por IA a partir do texto aprovado, ainda não revisado' : r.leu_texto_completo ? 'Resumo feito por IA a partir do texto original do projeto, ainda não revisado' : 'Resumo feito por IA a partir da ementa oficial, ainda não revisado')}</span>`
         : `<span class="ai">Texto oficial (ementa) da Câmara</span>
            ${proj && proj.ementaDetalhada ? `<p class="ptxt" style="font-size:14px">${esc(proj.ementaDetalhada)}</p>` : ''}
            ${proj && proj.palavras ? `<div class="kw">${proj.palavras.split(/[,;]/).map((k) => k.trim()).filter(Boolean).slice(0, 10).map((k) => `<span>${esc(k)}</span>`).join('')}</div>` : ''}`}

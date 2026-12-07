@@ -217,12 +217,15 @@ def coletar_projeto(pid, recente=True):
     arq = CACHE / "proposicoes" / f"{pid}.json"
     validade = 20 * 3600 if recente else 7 * 86400
     if arq.exists() and (time.time() - arq.stat().st_mtime) < validade:
-        return ler(arq)
+        cache = ler(arq)
+        if cache and "textoAprovado" in cache:
+            return cache
     d = (get(f"/proposicoes/{pid}") or {}).get("dados")
     if not d:
         return ler(arq)
     st = d.get("statusProposicao") or {}
     autores = (get(f"/proposicoes/{pid}/autores") or {}).get("dados", [])
+    aprovado = texto_aprovado(pid)
     tram = (get(f"/proposicoes/{pid}/tramitacoes") or {}).get("dados", [])
     tram.sort(key=lambda t: (t.get("dataHora") or "", t.get("sequencia") or 0))
     proj = {"id": pid, "sigla": d.get("siglaTipo"), "numero": d.get("numero"), "ano": d.get("ano"),
@@ -232,6 +235,7 @@ def coletar_projeto(pid, recente=True):
             "situacao": st.get("descricaoSituacao") or "", "tramitacao": st.get("descricaoTramitacao") or "",
             "despacho": st.get("despacho") or "", "orgaoAtual": st.get("siglaOrgao") or "",
             "regime": st.get("regime") or "", "dataStatus": (st.get("dataHora") or "")[:10],
+            "textoAprovado": aprovado[0], "tipoTextoAprovado": aprovado[1],
             "autores": [{"nome": a.get("nome", ""), "tipo": a.get("tipo", "")} for a in autores[:5]],
             "nAutores": len(autores),
             "historico": [{"data": (t.get("dataHora") or "")[:10], "orgao": t.get("siglaOrgao") or "",
@@ -239,6 +243,33 @@ def coletar_projeto(pid, recente=True):
                           for t in tram[-8:]]}
     gravar(arq, proj)
     return proj
+
+
+# Documentos que trazem o texto que foi de fato votado, do melhor para o pior:
+# redação final, emenda aglutinativa substitutiva, substitutivo adotado, substitutivo.
+PREFERENCIA_TEXTO = ["RDF", "EMA", "SBT-A", "SBT"]
+NOMES_TEXTO = {"RDF": "redação final aprovada", "EMA": "emenda aglutinativa substitutiva (texto que substituiu o original)",
+               "SBT-A": "substitutivo adotado", "SBT": "substitutivo do relator"}
+
+
+def texto_aprovado(pid):
+    """Procura, entre os documentos ligados ao projeto, o texto que foi votado.
+    O texto original muitas vezes muda bastante até a votação (ex.: a PEC do fim da 6x1
+    foi apresentada com 36 horas e aprovada com 40)."""
+    try:
+        rel = (get(f"/proposicoes/{pid}/relacionadas") or {}).get("dados", [])
+    except RuntimeError:
+        return None, None
+    for sigla in PREFERENCIA_TEXTO:
+        docs = sorted((r for r in rel if r.get("siglaTipo") == sigla), key=lambda r: r.get("id", 0), reverse=True)
+        for doc in docs[:2]:
+            try:
+                det = (get(f"/proposicoes/{doc['id']}") or {}).get("dados") or {}
+            except RuntimeError:
+                continue
+            if det.get("urlInteiroTeor"):
+                return det["urlInteiroTeor"], sigla
+    return None, None
 
 
 def etapa_do_projeto(proj):
@@ -372,13 +403,28 @@ def gerar_resumo(proj, votacoes_txt):
         autoria += f" e mais {proj['nAutores'] - 5}"
     texto = PEDIDO_RESUMO.format(autoria=autoria, votacoes=votacoes_txt or "nenhuma", **{
         k: proj.get(k, "") for k in ("sigla", "numero", "ano", "apresentacao", "ementa", "ementaDetalhada", "palavras")})
-    pdf = baixar_pdf(proj.get("texto"))
+    fonte = "aprovado" if proj.get("textoAprovado") else "original"
+    pdf = baixar_pdf(proj.get("textoAprovado")) or None
+    if pdf is None:
+        fonte = "original"
+        pdf = baixar_pdf(proj.get("texto"))
+    nota = ""
+    if fonte == "aprovado":
+        nota = (f"\n\nO documento anexado é a {NOMES_TEXTO.get(proj.get('tipoTextoAprovado'), 'versão votada')}: "
+                  "é o texto que os deputados aprovaram. Descreva ESTE texto, não a proposta original.")
+    else:
+        nota = ("\n\nO documento anexado é o texto ORIGINAL apresentado. Se as votações citarem "
+                  "substitutivo, emenda aglutinativa ou redação final, o texto aprovado pode ser diferente: "
+                  "nesse caso não afirme números ou prazos do original como se fossem os aprovados, e diga que "
+                  "o texto foi modificado durante a votação.")
     modelo = os.environ.get("MODELO_RESUMO", "claude-sonnet-5-5")
     tentativas = [True, False] if pdf else [False]
     for com_pdf in tentativas:
         conteudo = ([{"type": "document", "source": {"type": "base64", "media_type": "application/pdf",
                                                      "data": base64.b64encode(pdf).decode()}}] if com_pdf else [])
-        conteudo.append({"type": "text", "text": texto})
+        conteudo.append({"type": "text", "text": texto + (nota if com_pdf else
+                         "\n\nVocê só tem a ementa e os dados acima, não o texto. Se as votações citarem substitutivo "
+                         "ou emenda aglutinativa, diga que o texto foi modificado durante a votação.")})
         try:
             js = chamar_claude(conteudo, modelo)
             return {"titulo": str(js.get("titulo", ""))[:90], "resumo": js.get("resumo", ""),
@@ -386,7 +432,7 @@ def gerar_resumo(proj, votacoes_txt):
                     "quem_afeta": js.get("quem_afeta", ""), "a_favor": js.get("a_favor", ""),
                     "contra": js.get("contra", ""), "leu_texto_completo": com_pdf,
                     "apelidos": [str(x) for x in js.get("apelidos", [])][:4],
-                    "revisado": False, "fonte": "ia", "versao": 2}
+                    "revisado": False, "fonte": "ia", "versao": 3, "texto_base": fonte if com_pdf else "ementa"}
         except Exception as e:  # um resumo que falha não deve parar a coleta
             log(f"  resumo falhou para {proj['id']} ({'com' if com_pdf else 'sem'} texto completo): {e}")
     return None
@@ -398,7 +444,8 @@ def resumo_do_projeto(proj, votacoes_txt, orcamento):
     de uma versão antiga (sem contexto) são refeitos."""
     arq = RESUMOS / f"{proj['id']}.json"
     r = ler(arq)
-    if r and (r.get("revisado") or r.get("versao", 1) >= 2):
+    if r and (r.get("revisado") or r.get("versao", 1) >= 3
+              or (r.get("versao") == 2 and not proj.get("textoAprovado"))):
         return r
     if orcamento[0] > 0 and os.environ.get("ANTHROPIC_API_KEY"):
         orcamento[0] -= 1

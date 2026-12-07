@@ -138,6 +138,12 @@ class H(BaseHTTPRequestHandler):
             return self.responder(200, {"dados": VOTOS.get(partes[2], []), "links": []})
         if len(partes) == 3 and partes[1] == "votacoes" and partes[2] in DETALHES:
             return self.responder(200, {"dados": DETALHES[partes[2]], "links": []})
+        if len(partes) == 4 and partes[1] == "proposicoes" and partes[3] == "relacionadas":
+            pid = int(partes[2])
+            return self.responder(200, {"dados": [{"id": 9000000 + pid % 1000, "siglaTipo": "RDF", "numero": 1, "ano": 2026, "ementa": "Redação Final"},
+                                                  {"id": 8000000 + pid % 1000, "siglaTipo": "REQ", "numero": 2, "ano": 2026, "ementa": "Requerimento"}], "links": []})
+        if len(partes) == 3 and partes[1] == "proposicoes" and int(partes[2]) >= 9000000:
+            return self.responder(200, {"dados": {"id": int(partes[2]), "siglaTipo": "RDF", "urlInteiroTeor": f"{BASE}/texto/{partes[2]}.pdf"}, "links": []})
         if len(partes) == 4 and partes[1] == "proposicoes" and partes[3] == "temas":
             return self.responder(200, {"dados": [{"codTema": 1, "tema": t, "relevancia": 0} for t in TEMAS_PROP.get(int(partes[2]), [])], "links": []})
         if len(partes) == 4 and partes[1] == "proposicoes" and partes[3] == "autores":
