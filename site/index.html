@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Olho no Congresso</title>
+<meta name="description" content="Veja como cada deputado votou em cada projeto, em linguagem simples.">
+<meta name="theme-color" content="#13254A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 38 20 20 38 2 20Z' fill='%23FFDF00'/%3E%3Ccircle cx='20' cy='20' r='9.5' fill='%230B1A38'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE cívico, claro e direto · IDEA um app de celular, painel de placar · PICTURE o placar Sim/Não
+   COLOUR azul-marinho, amarelo da bandeira, verde=Sim, laranja=Não · TYPE Space Grotesk + Inter · LAYOUT coluna única de app */
+:root{color-scheme:light;--navy:#13254A;--navy2:#0B1A38;--sub:#B9C6E0;--bg:#F3F5F9;--ink:#0B1526;--ink2:#3D4A63;--mute:#5B6880;--line:#E3E8F0;--amar:#FFDF00;--sim:#0E9F6E;--simT:#087A50;--simBg:#D6F3E6;--nao:#E8590C;--naoT:#B23A08;--naoBg:#FFE4D3;--abs:#6366F1;--absBg:#E6E9FF;--aus:#C5CCD8;--link:#2453B8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amar);outline-offset:2px}
+.h{font-family:'Space Grotesk',Inter,sans-serif}
+h1,h2{margin:0;font-family:'Space Grotesk',Inter,sans-serif;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:96px;position:relative}
+.top{background:var(--navy);color:#fff;padding:20px 20px 26px;border-radius:0 0 28px 28px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
+.top>*{position:relative}
+.top .lz{position:absolute;transform:rotate(45deg);pointer-events:none;border:2px solid rgba(255,223,0,.28)}
+.top .lz.a{right:-150px;top:-60px;width:280px;height:280px}
+.top .lz.b{right:-110px;top:-20px;width:200px;height:200px;border-color:rgba(255,223,0,.14)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;line-height:1.1}
+.ib{width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;flex:none}
+.btnA{height:44px;padding:0 18px;border-radius:14px;border:0;background:var(--amar);color:var(--navy);font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.btnA.on{background:rgba(255,255,255,.14);color:#fff}
+.sub{color:var(--sub);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:rgba(255,255,255,.1);border-radius:14px;padding:12px}
+.stats b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;line-height:1.2}
+.stats span{font-size:12px;color:var(--sub)}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:0 16px;height:52px;color:var(--ink)}
+.search input{border:0;outline:0;flex:1;font-size:16px;background:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.body{padding:22px 20px;display:flex;flex-direction:column;gap:26px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec>.row h2{font-size:20px}
+.more{font-size:14px;font-weight:600;color:var(--link);background:none;border:0;cursor:pointer;padding:8px 0}
+.card{background:#fff;border-radius:20px;border:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#E3E8F0;border-radius:14px;padding:4px}
+.seg button{height:44px;border:0;border-radius:11px;background:transparent;font-weight:600;font-size:15px;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,21,38,.12)}
+.seg small{font-weight:500;font-size:11px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;background:#fff;color:#24304A;border:1px solid #D5DCE7}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;white-space:nowrap;flex:none}
+.t-S{background:var(--simBg);color:#05543A}.t-N{background:var(--naoBg);color:#8A2C05}.t-A,.t-O{background:var(--absBg);color:#3730A3}.t-X,.t-P{background:#EEF1F6;color:var(--ink2)}
+.t-ok{background:var(--simBg);color:#05543A}.t-no{background:var(--naoBg);color:#8A2C05}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px;background:#EEF1F6}
+.bar i{display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.pc{padding:16px;display:flex;flex-direction:column;gap:10px}
+.pc .tt{font-size:18px;font-weight:700;line-height:1.25}
+.pc p{margin:0;font-size:14px;color:var(--ink2);line-height:1.45}
+.meta{font-size:12px;color:var(--mute)}
+.av{flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Space Grotesk',Inter,sans-serif;overflow:hidden;background:#DCE6FB;color:var(--navy)}
+.av img{width:100%;height:100%;object-fit:cover}
+.reps{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.rep{flex:0 0 112px;scroll-snap-align:start;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.rep .n{font-size:13px;font-weight:600;line-height:1.2}
+.list{padding:4px 16px}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEF1F6}
+.li:last-child{border-bottom:0}
+.li .n{font-size:14px;font-weight:600}
+.sel{height:44px;border-radius:12px;border:1px solid #D5DCE7;padding:0 12px;font-size:16px;background:#fff;color:var(--ink);width:100%}
+.filters{display:flex;gap:8px}
+.filters label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--ink2)}
+.input{height:44px;border-radius:12px;border:1px solid #D5DCE7;padding:0 12px;font-size:16px;background:#fff;width:100%}
+.note{font-size:12px;line-height:1.5;color:var(--mute);text-align:center}
+.box{padding:18px;display:flex;flex-direction:column;gap:12px}
+.ai{font-size:11px;font-weight:600;color:var(--mute);background:#F3F5F9;border-radius:999px;padding:4px 10px;align-self:flex-start}
+.steps{margin:0;padding:6px 16px;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EEF1F6;font-size:14px;line-height:1.5;color:#24304A;counter-increment:s}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:#DCE6FB;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-family:'Space Grotesk',Inter,sans-serif}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two .card{padding:14px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.4}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.score div{border-radius:14px;padding:12px 4px}
+.score b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;line-height:1.2}
+.score span{font-size:12px;font-weight:600}
+.dark{background:var(--navy);color:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.empty{padding:28px 18px;text-align:center;color:var(--ink2);font-size:15px}
+.rank{flex:none;width:30px;text-align:center;font-weight:700;font-size:16px;color:#8792A8}
+.meter{height:6px;border-radius:99px;background:#EEF1F6;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px}
+nav.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav.nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;color:var(--mute);font-size:11px;font-weight:600}
+nav.nav a[aria-current=page]{color:var(--navy);font-weight:700}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--navy2);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;display:none}
+.results{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;color:var(--ink)}
+.results a{padding:12px 16px;border-top:1px solid #EEF1F6;font-size:14px}
+.results a:first-child{border-top:0}
+</style>
+
+<div class="app" id="app"><div class="top"><div class="brand">De Olho no Congresso</div><div class="sub">Carregando dados…</div></div></div>
+
+<nav class="nav" aria-label="Principal"><div>
+  <a href="#inicio" data-r="inicio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Início</a>
+  <a href="#ranking" data-r="ranking"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-6"/></svg>Deputados</a>
+  <a href="#projetos" data-r="projetos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Votações</a>
+  <a href="#seguindo" data-r="seguindo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>Seguindo</a>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const app = $('#app');
+const DADOS = 'dados/';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('doc.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('doc.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const cache = {};
+async function json(path) {
+  if (!(path in cache)) cache[path] = fetch(DADOS + path).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  return cache[path];
+}
+
+const VOTO = { S: 'Sim', N: 'Não', A: 'Abstenção', O: 'Obstrução', P: 'Presidia', X: 'Ausente' };
+const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
+const fmtData = (d) => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+const fmtCurta = (d) => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
+const iniciais = (n) => n.split(/\s+/).filter(Boolean).map((p) => p[0]).filter((c) => /[A-ZÀ-Ú]/i.test(c)).slice(0, 2).join('').toUpperCase();
+const CORES = [['#DCE6FB', '#13254A'], ['#FDE7C8', '#7A3E00'], ['#D6F3E6', '#05543A'], ['#E6E9FF', '#3730A3'], ['#FFE4D3', '#8A2C05'], ['#EEF1F6', '#24304A']];
+function avatar(d, size) {
+  const [bg, fg] = CORES[Math.abs(d.id) % CORES.length];
+  const ini = esc(iniciais(d.nome || '?'));
+  const img = d.foto ? `<img src="${esc(d.foto)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  return `<div class="av" style="width:${size}px;height:${size}px;font-size:${Math.round(size / 3)}px;background:${bg};color:${fg};position:relative"><span>${ini}</span>${img ? `<span style="position:absolute;inset:0">${img}</span>` : ''}</div>`;
+}
+const ICON = {
+  back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+  share: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  search: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6880" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  ok: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  no: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  bolt: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13254A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9Z"/></svg>',
+  mail: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  logo: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 38 20 20 38 2 20Z" fill="#FFDF00"/><circle cx="20" cy="20" r="9.5" fill="#0B1A38"/><path d="M11.5 18.5c5-2.6 11.6-2.2 17 1.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const LOSANGOS = '<div class="lz a" aria-hidden="true"></div><div class="lz b" aria-hidden="true"></div>';
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => (t.style.display = 'none'), 2200); }
+async function copiar(texto, msg) { try { await navigator.clipboard.writeText(texto); toast(msg); } catch (e) { toast('Não deu para copiar aqui.'); } }
+
+function resultado(v) {
+  if (v.aprovacao === 1) return `<span class="tag t-ok">${ICON.ok}${v.tipo === 'requerimento' ? 'Requerimento aprovado' : 'Aprovado'}</span>`;
+  if (v.aprovacao === 0) return `<span class="tag t-no">${ICON.no}${v.tipo === 'requerimento' ? 'Requerimento rejeitado' : 'Rejeitado'}</span>`;
+  return '<span class="tag t-X">Votado</span>';
+}
+function placarBar(v, h = 8) {
+  const p = v.placar;
+  return `<div class="bar" style="height:${h}px"><i style="flex:${p.S};background:var(--sim)"></i><i style="flex:${p.N};background:var(--nao)"></i><i style="flex:${p.A + p.O};background:var(--abs)"></i><i style="flex:${v.ausentes};background:var(--aus)"></i></div>`;
+}
+const TIPO_TXT = { principal: 'Votação do texto', destaque: 'Votação de destaque/emenda', requerimento: 'Votação de requerimento' };
+
+// --------------------------------------------------------------- dados base
+let D = null;
+async function base() {
+  if (D) return D;
+  const [meta, deps, vots, projs] = await Promise.all([json('meta.json'), json('deputados.json'), json('votacoes.json'), json('projetos.json')]);
+  const porId = new Map(deps.map((d) => [d.id, d]));
+  const votPorId = new Map(vots.map((v) => [v.id, v]));
+  D = { meta, deps, vots, projs, porId, votPorId };
+  return D;
+}
+const tituloVot = (v) => { const p = D.projs[v.prop]; return (p && (p.titulo || p.ementa)) || v.descricao; };
+const nomeProj = (v) => { const p = D.projs[v.prop]; return p ? p.nome : 'Votação'; };
+
+function cardVotacao(v) {
+  const p = D.projs[v.prop];
+  const sub = p && p.titulo ? p.ementa : '';
+  return `<a class="card pc" href="#votacao-${esc(v.id)}">
+    <div class="row">${resultado(v)}<span class="meta">${esc(nomeProj(v))} · ${fmtCurta(v.data)}</span></div>
+    <div class="tt h">${esc(tituloVot(v))}</div>
+    ${sub ? `<p>${esc(sub)}</p>` : ''}
+    ${placarBar(v)}
+    <div class="legend"><span><b style="color:var(--simT)">${v.placar.S}</b> sim</span><span><b style="color:var(--naoT)">${v.placar.N}</b> não</span><span><b>${v.ausentes}</b> ausentes</span></div>
+  </a>`;
+}
+function linhaDep(d, direita) {
+  return `<a class="li" href="#deputado-${d.id}">${avatar(d, 40)}<div style="flex:1"><div class="n">${esc(d.nome)}</div><div class="meta">${esc(d.partido)} · ${esc(d.uf)}</div></div>${direita}</a>`;
+}
+
+// --------------------------------------------------------------- telas
+async function telaInicio() {
+  const { meta, deps, vots } = D;
+  const uf = store.get('uf', '');
+  const principais = vots.filter((v) => v.tipo === 'principal');
+  const ult = vots.length ? vots[0].data : null;
+  const desde = ult ? new Date(new Date(ult + 'T12:00:00') - 30 * 864e5).toISOString().slice(0, 10) : '';
+  const mes = principais.filter((v) => v.data >= desde);
+  const reps = uf ? deps.filter((d) => d.uf === uf).sort((a, b) => a.nome.localeCompare(b.nome)) : [];
+  app.innerHTML = `
+  <header class="top">${LOSANGOS}
+    <div class="row"><div class="brand h">${ICON.logo}<span>De Olho no<br>Congresso</span></div><span class="sub" style="font-size:12px;text-align:right">Atualizado<br>${esc(meta.atualizado)}</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><div class="sub">Câmara dos Deputados, últimos 30 dias</div>
+      <h1 style="font-size:30px;line-height:1.12">Saiba como votou quem você elegeu.</h1></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <label class="search"><span class="sr">Buscar</span>${ICON.search}<input id="q" type="search" placeholder="Buscar deputado ou projeto" autocomplete="off"></label>
+      <div class="results" id="res" hidden></div>
+    </div>
+    <div class="stats">
+      <div><b>${mes.length}</b><span>votações de texto</span></div>
+      <div><b style="color:#6EE7B7">${mes.filter((v) => v.aprovacao === 1).length}</b><span>aprovados</span></div>
+      <div><b style="color:#FDBA8C">${mes.filter((v) => v.aprovacao === 0).length}</b><span>rejeitados</span></div>
+    </div>
+  </header>
+  <div class="body">
+    <div class="seg" role="group" aria-label="Casa legislativa"><button aria-pressed="true">Câmara</button><button aria-pressed="false" id="senado">Senado <small>em breve</small></button></div>
+    <section class="sec">
+      <div class="row"><h2>Seus representantes</h2><a class="more" href="#ranking">Ver todos</a></div>
+      <div class="filters"><label>Seu estado<select class="sel" id="uf"><option value="">Escolha o estado</option>${UFS.map((u) => `<option ${u === uf ? 'selected' : ''}>${u}</option>`).join('')}</select></label></div>
+      ${uf ? `<div class="reps">${reps.map((d) => `<a class="card rep" href="#deputado-${d.id}">${avatar(d, 56)}<div class="n">${esc(d.nome)}</div><div class="meta">${esc(d.partido)}</div><div style="font-size:11px;font-weight:700;color:${d.presenca >= 80 ? 'var(--simT)' : 'var(--naoT)'}">${d.presenca ?? '–'}% presença</div></a>`).join('') || '<div class="card empty">Nenhum deputado deste estado nos dados.</div>'}</div>`
+        : '<div class="card empty">Escolha seu estado para ver os deputados que representam você.</div>'}
+    </section>
+    <section class="sec">
+      <div class="row"><h2>Votados recentemente</h2><a class="more" href="#projetos">Ver todos</a></div>
+      ${principais.slice(0, 8).map(cardVotacao).join('') || '<div class="card empty">Ainda não há votações nos dados.</div>'}
+    </section>
+    <p class="note">Dados oficiais da API de Dados Abertos da Câmara dos Deputados.<br>Só aparecem as votações nominais, em que o voto de cada deputado fica registrado.</p>
+  </div>`;
+  $('#uf').onchange = (e) => { store.set('uf', e.target.value); telaInicio(); };
+  $('#senado').onclick = () => toast('O Senado entra na próxima versão.');
+  const q = $('#q'), res = $('#res');
+  q.oninput = () => {
+    const t = q.value.trim().toLowerCase();
+    if (t.length < 2) { res.hidden = true; return; }
+    const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const tn = norm(t);
+    const ds = deps.filter((d) => norm(d.nome).includes(tn)).slice(0, 5);
+    const ps = Object.values(D.projs).filter((p) => norm(p.nome + ' ' + p.titulo + ' ' + p.ementa).includes(tn)).slice(0, 5);
+    const ultimaVot = (pid) => D.vots.find((v) => v.prop === pid && v.tipo === 'principal') || D.vots.find((v) => v.prop === pid);
+    res.innerHTML = ds.map((d) => `<a href="#deputado-${d.id}"><b>${esc(d.nome)}</b> · ${esc(d.partido)}-${esc(d.uf)}</a>`).join('') +
+      ps.map((p) => { const v = ultimaVot(p.id); return v ? `<a href="#votacao-${esc(v.id)}"><b>${esc(p.nome)}</b> · ${esc(p.titulo || p.ementa).slice(0, 80)}</a>` : ''; }).join('') ||
+      '<a href="#inicio">Nada encontrado.</a>';
+    res.hidden = false;
+  };
+}
+
+async function telaVotacao(vid) {
+  const v = D.votPorId.get(vid);
+  if (!v) return naoAchou();
+  const [vf, proj] = await Promise.all([json(`votacao/${vid}.json`), v.prop ? json(`projeto/${v.prop}.json`).catch(() => null) : null]);
+  const r = proj && proj.resumo;
+  const uf = store.get('uf', '');
+  const linhas = vf.votos.map(([id, c]) => ({ id, c })).concat(vf.ausentes.map((id) => ({ id, c: 'X' })));
+  const pessoas = await json('pessoas.json');
+  const pessoa = (id) => D.porId.get(id) || { id, nome: (pessoas[id] || ['?'])[0], partido: (pessoas[id] || [])[1] || '', uf: (pessoas[id] || [])[2] || '' };
+  const outras = proj ? proj.votacoes.filter((x) => x !== vid).map((x) => D.votPorId.get(x)).filter(Boolean).reverse() : [];
+  let filtro = 'todos', busca = '', limite = 60;
+  app.innerHTML = `
+  <header class="top">${LOSANGOS}
+    <div class="row"><a class="ib" href="#inicio" aria-label="Voltar">${ICON.back}</a><button class="ib" id="share" aria-label="Copiar link">${ICON.share}</button></div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${resultado(v)}<span class="sub" style="font-size:12px">${esc(nomeProj(v))} · ${fmtData(v.data)}</span></div>
+    <h1 style="font-size:27px;line-height:1.15">${esc(tituloVot(v))}</h1>
+    <div class="sub" style="font-size:13px">${esc(TIPO_TXT[v.tipo])}: ${esc(v.descricao)}</div>
+  </header>
+  <div class="body">
+    <div class="card box" style="border:2px solid var(--amar)">
+      <div class="row" style="justify-content:flex-start"><div style="width:32px;height:32px;border-radius:10px;background:var(--amar);display:flex;align-items:center;justify-content:center">${ICON.bolt}</div><h2 style="font-size:18px">Em 30 segundos</h2></div>
+      <p style="margin:0;font-size:15px;line-height:1.55;color:#24304A">${esc(r ? r.resumo : (proj ? proj.ementa : v.descricao))}</p>
+      ${r ? `<span class="ai">${r.revisado ? 'Resumo revisado pela equipe' : 'Resumo feito por IA a partir da ementa oficial, ainda não revisado'}</span>` : `<span class="ai">Texto oficial (ementa)</span>`}
+    </div>
+    ${r && r.muda && r.muda.length ? `<section class="sec"><h2 style="font-size:20px">O que muda na prática</h2><ol class="steps card">${r.muda.map((m) => `<li><span>${esc(m)}</span></li>`).join('')}</ol></section>` : ''}
+    ${r && (r.a_favor || r.contra) ? `<div class="two"><div class="card"><div class="lab" style="color:var(--simT)">Quem defende diz</div>${esc(r.a_favor)}</div><div class="card"><div class="lab" style="color:var(--naoT)">Quem critica diz</div>${esc(r.contra)}</div></div>` : ''}
+    <section class="card box">
+      <h2 style="font-size:20px">Placar da votação</h2>
+      <div class="score">
+        <div style="background:#E6F7F0"><b style="color:var(--simT)">${v.placar.S}</b><span style="color:#05543A">Sim</span></div>
+        <div style="background:#FFEEE5"><b style="color:var(--naoT)">${v.placar.N}</b><span style="color:#8A2C05">Não</span></div>
+        <div style="background:#EEF1F6"><b style="color:var(--ink2)">${v.ausentes}</b><span style="color:var(--ink2)">Ausentes</span></div>
+      </div>
+      ${placarBar(v, 10)}
+      ${v.placar.A + v.placar.O ? `<div class="meta">Também houve ${[v.placar.A ? v.placar.A + (v.placar.A === 1 ? ' abstenção' : ' abstenções') : '', v.placar.O ? v.placar.O + (v.placar.O === 1 ? ' obstrução' : ' obstruções') : ''].filter(Boolean).join(' e ')}.</div>` : ''}
+    </section>
+    <section class="sec">
+      <h2 style="font-size:20px">Como votou cada deputado</h2>
+      <div class="chips" role="group" aria-label="Filtrar votos" id="fv"></div>
+      <input class="input" id="bn" type="search" placeholder="Buscar pelo nome" aria-label="Buscar deputado pelo nome">
+      <div class="card list" id="lv"></div>
+    </section>
+    ${outras.length ? `<section class="sec"><h2 style="font-size:20px">Outras votações deste projeto</h2><div class="card list">${outras.map((o) => `<a class="li" href="#votacao-${esc(o.id)}"><div style="flex:1"><div class="n">${esc(o.descricao)}</div><div class="meta">${fmtData(o.data)} · ${o.placar.S} sim, ${o.placar.N} não</div></div>${resultado(o)}</a>`).join('')}</div></section>` : ''}
+    ${proj ? `<div class="card box"><div class="lab" style="color:var(--ink2)">Situação atual</div><div style="font-size:15px">${esc(proj.situacao || 'Sem informação')}</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600">${proj.texto ? `<a style="color:var(--link)" href="${esc(proj.texto)}" target="_blank" rel="noopener">Ler o texto original</a>` : ''}<a style="color:var(--link)" href="https://www.camara.leg.br/propostas-legislativas/${esc(proj.id)}" target="_blank" rel="noopener">Ver na Câmara</a></div></div>` : ''}
+  </div>`;
+  $('#share').onclick = () => copiar(location.href, 'Link copiado!');
+  const filtros = [['todos', 'Todos'], ['S', 'Sim'], ['N', 'Não'], ['AO', 'Abstenção/Obstrução'], ['X', 'Ausentes']].concat(uf ? [['uf', 'Meu estado (' + uf + ')']] : []);
+  const desenhar = () => {
+    $('#fv').innerHTML = filtros.map(([id, l]) => `<button data-f="${id}" aria-pressed="${filtro === id}">${esc(l)}</button>`).join('');
+    const bn = busca.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const lista = linhas.map((x) => ({ ...x, d: pessoa(x.id) }))
+      .filter((x) => filtro === 'todos' || (filtro === 'uf' ? x.d.uf === uf : filtro.includes(x.c)))
+      .filter((x) => !bn || x.d.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(bn))
+      .sort((a, b) => a.d.nome.localeCompare(b.d.nome));
+    $('#lv').innerHTML = lista.slice(0, limite).map((x) => linhaDep(x.d, `<span class="tag t-${x.c}">${VOTO[x.c]}</span>`)).join('') +
+      (lista.length > limite ? `<button class="more" id="mais" style="width:100%">Mostrar mais (${lista.length - limite})</button>` : '') +
+      (lista.length ? '' : '<div class="empty">Ninguém neste filtro.</div>');
+    const m = $('#mais'); if (m) m.onclick = () => { limite += 100; desenhar(); };
+  };
+  $('#fv').onclick = (e) => { const b = e.target.closest('button'); if (b) { filtro = b.dataset.f; limite = 60; desenhar(); } };
+  $('#bn').oninput = (e) => { busca = e.target.value.trim(); desenhar(); };
+  desenhar();
+}
+
+async function telaDeputado(id) {
+  const d = D.porId.get(id);
+  if (!d) return naoAchou();
+  const df = await json(`deputado/${id}.json`);
+  const seg = store.get('seguindo', []);
+  const sigo = seg.includes(id);
+  const t = d.total || 1;
+  let aba = 'principal', limite = 30;
+  app.innerHTML = `
+  <header class="top">${LOSANGOS}
+    <div class="row"><a class="ib" href="#ranking" aria-label="Voltar">${ICON.back}</a><button class="btnA ${sigo ? 'on' : ''}" id="seg">${sigo ? 'Seguindo' : '+ Seguir'}</button></div>
+    <div style="display:flex;align-items:center;gap:16px">${avatar(d, 76)}
+      <div style="display:flex;flex-direction:column;gap:4px"><h1 style="font-size:26px;line-height:1.1">${esc(d.nome)}</h1><div class="sub">Deputado(a) federal · ${esc(d.partido)} · ${esc(d.uf)}</div></div></div>
+    <div class="stats">
+      <div><b style="color:${d.presenca >= 80 ? '#6EE7B7' : '#FDBA8C'}">${d.presenca ?? '–'}%</b><span>presença</span></div>
+      <div><b>${d.total}</b><span>votações</span></div>
+      <div><b>${d.partidario ?? '–'}${d.partidario != null ? '%' : ''}</b><span>igual ao partido</span></div>
+    </div>
+  </header>
+  <div class="body">
+    <section class="card box">
+      <h2 style="font-size:18px">Como costuma votar</h2>
+      <div class="bar" style="height:14px"><i style="flex:${d.sim};background:var(--sim)"></i><i style="flex:${d.nao};background:var(--nao)"></i><i style="flex:${d.abst + d.obstr};background:var(--abs)"></i><i style="flex:${d.aus};background:var(--aus)"></i></div>
+      <div class="two" style="gap:8px 12px;font-size:13px">
+        <div>Sim · <b>${Math.round(100 * d.sim / t)}%</b></div><div>Não · <b>${Math.round(100 * d.nao / t)}%</b></div>
+        <div>Abstenção/obstrução · <b>${Math.round(100 * (d.abst + d.obstr) / t)}%</b></div><div>Ausente · <b>${Math.round(100 * d.aus / t)}%</b></div>
+      </div>
+      <div class="meta">${d.total} votações nominais do Plenário desde que assumiu (o app tem dados desde ${fmtData(D.meta.inicio)}). "Igual ao partido" compara o voto Sim/Não com o da maioria do partido.</div>
+    </section>
+    <section class="sec">
+      <h2 style="font-size:20px">Como votou</h2>
+      <div class="seg" role="group" aria-label="Quais votações"><button data-a="principal" aria-pressed="true">Textos principais</button><button data-a="todas" aria-pressed="false">Todas</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px" id="lv"></div>
+    </section>
+    <div class="dark">
+      <div class="h" style="font-size:18px;font-weight:700">Concorda ou discorda de um voto?</div>
+      <div style="font-size:14px;line-height:1.45;color:var(--sub)">Fale direto com o gabinete pelo e-mail oficial:</div>
+      <div style="font-weight:700;overflow-wrap:anywhere">${esc(d.email || 'e-mail não informado')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${d.email ? `<button class="btnA" id="copia">${ICON.mail}Copiar e-mail</button>` : ''}
+        <a class="btnA on" href="https://www.camara.leg.br/deputados/${d.id}" target="_blank" rel="noopener">Página oficial</a>
+      </div>
+    </div>
+  </div>`;
+  $('#seg').onclick = () => {
+    const s = store.get('seguindo', []);
+    store.set('seguindo', s.includes(id) ? s.filter((x) => x !== id) : s.concat(id));
+    toast(s.includes(id) ? 'Deixou de seguir.' : 'Seguindo! Veja na aba Seguindo.');
+    telaDeputado(id);
+  };
+  const c = $('#copia'); if (c) c.onclick = () => copiar(d.email, 'E-mail copiado!');
+  const desenhar = () => {
+    document.querySelectorAll('[data-a]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.a === aba));
+    const lista = df.votos.map(([vid, cod]) => ({ v: D.votPorId.get(vid), cod })).filter((x) => x.v && (aba === 'todas' || x.v.tipo === 'principal'));
+    $('#lv').innerHTML = lista.slice(0, limite).map(({ v, cod }) => `<a class="card pc" href="#votacao-${esc(v.id)}" style="gap:8px">
+      <div class="row"><span class="meta">${esc(nomeProj(v))} · ${fmtData(v.data)}</span><span class="tag t-${cod}">${cod === 'X' ? 'Ausente' : 'Votou ' + VOTO[cod]}</span></div>
+      <div class="h" style="font-size:16px;font-weight:700;line-height:1.3">${esc(tituloVot(v))}</div>
+      <div style="font-size:12px;font-weight:600;color:${v.aprovacao === 1 ? 'var(--simT)' : v.aprovacao === 0 ? 'var(--naoT)' : 'var(--mute)'}">${v.aprovacao === 1 ? 'Aprovado' : v.aprovacao === 0 ? 'Rejeitado' : ''}${v.tipo !== 'principal' ? ' · ' + esc(TIPO_TXT[v.tipo]) : ''}</div></a>`).join('') +
+      (lista.length > limite ? `<button class="more" id="mais">Mostrar mais (${lista.length - limite})</button>` : '') +
+      (lista.length ? '' : '<div class="card empty">Sem votações neste filtro.</div>');
+    const m = $('#mais'); if (m) m.onclick = () => { limite += 30; desenhar(); };
+  };
+  document.querySelectorAll('[data-a]').forEach((b) => (b.onclick = () => { aba = b.dataset.a; limite = 30; desenhar(); }));
+  desenhar();
+}
+
+async function telaRanking() {
+  const { deps } = D;
+  let ord = store.get('ord', 'pres'), uf = store.get('fuf', ''), pt = '', busca = '';
+  const partidos = [...new Set(deps.map((d) => d.partido))].sort();
+  app.innerHTML = `
+  <header class="top">${LOSANGOS}
+    <h1 style="font-size:28px;line-height:1.15">Quem mais aparece para votar?</h1>
+    <div class="sub" style="margin-top:-8px">${deps.length} deputados em exercício</div>
+    <div class="filters">
+      <label style="color:var(--sub)">Estado<select class="sel" id="fuf" style="border:0"><option value="">Todos</option>${UFS.map((u) => `<option ${u === uf ? 'selected' : ''}>${u}</option>`).join('')}</select></label>
+      <label style="color:var(--sub)">Partido<select class="sel" id="fpt" style="border:0"><option value="">Todos</option>${partidos.map((p) => `<option>${esc(p)}</option>`).join('')}</select></label>
+    </div>
+  </header>
+  <div class="body">
+    <input class="input" id="bn" type="search" placeholder="Buscar pelo nome" aria-label="Buscar deputado pelo nome">
+    <div class="chips" role="group" aria-label="Ordenar por" id="ord"></div>
+    <div style="display:flex;flex-direction:column;gap:10px" id="lr"></div>
+    <p class="note">Presença = votações nominais do Plenário em que registrou voto, desde que assumiu. Faltas justificadas (licença, missão oficial) ainda contam como ausência.</p>
+  </div>`;
+  const ORD = [['pres', 'Mais presentes'], ['falta', 'Mais faltas'], ['nome', 'Nome']];
+  const desenhar = () => {
+    $('#ord').innerHTML = ORD.map(([id, l]) => `<button data-o="${id}" aria-pressed="${ord === id}">${l}</button>`).join('');
+    const bn = busca.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    let l = deps.filter((d) => (!uf || d.uf === uf) && (!pt || d.partido === pt) && (!bn || d.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(bn)));
+    l = l.slice().sort(ord === 'nome' ? (a, b) => a.nome.localeCompare(b.nome) : ord === 'falta' ? (a, b) => (a.presenca ?? 101) - (b.presenca ?? 101) : (a, b) => (b.presenca ?? -1) - (a.presenca ?? -1));
+    $('#lr').innerHTML = l.map((d, i) => `<a class="card" href="#deputado-${d.id}" style="padding:12px 14px;display:flex;align-items:center;gap:12px">
+      <div class="rank h" style="${i < 3 && ord !== 'nome' ? 'color:var(--navy)' : ''}">${ord === 'nome' ? '' : i + 1}</div>${avatar(d, 44)}
+      <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+        <div class="row"><div style="font-size:14px;font-weight:600">${esc(d.nome)}</div><div class="h" style="font-size:15px;font-weight:700;white-space:nowrap">${ord === 'falta' ? (d.presenca == null ? '–' : 100 - d.presenca + '% faltas') : (d.presenca ?? '–') + '%'}</div></div>
+        <div class="meta">${esc(d.partido)} · ${esc(d.uf)}</div>
+        <div class="meter"><i style="width:${ord === 'falta' ? 100 - (d.presenca ?? 100) : d.presenca ?? 0}%;background:${ord === 'falta' ? 'var(--nao)' : 'var(--sim)'}"></i></div>
+      </div></a>`).join('') || '<div class="card empty">Ninguém com esses filtros.</div>';
+  };
+  $('#ord').onclick = (e) => { const b = e.target.closest('button'); if (b) { ord = b.dataset.o; store.set('ord', ord); desenhar(); } };
+  $('#fuf').onchange = (e) => { uf = e.target.value; store.set('fuf', uf); desenhar(); };
+  $('#fpt').onchange = (e) => { pt = e.target.value; desenhar(); };
+  $('#bn').oninput = (e) => { busca = e.target.value.trim(); desenhar(); };
+  desenhar();
+}
+
+async function telaProjetos() {
+  let tipo = 'principal', res = 'todos', busca = '', limite = 20;
+  app.innerHTML = `
+  <header class="top">${LOSANGOS}
+    <h1 style="font-size:28px;line-height:1.15">Votações no Plenário</h1>
+    <div class="sub" style="margin-top:-8px">${D.vots.length} votações nominais desde ${fmtData(D.meta.inicio)}</div>
+    <label class="search"><span class="sr">Buscar</span>${ICON.search}<input id="bp" type="search" placeholder="Buscar por tema ou número (ex: PL 1234)"></label>
+  </header>
+  <div class="body">
+    <div class="seg" role="group" aria-label="Tipo"><button data-t="principal" aria-pressed="true">Textos principais</button><button data-t="todas" aria-pressed="false">Todas</button></div>
+    <div class="chips" role="group" aria-label="Resultado" id="fr"></div>
+    <div style="display:flex;flex-direction:column;gap:12px" id="lp"></div>
+  </div>`;
+  const desenhar = () => {
+    document.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === tipo));
+    $('#fr').innerHTML = [['todos', 'Todos'], ['1', 'Aprovados'], ['0', 'Rejeitados']].map(([id, l]) => `<button data-r="${id}" aria-pressed="${res === id}">${l}</button>`).join('');
+    const bn = busca.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const l = D.vots.filter((v) => (tipo === 'todas' || v.tipo === 'principal') && (res === 'todos' || String(v.aprovacao) === res) &&
+      (!bn || (nomeProj(v) + ' ' + tituloVot(v) + ' ' + v.descricao).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(bn)));
+    $('#lp').innerHTML = l.slice(0, limite).map(cardVotacao).join('') + (l.length > limite ? `<button class="more" id="mais">Mostrar mais (${l.length - limite})</button>` : '') + (l.length ? '' : '<div class="card empty">Nenhuma votação encontrada.</div>');
+    const m = $('#mais'); if (m) m.onclick = () => { limite += 20; desenhar(); };
+  };
+  document.querySelectorAll('[data-t]').forEach((b) => (b.onclick = () => { tipo = b.dataset.t; limite = 20; desenhar(); }));
+  $('#fr').onclick = (e) => { const b = e.target.closest('button'); if (b) { res = b.dataset.r; limite = 20; desenhar(); } };
+  $('#bp').oninput = (e) => { busca = e.target.value.trim(); limite = 20; desenhar(); };
+  desenhar();
+}
+
+async function telaSeguindo() {
+  const ids = store.get('seguindo', []);
+  const deps = ids.map((id) => D.porId.get(id)).filter(Boolean);
+  app.innerHTML = `
+  <header class="top">${LOSANGOS}<h1 style="font-size:28px;line-height:1.15">Quem você segue</h1><div class="sub" style="margin-top:-8px">Fica salvo neste aparelho.</div></header>
+  <div class="body">${deps.length ? `<div class="card list">${deps.map((d) => linhaDep(d, `<span class="h" style="font-weight:700">${d.presenca ?? '–'}%</span>`)).join('')}</div>`
+    : '<div class="card empty">Você ainda não segue ninguém. Abra o perfil de um deputado e toque em <b>Seguir</b>.</div>'}
+    <a class="btnA" href="#ranking" style="align-self:center">Ver todos os deputados</a></div>`;
+}
+
+function naoAchou() {
+  app.innerHTML = `<header class="top">${LOSANGOS}<div class="row"><a class="ib" href="#inicio" aria-label="Voltar">${ICON.back}</a></div><h1 style="font-size:26px">Não encontramos esta página.</h1></header><div class="body"><a class="btnA" href="#inicio" style="align-self:center">Voltar ao início</a></div>`;
+}
+
+async function rota() {
+  const h = location.hash.slice(1) || 'inicio';
+  const aba = h.startsWith('deputado') ? 'ranking' : h.startsWith('votacao') ? 'projetos' : h;
+  document.querySelectorAll('nav.nav a').forEach((a) => (a.dataset.r === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  try {
+    await base();
+    if (h.startsWith('votacao-')) await telaVotacao(h.slice(8));
+    else if (h.startsWith('deputado-')) await telaDeputado(Number(h.slice(9)));
+    else if (h === 'ranking') await telaRanking();
+    else if (h === 'projetos') await telaProjetos();
+    else if (h === 'seguindo') await telaSeguindo();
+    else await telaInicio();
+    window.scrollTo(0, 0);
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = `<header class="top">${LOSANGOS}<div class="brand h">${ICON.logo}<span>De Olho no Congresso</span></div><h1 style="font-size:24px">Os dados ainda não estão disponíveis.</h1><div class="sub">Se você acabou de criar o site, espere o robô terminar a primeira coleta (pode levar uns 30 minutos) e recarregue a página.</div></header>`;
+  }
+}
+window.addEventListener('hashchange', rota);
+rota();
+}
+</script>
+</body>
+</html>
