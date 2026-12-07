@@ -29,6 +29,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 API = os.environ.get("CAMARA_API", "https://dadosabertos.camara.leg.br/api/v2").rstrip("/")
@@ -388,9 +389,267 @@ def situacao_do_projeto(proj, etapa, votacoes_txt, orcamento):
     return s if s and s.get("revisado") else None
 
 
+# ---------------------------------------------------------------- temas e projetos apresentados
+
+TIPOS_AUTORIA = ["PL", "PLP", "PEC", "PDL"]
+
+
+def trimestres(inicio, fim):
+    """Janelas de 3 meses: a busca de proposições recusa intervalos maiores."""
+    a = dt.date(inicio.year, 3 * ((inicio.month - 1) // 3) + 1, 1)
+    while a <= fim:
+        m = a.month + 3
+        prox = dt.date(a.year + (m > 12), (m - 1) % 12 + 1, 1)
+        yield f"{a.year}-{(a.month - 1) // 3 + 1}", max(a, inicio), min(prox - dt.timedelta(days=1), fim)
+        a = prox
+
+
+def coletar_autoria(deputados, inicio):
+    """Projetos (PL, PLP, PEC, PDL) que cada deputado apresentou ou assinou junto.
+    É coletado aos poucos: cada execução faz no máximo MAX_CHAMADAS_AUTORIA chamadas,
+    começando pelos deputados com dados mais antigos. Trimestres que já acabaram há
+    mais de um mês não são buscados de novo."""
+    arq = CACHE / "autoria.json"
+    aut = ler(arq, {})
+    limite = int(os.environ.get("MAX_CHAMADAS_AUTORIA", "1200"))
+    hoje = dt.date.today()
+    chamadas, completos = 0, 0
+    fila = sorted(deputados, key=lambda d: aut.get(str(d["id"]), {}).get("ts", 0))
+    for d in fila:
+        reg = aut.setdefault(str(d["id"]), {"ts": 0, "q": {}, "buscado": {}})
+        parou = False
+        for chave, a, b in trimestres(inicio, hoje):
+            buscado = reg["buscado"].get(chave)
+            if buscado and dt.date.fromisoformat(buscado) - b > dt.timedelta(days=31):
+                continue  # trimestre fechado e já coletado
+            if buscado == hoje.isoformat():
+                continue
+            if chamadas >= limite or time.time() - INICIO_EXECUCAO > TEMPO_MAX:
+                parou = True
+                break
+            try:
+                lista = paginado("/proposicoes", {"idDeputadoAutor": d["id"], "siglaTipo": ",".join(TIPOS_AUTORIA),
+                                                  "dataApresentacaoInicio": a.isoformat(),
+                                                  "dataApresentacaoFim": b.isoformat(), "itens": 100})
+            except RuntimeError as e:
+                log(f"  autoria de {d['id']} ({chave}) fica para depois: {e}")
+                parou = True
+                break
+            chamadas += 1 + len(lista) // 100
+            reg["q"][chave] = [[p["id"], p.get("siglaTipo"), p.get("numero"), p.get("ano"), (p.get("ementa") or "")[:160]]
+                               for p in lista if p.get("siglaTipo") in TIPOS_AUTORIA]
+            reg["buscado"][chave] = hoje.isoformat()
+        if not parou:
+            reg["ts"] = time.time()
+            completos += 1
+        if chamadas >= limite:
+            break
+    gravar(arq, aut)
+    faltam = sum(1 for d in deputados if not aut.get(str(d["id"]), {}).get("ts"))
+    log(f"Projetos apresentados: {completos} deputados atualizados ({chamadas} chamadas); faltam {faltam}.")
+    return aut
+
+
+def coletar_temas(ids_prioritarios, ids_resto):
+    """Temas oficiais da Câmara (Saúde, Educação...) de cada projeto. Guardado para sempre."""
+    arq = CACHE / "temas.json"
+    temas = ler(arq, {})
+    limite = int(os.environ.get("MAX_TEMAS", "1500"))
+    n = 0
+    vistos = set()
+    for pid in list(ids_prioritarios) + list(ids_resto):
+        k = str(pid)
+        if k in temas or k in vistos:
+            continue
+        vistos.add(k)
+        if n >= limite or time.time() - INICIO_EXECUCAO > TEMPO_MAX:
+            break
+        try:
+            dados = (get(f"/proposicoes/{pid}/temas") or {}).get("dados", [])
+        except RuntimeError:
+            continue
+        temas[k] = [t.get("tema") for t in dados if t.get("tema")]
+        n += 1
+    gravar(arq, temas)
+    log(f"Temas: {n} projetos novos ({len(temas)} no total).")
+    return temas
+
+
+# ---------------------------------------------------------------- perfis de partido, estado e deputado
+
+def slug(txt):
+    return re.sub(r"[^a-z0-9]+", "-", (txt or "").lower()).strip("-") or "sem-partido"
+
+
+def top(contador, n=6):
+    return [[k, v] for k, v in contador.most_common(n)]
+
+
+PEDIDO_PERFIL = """Você escreve para um app apartidário que mostra o que os grupos de deputados federais fazem na Câmara.
+Escreva um resumo DESCRITIVO de 3 frases sobre o grupo abaixo, usando só os números dados.
+Regras obrigatórias:
+- Descreva o que o grupo FEZ: temas dos projetos que apresentou, temas das votações em que a maioria votou a favor ou contra, presença.
+- Não diga o que o grupo "defende", "acredita", "luta por" ou "é contra". Não use adjetivos de valor (bom, ruim, progressista, conservador, radical etc.).
+- Não compare o grupo com outros de forma elogiosa ou crítica.
+- Linguagem simples, como numa conversa.
+
+Grupo: {nome}
+Dados (JSON): {dados}
+
+Responda APENAS com um JSON: {{"texto": "as 3 frases"}}"""
+
+
+def texto_do_perfil(tipo, chave, nome, dados, orcamento):
+    """Resumo descritivo feito pela IA, refeito uma vez por semana."""
+    semana = dt.date.today().strftime("%G-%V")
+    arq = RESUMOS / "perfil" / f"{tipo}-{chave}.json"
+    r = ler(arq)
+    if r and (r.get("revisado") or r.get("semana") == semana):
+        return r.get("texto", "")
+    if orcamento[0] > 0 and os.environ.get("ANTHROPIC_API_KEY"):
+        orcamento[0] -= 1
+        try:
+            js = chamar_claude(PEDIDO_PERFIL.format(nome=nome, dados=json.dumps(dados, ensure_ascii=False)),
+                               os.environ.get("MODELO_SITUACAO", "claude-haiku-5-5"), max_tokens=500)
+            gravar(arq, {"texto": js.get("texto", ""), "semana": semana, "fonte": "ia", "revisado": False})
+            return js.get("texto", "")
+        except Exception as e:
+            log(f"  texto do perfil {tipo} {chave} falhou: {e}")
+    return (r or {}).get("texto", "")
+
+
+def montar_perfis(deputados_saida, nominais, lista_votacoes, por_dep, temas, aut):
+    info = {v["id"]: v for v in lista_votacoes}
+    principais = [v for v in nominais if info[v["id"]]["tipo"] == "principal" and info[v["id"]]["aprovacao"] in (0, 1)]
+    temas_de = lambda pid: temas.get(str(pid), []) if pid else []
+
+    # Resultado do projeto no Plenário: a última votação do texto principal.
+    resultado_proj = {}
+    for v in principais:
+        i = info[v["id"]]
+        if i["prop"]:
+            resultado_proj[i["prop"]] = i["aprovacao"]
+
+    def vazio():
+        return {"votacoes": 0, "S": 0, "N": 0, "com_resultado": 0, "tema_S": Counter(), "tema_N": Counter(),
+                "ex_S": {}, "ex_N": {}, "maiorias": {}}
+
+    grupos = {"partido": {}, "uf": {}}
+    for v in principais:
+        i = info[v["id"]]
+        ts = temas_de(i["prop"])
+        for tipo, pos in (("partido", 3), ("uf", 4)):
+            cont = {}
+            for reg in v["votos"]:
+                if reg[1] in "SN":
+                    cont.setdefault(reg[pos], Counter())[reg[1]] += 1
+            for g, c in cont.items():
+                if c["S"] == c["N"]:
+                    continue
+                m = "S" if c["S"] > c["N"] else "N"
+                r = grupos[tipo].setdefault(g, vazio())
+                r["votacoes"] += 1
+                r[m] += 1
+                r["com_resultado"] += (m == "S") == (i["aprovacao"] == 1)
+                r["maiorias"][v["id"]] = m
+                for t in ts:
+                    r["tema_" + m][t] += 1
+                    ex = r["ex_" + m].setdefault(t, [])
+                    if len(ex) < 3:
+                        ex.append(v["id"])
+
+    def apresentados(dep_ids):
+        props = {}
+        for did in dep_ids:
+            for q in aut.get(str(did), {}).get("q", {}).values():
+                for p in q:
+                    props[p[0]] = p
+        agenda = Counter(t for pid in props for t in temas_de(pid))
+        votados = [pid for pid in props if pid in resultado_proj]
+        return {"total": len(props), "por_tipo": dict(Counter(p[1] for p in props.values())),
+                "votados": len(votados), "aprovados": sum(1 for p in votados if resultado_proj[p] == 1),
+                "rejeitados": sum(1 for p in votados if resultado_proj[p] == 0),
+                "agenda": top(agenda, 8), "com_tema": sum(1 for pid in props if str(pid) in temas)}, props
+
+    def afinidade(tipo, g):
+        meus = grupos[tipo][g]["maiorias"]
+        lista = []
+        for outro, r in grupos[tipo].items():
+            if outro == g:
+                continue
+            comuns = [vid for vid in meus if vid in r["maiorias"]]
+            if len(comuns) >= 10:
+                lista.append([outro, round(100 * sum(meus[x] == r["maiorias"][x] for x in comuns) / len(comuns))])
+        lista.sort(key=lambda x: -x[1])
+        return {"mais": lista[:4], "menos": lista[::-1][:4]}
+
+    orc = [int(os.environ.get("MAX_PERFIS", "60"))]
+    for tipo, campo, pasta in (("partido", "partido", "partido"), ("uf", "uf", "estado")):
+        resumo_lista = []
+        nomes = sorted({d[campo] for d in deputados_saida if d[campo]})
+        for g in nomes:
+            membros = [d for d in deputados_saida if d[campo] == g]
+            pres = [d["presenca"] for d in membros if d["presenca"] is not None]
+            r = grupos[tipo].get(g, vazio())
+            ap, _ = apresentados([d["id"] for d in membros])
+            chave = slug(g) if tipo == "partido" else g
+            dados = {
+                "nome": g, "chave": chave, "deputados": len(membros),
+                "presenca": round(sum(pres) / len(pres)) if pres else None,
+                "votacoes": r["votacoes"], "maioria_sim": r["S"], "maioria_nao": r["N"],
+                "com_resultado": round(100 * r["com_resultado"] / r["votacoes"]) if r["votacoes"] else None,
+                "temas_a_favor": [[t, n, r["ex_S"].get(t, [])] for t, n in r["tema_S"].most_common(6)],
+                "temas_contra": [[t, n, r["ex_N"].get(t, [])] for t, n in r["tema_N"].most_common(6)],
+                "apresentados": ap, "afinidade": afinidade(tipo, g) if g in grupos[tipo] else {"mais": [], "menos": []},
+                "membros": [d["id"] for d in sorted(membros, key=lambda d: d["nome"])],
+            }
+            if tipo == "uf":
+                dados["partidos"] = top(Counter(d["partido"] for d in membros), 30)
+            base_ia = {k: dados[k] for k in ("deputados", "presenca", "votacoes", "maioria_sim", "maioria_nao")}
+            base_ia["temas_votou_a_favor"] = [x[:2] for x in dados["temas_a_favor"]]
+            base_ia["temas_votou_contra"] = [x[:2] for x in dados["temas_contra"]]
+            base_ia["projetos_apresentados"] = {k: ap[k] for k in ("total", "votados", "aprovados", "rejeitados", "agenda")}
+            nome = f"Partido {g}" if tipo == "partido" else f"Bancada de {NOMES_UF.get(g, g)} na Câmara"
+            dados["texto"] = texto_do_perfil(tipo, chave, nome, base_ia, orc) if r["votacoes"] else ""
+            gravar(SAIDA / pasta / f"{chave}.json", dados)
+            resumo_lista.append({k: dados[k] for k in ("nome", "chave", "deputados", "presenca", "votacoes",
+                                                        "maioria_sim", "com_resultado")}
+                                | {"apresentados": ap["total"], "aprovados": ap["aprovados"],
+                                   "tema": (dados["apresentados"]["agenda"] or dados["temas_a_favor"] or [[""]])[0][0]})
+        gravar(SAIDA / ("partidos.json" if tipo == "partido" else "estados.json"), resumo_lista)
+
+    # Deputados: temas em que votou a favor/contra e projetos que apresentou.
+    for d in deputados_saida:
+        cs, cn, ex = Counter(), Counter(), {}
+        for vid, cod in por_dep.get(d["id"], []):
+            i = info.get(vid)
+            if not i or i["tipo"] != "principal" or cod not in "SN":
+                continue
+            for t in temas_de(i["prop"]):
+                (cs if cod == "S" else cn)[t] += 1
+        ap, props = apresentados([d["id"]])
+        ultimos = sorted(props.values(), key=lambda p: p[0], reverse=True)[:15]
+        extra = {"temas_a_favor": top(cs), "temas_contra": top(cn), "apresentados": ap,
+                 "ultimos_projetos": [{"id": p[0], "nome": f"{p[1]} {p[2]}/{p[3]}", "ementa": p[4],
+                                       "resultado": resultado_proj.get(p[0])} for p in ultimos],
+                 "autoria_completa": bool(aut.get(str(d["id"]), {}).get("ts"))}
+        arq = SAIDA / "deputado" / f"{d['id']}.json"
+        atual = ler(arq, {})
+        gravar(arq, {**atual, **extra})
+        d["apresentados"] = ap["total"]
+
+
+NOMES_UF = {"AC": "Acre", "AL": "Alagoas", "AM": "Amazonas", "AP": "Amapá", "BA": "Bahia", "CE": "Ceará",
+            "DF": "Distrito Federal", "ES": "Espírito Santo", "GO": "Goiás", "MA": "Maranhão", "MG": "Minas Gerais",
+            "MS": "Mato Grosso do Sul", "MT": "Mato Grosso", "PA": "Pará", "PB": "Paraíba", "PE": "Pernambuco",
+            "PI": "Piauí", "PR": "Paraná", "RJ": "Rio de Janeiro", "RN": "Rio Grande do Norte", "RO": "Rondônia",
+            "RR": "Roraima", "RS": "Rio Grande do Sul", "SC": "Santa Catarina", "SE": "Sergipe", "SP": "São Paulo",
+            "TO": "Tocantins"}
+
+
 # ---------------------------------------------------------------- arquivos do site
 
-def montar_saida(deputados, votacoes):
+def montar_saida(deputados, votacoes, aut=None):
     nominais = [v for v in votacoes if v and v.get("nominal")]
     nominais.sort(key=lambda v: v.get("hora") or v.get("data") or "")
     em_exercicio = {d["id"] for d in deputados}
@@ -495,6 +754,17 @@ def montar_saida(deputados, votacoes):
                            if alinhado[d["id"]][0] else None})
         gravar(SAIDA / "deputado" / f"{d['id']}.json", {"id": d["id"], "votos": votos[::-1]})
 
+    # Temas (primeiro dos projetos votados, depois dos apresentados) e perfis.
+    aut = aut or {}
+    ids_apresentados = [p[0] for reg in aut.values() for q in reg.get("q", {}).values() for p in q]
+    temas = coletar_temas(list(projetos.keys()), sorted(set(ids_apresentados), reverse=True))
+    for pid in indice_proj:
+        ts = temas.get(str(pid), [])
+        indice_proj[pid]["temas"] = ts
+        arq = SAIDA / "projeto" / f"{pid}.json"
+        gravar(arq, {**ler(arq, {}), "temas": ts})
+    montar_perfis(saida_deps, nominais, lista_votacoes, por_dep, temas, aut)
+
     lista_votacoes.reverse()  # mais recentes primeiro
     gravar(SAIDA / "deputados.json", saida_deps)
     gravar(SAIDA / "votacoes.json", lista_votacoes)
@@ -514,7 +784,8 @@ def main():
     if not deputados:
         sys.exit("A API não devolveu nenhum deputado; nada foi alterado.")
     votacoes = coletar_votacoes(inicio, fim)
-    montar_saida(deputados, votacoes)
+    aut = coletar_autoria(deputados, inicio)
+    montar_saida(deputados, votacoes, aut)
 
 
 if __name__ == "__main__":

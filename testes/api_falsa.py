@@ -74,6 +74,21 @@ while dia <= dt.date(2026, 12, 5):
     dia += dt.timedelta(days=1)
 
 
+TEMAS = ["Saúde", "Segurança Pública", "Educação", "Economia", "Meio Ambiente", "Direitos Humanos", "Trabalho e Emprego"]
+TEMAS_PROP = {pid: [TEMAS[pid % 7], TEMAS[(pid // 7) % 7]] for pid in list(PROPS) + list(range(2700000, 2700400))}
+AUTORIA = []  # (dep_id, proposição)
+for i, d in enumerate(DEPS):
+    for j in range(8):
+        pid = 2700000 + i * 20 + j
+        data = (dt.date(2023, 2, 1) + dt.timedelta(days=(i * 37 + j * 113) % 1300)).isoformat()
+        AUTORIA.append((d["id"], {"id": pid, "siglaTipo": ["PL", "PL", "PEC", "PLP", "REQ"][j % 5], "numero": 1000 + pid % 1000,
+                                  "ano": int(data[:4]), "ementa": f"Projeto de teste {j} sobre {TEMAS_PROP[pid][0].lower()}.",
+                                  "dataApresentacao": data + "T10:00"}))
+for pid in PROPS:
+    AUTORIA.append((1000, {"id": pid, "siglaTipo": PROPS[pid]["siglaTipo"], "numero": PROPS[pid]["numero"], "ano": 2026,
+                           "ementa": PROPS[pid]["ementa"], "dataApresentacao": "2026-03-10T10:00"}))
+
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -102,6 +117,15 @@ class H(BaseHTTPRequestHandler):
         p = u.path.rstrip("/")
         if p == "/deputados":
             return self.pagina(DEPS, q, p)
+        if p == "/proposicoes":
+            a = dt.date.fromisoformat(q["dataApresentacaoInicio"][0]); b = dt.date.fromisoformat(q["dataApresentacaoFim"][0])
+            if (b - a).days > 92:
+                return self.responder(400, {"status": 400, "title": "intervalo muito grande"})
+            tipos = q.get("siglaTipo", [""])[0].split(",")
+            dep = int(q["idDeputadoAutor"][0])
+            lista = [pr for did, pr in AUTORIA if did == dep and a.isoformat() <= pr["dataApresentacao"][:10] <= b.isoformat()
+                     and (not tipos[0] or pr["siglaTipo"] in tipos)]
+            return self.pagina(lista, q, p)
         if p == "/votacoes":
             a = dt.date.fromisoformat(q["dataInicio"][0])
             b = dt.date.fromisoformat(q["dataFim"][0])
@@ -114,6 +138,8 @@ class H(BaseHTTPRequestHandler):
             return self.responder(200, {"dados": VOTOS.get(partes[2], []), "links": []})
         if len(partes) == 3 and partes[1] == "votacoes" and partes[2] in DETALHES:
             return self.responder(200, {"dados": DETALHES[partes[2]], "links": []})
+        if len(partes) == 4 and partes[1] == "proposicoes" and partes[3] == "temas":
+            return self.responder(200, {"dados": [{"codTema": 1, "tema": t, "relevancia": 0} for t in TEMAS_PROP.get(int(partes[2]), [])], "links": []})
         if len(partes) == 4 and partes[1] == "proposicoes" and partes[3] == "autores":
             return self.responder(200, {"dados": [{"nome": "Ana Ribeiro", "tipo": "Deputado(a)"}], "links": []})
         if len(partes) == 4 and partes[1] == "proposicoes" and partes[3] == "tramitacoes":

@@ -100,7 +100,7 @@ h1,h2{margin:0;font-family:'Space Grotesk',Inter,sans-serif;text-wrap:balance}
 .meter{height:6px;border-radius:99px;background:#EEF1F6;overflow:hidden}
 .meter i{display:block;height:100%;border-radius:99px}
 nav.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(10px + env(safe-area-inset-bottom));z-index:5}
-nav.nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 nav.nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;color:var(--mute);font-size:11px;font-weight:600}
 nav.nav a[aria-current=page]{color:var(--navy);font-weight:700}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--navy2);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;display:none}
@@ -119,6 +119,10 @@ nav.nav a.navbrand{display:none}
 .stepper .st.agora .dot{background:var(--amar);border:3px solid #FFF3A0}.stepper .st.agora{color:var(--ink)}
 .stepper .ln{flex:.5;height:3px;background:#D5DCE7;margin-top:14px}.stepper .ln.feito{background:var(--sim)}
 .kw{display:flex;gap:6px;flex-wrap:wrap}.kw span{font-size:12px;background:#EEF1F6;border-radius:999px;padding:4px 10px;color:var(--ink2)}
+.barras{display:flex;flex-direction:column;gap:10px}.br{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.exs{display:flex;gap:6px;flex-wrap:wrap}.exs a{font-size:11px;font-weight:600;color:var(--link);background:#EEF2FA;border-radius:999px;padding:2px 8px}
+details summary{list-style:none}details summary::-webkit-details-marker{display:none}
+.so-pc{display:none!important}
 .ptxt{margin:0;font-size:15px;line-height:1.6;color:#24304A}
 @media (max-width:999px){.cols.sf>div:last-child{order:-1}}
 @media (min-width:1000px){
@@ -126,6 +130,7 @@ nav.nav a.navbrand{display:none}
   nav.nav div{display:flex;flex-direction:column;gap:4px;max-width:none}
   nav.nav a{flex-direction:row;gap:12px;font-size:15px;padding:12px 14px;border-radius:12px}
   nav.nav a[aria-current=page]{background:#EEF2FA}
+  nav.nav a.so-pc{display:flex!important}
   nav.nav a:hover{background:#F3F5F9;color:var(--navy)}
   nav.nav a.navbrand{display:flex!important;align-items:center;gap:10px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:17px;line-height:1.1;color:var(--navy)!important;margin-bottom:22px;padding:0 6px!important}
   .navbrand:hover{background:none!important}
@@ -151,8 +156,10 @@ nav.nav a.navbrand{display:none}
   <a href="#inicio" class="navbrand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 38 20 20 38 2 20Z" fill="#FFDF00"/><circle cx="20" cy="20" r="9.5" fill="#0B1A38"/><path d="M11.5 18.5c5-2.6 11.6-2.2 17 1.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>De Olho no<br>Congresso</span></a>
   <a href="#inicio" data-r="inicio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Início</a>
   <a href="#ranking" data-r="ranking"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-6"/></svg>Deputados</a>
+  <a href="#partidos" data-r="partidos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>Partidos</a>
+  <a href="#estados" data-r="estados"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Estados</a>
   <a href="#projetos" data-r="projetos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Votações</a>
-  <a href="#seguindo" data-r="seguindo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>Seguindo</a>
+  <a href="#seguindo" data-r="seguindo" class="so-pc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>Seguindo</a>
 </div></nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -272,11 +279,12 @@ async function telaInicio() {
     </section></div><div>
     <div class="seg" role="group" aria-label="Casa legislativa"><button aria-pressed="true">Câmara</button><button aria-pressed="false" id="senado">Senado <small>em breve</small></button></div>
     <section class="sec">
-      <div class="row"><h2>Seus representantes</h2><a class="more" href="#ranking">Ver todos</a></div>
+      <div class="row"><h2>Seus representantes</h2>${uf ? `<a class="more" href="#estado-${uf}">Resumo de ${esc(uf)}</a>` : '<a class="more" href="#ranking">Ver todos</a>'}</div>
       <div class="filters"><label>Seu estado<select class="sel" id="uf"><option value="">Escolha o estado</option>${UFS.map((u) => `<option ${u === uf ? 'selected' : ''}>${u}</option>`).join('')}</select></label></div>
       ${uf ? `<div class="reps">${reps.map((d) => `<a class="card rep" href="#deputado-${d.id}">${avatar(d, 56)}<div class="n">${esc(d.nome)}</div><div class="meta">${esc(d.partido)}</div><div style="font-size:11px;font-weight:700;color:${d.presenca >= 80 ? 'var(--simT)' : 'var(--naoT)'}">${d.presenca ?? '–'}% presença</div></a>`).join('') || '<div class="card empty">Nenhum deputado deste estado nos dados.</div>'}</div>`
         : '<div class="card empty">Escolha seu estado para ver os deputados que representam você.</div>'}
     </section>
+    ${store.get('seguindo', []).length ? `<section class="sec"><div class="row"><h2>Quem você segue</h2><a class="more" href="#seguindo">Ver todos</a></div><div class="card list">${store.get('seguindo', []).map((id) => D.porId.get(id)).filter(Boolean).slice(0, 5).map((d) => linhaDep(d, `<span class="h" style="font-weight:700">${d.presenca ?? '–'}%</span>`)).join('')}</div></section>` : ''}
     <p class="note">Dados oficiais da API de Dados Abertos da Câmara dos Deputados.<br>Só aparecem as votações nominais, em que o voto de cada deputado fica registrado.</p>
   </div></div></div>`;
   $('#uf').onchange = (e) => { store.set('uf', e.target.value); telaInicio(); };
@@ -402,7 +410,7 @@ async function telaDeputado(id) {
   <header class="top">${LOSANGOS}
     <div class="row"><a class="ib" href="#ranking" aria-label="Voltar">${ICON.back}</a><button class="btnA ${sigo ? 'on' : ''}" id="seg">${sigo ? 'Seguindo' : '+ Seguir'}</button></div>
     <div style="display:flex;align-items:center;gap:16px">${avatar(d, 76)}
-      <div style="display:flex;flex-direction:column;gap:4px"><h1 style="font-size:26px;line-height:1.1">${esc(d.nome)}</h1><div class="sub">Deputado(a) federal · ${esc(d.partido)} · ${esc(d.uf)}</div></div></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><h1 style="font-size:26px;line-height:1.1">${esc(d.nome)}</h1><div class="sub">Deputado(a) federal · <a href="#partido-${esc(slug(d.partido))}" style="color:#fff;text-decoration:underline">${esc(d.partido)}</a> · <a href="#estado-${esc(d.uf)}" style="color:#fff;text-decoration:underline">${esc(d.uf)}</a></div></div></div>
     <div class="stats">
       <div><b style="color:${d.presenca >= 80 ? '#6EE7B7' : '#FDBA8C'}">${d.presenca ?? '–'}%</b><span>presença</span></div>
       <div><b>${d.total}</b><span>votações</span></div>
@@ -425,6 +433,8 @@ async function telaDeputado(id) {
       </div>
       <div class="meta">${d.total} votações nominais do Plenário desde que assumiu (o app tem dados desde ${fmtData(D.meta.inicio)}). "Igual ao partido" compara o voto Sim/Não com o da maioria do partido.</div>
     </section>
+    ${blocoTemas(df.temas_a_favor, df.temas_contra, 'o deputado', false)}
+    ${blocoApresentados(df.apresentados, 'pelo deputado', df.autoria_completa, df.ultimos_projetos)}
     <div class="dark">
       <div class="h" style="font-size:18px;font-weight:700">Concorda ou discorda de um voto?</div>
       <div style="font-size:14px;line-height:1.45;color:var(--sub)">Fale direto com o gabinete pelo e-mail oficial:</div>
@@ -535,19 +545,148 @@ async function telaSeguindo() {
     <a class="btnA" href="#ranking" style="align-self:center">Ver todos os deputados</a></div>`;
 }
 
+// --------------------------------------------------------------- partidos, estados e blocos de perfil
+const slug = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'sem-partido';
+const NOMES_UF = { AC: 'Acre', AL: 'Alagoas', AM: 'Amazonas', AP: 'Amapá', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MG: 'Minas Gerais', MS: 'Mato Grosso do Sul', MT: 'Mato Grosso', PA: 'Pará', PB: 'Paraíba', PE: 'Pernambuco', PI: 'Piauí', PR: 'Paraná', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RO: 'Rondônia', RR: 'Roraima', RS: 'Rio Grande do Sul', SC: 'Santa Catarina', SE: 'Sergipe', SP: 'São Paulo', TO: 'Tocantins' };
+const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+
+function barras(itens, cor, vazio, comLinks) {
+  if (!itens || !itens.length) return `<div class="meta">${vazio}</div>`;
+  const max = Math.max(...itens.map((x) => x[1]));
+  return `<div class="barras">${itens.map(([nome, n, ex]) => `<div class="br">
+      <div class="row"><span>${esc(nome)}</span><b>${n}</b></div>
+      <div class="meter"><i style="width:${pct(n, max)}%;background:${cor}"></i></div>
+      ${comLinks && ex && ex.length ? `<div class="exs">${[...new Map(ex.map((vid) => D.votPorId.get(vid)).filter(Boolean).map((v) => [nomeProj(v), v])).values()].map((v) => `<a href="#votacao-${esc(v.id)}">${esc(nomeProj(v))}</a>`).join('')}</div>` : ''}
+    </div>`).join('')}</div>`;
+}
+
+function blocoTemas(favor, contra, quem, comLinks) {
+  return `<section class="card box">
+    <h2 style="font-size:18px">Temas das votações</h2>
+    <div class="meta" style="margin-top:-6px">Em quantas votações de texto principal ${quem} votou Sim ou Não, por tema oficial do projeto.</div>
+    <div class="two" style="gap:16px">
+      <div><div class="lab" style="color:var(--simT);margin-bottom:8px">Mais votou a favor</div>${barras(favor, 'var(--sim)', 'Ainda sem dados.', comLinks)}</div>
+      <div><div class="lab" style="color:var(--naoT);margin-bottom:8px">Mais votou contra</div>${barras(contra, 'var(--nao)', 'Ainda sem dados.', comLinks)}</div>
+    </div>
+  </section>`;
+}
+
+function blocoApresentados(ap, quem, completo, ultimos) {
+  if (!ap) return '';
+  const tipos = Object.entries(ap.por_tipo || {}).map(([t, n]) => `${n} ${t}`).join(' · ');
+  return `<section class="card box">
+    <h2 style="font-size:18px">Projetos apresentados ${quem}</h2>
+    <div class="score">
+      <div style="background:#EEF2FA"><b style="color:var(--navy)">${ap.total}</b><span>apresentados</span></div>
+      <div style="background:#E6F7F0"><b style="color:var(--simT)">${ap.aprovados}</b><span style="color:#05543A">aprovados no Plenário</span></div>
+      <div style="background:#FFEEE5"><b style="color:var(--naoT)">${ap.rejeitados}</b><span style="color:#8A2C05">rejeitados no Plenário</span></div>
+    </div>
+    ${tipos ? `<div class="meta">${esc(tipos)} (inclui projetos assinados junto com outros deputados). A maioria dos projetos nunca chega a ser votada no Plenário: ${ap.votados} ${ap.votados === 1 ? 'chegou' : 'chegaram'}.</div>` : ''}
+    <div class="lab" style="color:var(--ink2)">Temas mais frequentes (agenda)</div>
+    ${barras(ap.agenda, 'var(--navy)', 'Os temas ainda estão sendo coletados.')}
+    ${ap.total && ap.com_tema < ap.total ? `<div class="meta">Temas já coletados para ${ap.com_tema} de ${ap.total} projetos.</div>` : ''}
+    ${ultimos && ultimos.length ? `<details><summary class="more" style="cursor:pointer">Ver os últimos projetos</summary><div class="list" style="padding:0">${ultimos.map((p) => `<a class="li" href="https://www.camara.leg.br/propostas-legislativas/${esc(p.id)}" target="_blank" rel="noopener"><div style="flex:1"><div class="n">${esc(p.nome)}</div><div class="meta">${esc(p.ementa)}</div></div>${p.resultado === 1 ? '<span class="tag t-ok">Aprovado</span>' : p.resultado === 0 ? '<span class="tag t-no">Rejeitado</span>' : ''}</a>`).join('')}</div></details>` : ''}
+    ${completo === false ? '<div class="meta">A lista de projetos apresentados ainda está sendo coletada.</div>' : ''}
+  </section>`;
+}
+
+function blocoTexto(texto) {
+  return texto ? `<section class="card box" style="border:2px solid var(--amar)">
+    <div class="row" style="justify-content:flex-start"><div style="width:32px;height:32px;border-radius:10px;background:var(--amar);display:flex;align-items:center;justify-content:center">${ICON.bolt}</div><h2 style="font-size:18px">Em poucas palavras</h2></div>
+    <p class="ptxt">${esc(texto)}</p>
+    <span class="ai">Resumo descritivo feito por IA a partir dos números desta página</span>
+  </section>` : '';
+}
+
+async function telaGrupos(tipo) {
+  const lista = await json(tipo === 'partido' ? 'partidos.json' : 'estados.json');
+  const ehP = tipo === 'partido';
+  let ord = ehP ? 'bancada' : 'nome';
+  app.innerHTML = `
+  <header class="top">${LOSANGOS}
+    <h1 style="font-size:28px;line-height:1.15">${ehP ? 'Partidos' : 'Estados'}</h1>
+    <div class="sub" style="margin-top:-8px">${ehP ? 'Como os deputados de cada partido votam e o que apresentam' : 'Como a bancada de cada estado vota e o que apresenta'}</div>
+  </header>
+  <div class="body">
+    <div class="chips" role="group" aria-label="Ordenar por" id="ord"></div>
+    <div class="grid3" id="lg"></div>
+    <p class="note">Os números são dos deputados em exercício. "Votou com o resultado" mostra em quantas votações a maioria do grupo votou do mesmo jeito que o resultado final.</p>
+  </div>`;
+  const ORD = [['bancada', 'Maior bancada'], ['presenca', 'Mais presentes'], ['projetos', 'Mais projetos'], ['nome', 'Nome']];
+  const desenhar = () => {
+    $('#ord').innerHTML = ORD.map(([id, l]) => `<button data-o="${id}" aria-pressed="${ord === id}">${l}</button>`).join('');
+    const l = lista.slice().sort({
+      bancada: (a, b) => b.deputados - a.deputados, presenca: (a, b) => (b.presenca ?? -1) - (a.presenca ?? -1),
+      projetos: (a, b) => b.apresentados - a.apresentados, nome: (a, b) => (ehP ? a.nome : NOMES_UF[a.nome] || a.nome).localeCompare(ehP ? b.nome : NOMES_UF[b.nome] || b.nome)
+    }[ord]);
+    $('#lg').innerHTML = l.map((g) => `<a class="card pc" href="#${tipo === 'partido' ? 'partido' : 'estado'}-${esc(g.chave)}" style="gap:8px">
+      <div class="row"><div class="tt h" style="font-size:22px">${esc(ehP ? g.nome : NOMES_UF[g.nome] || g.nome)}</div><span class="etapa">${g.deputados} deputado${g.deputados === 1 ? '' : 's'}</span></div>
+      <div class="legend"><span>Presença <b>${g.presenca ?? '–'}%</b></span><span>Com o resultado <b>${g.com_resultado ?? '–'}%</b></span><span><b>${g.apresentados}</b> projetos</span></div>
+      ${g.tema ? `<div class="meta">Tema mais frequente: <b>${esc(g.tema)}</b></div>` : ''}
+    </a>`).join('') || '<div class="card empty">Ainda não há dados.</div>';
+  };
+  $('#ord').onclick = (e) => { const b = e.target.closest('button'); if (b) { ord = b.dataset.o; desenhar(); } };
+  desenhar();
+}
+
+async function telaGrupo(tipo, chave) {
+  const ehP = tipo === 'partido';
+  let g;
+  try { g = await json(`${ehP ? 'partido' : 'estado'}/${chave}.json`); } catch (e) { return naoAchou(); }
+  const nome = ehP ? g.nome : NOMES_UF[g.nome] || g.nome;
+  const membros = g.membros.map((id) => D.porId.get(id)).filter(Boolean).sort((a, b) => (b.presenca ?? -1) - (a.presenca ?? -1));
+  const quem = ehP ? 'a maioria do partido' : 'a maioria da bancada';
+  const linkGrupo = (n) => ehP ? `<a href="#partido-${esc(slug(n))}" style="color:var(--link);font-weight:600">${esc(n)}</a>` : `<a href="#estado-${esc(n)}" style="color:var(--link);font-weight:600">${esc(NOMES_UF[n] || n)}</a>`;
+  app.innerHTML = `
+  <header class="top">${LOSANGOS}
+    <div class="row"><a class="ib" href="#${ehP ? 'partidos' : 'estados'}" aria-label="Voltar">${ICON.back}</a></div>
+    <div><div class="sub">${ehP ? 'Partido' : 'Bancada na Câmara'}</div><h1 style="font-size:32px;line-height:1.1">${esc(nome)}</h1></div>
+    <div class="stats">
+      <div><b>${g.deputados}</b><span>deputados em exercício</span></div>
+      <div><b style="color:${(g.presenca ?? 0) >= 80 ? '#6EE7B7' : '#FDBA8C'}">${g.presenca ?? '–'}%</b><span>presença média</span></div>
+      <div><b>${g.com_resultado ?? '–'}%</b><span>votou com o resultado</span></div>
+    </div>
+  </header>
+  <div class="body"><div class="cols"><div>
+    ${blocoTexto(g.texto)}
+    <section class="card box">
+      <h2 style="font-size:18px">Como ${quem} votou</h2>
+      <div class="bar" style="height:14px"><i style="flex:${g.maioria_sim};background:var(--sim)"></i><i style="flex:${g.maioria_nao};background:var(--nao)"></i></div>
+      <div class="legend"><span>Maioria votou <b style="color:var(--simT)">Sim</b> em ${g.maioria_sim} (${pct(g.maioria_sim, g.votacoes)}%)</span><span>Maioria votou <b style="color:var(--naoT)">Não</b> em ${g.maioria_nao} (${pct(g.maioria_nao, g.votacoes)}%)</span></div>
+      <div class="meta">Em ${g.votacoes} votações de texto principal no Plenário, desde ${fmtData(D.meta.inicio)}. Empates dentro do grupo não entram na conta. O voto "da maioria" não é a orientação oficial da liderança.</div>
+    </section>
+    ${blocoTemas(g.temas_a_favor, g.temas_contra, quem, true)}
+    ${blocoApresentados(g.apresentados, ehP ? 'pelos deputados do partido' : 'pela bancada')}
+  </div><div>
+    ${g.partidos ? `<section class="card box"><h2 style="font-size:18px">Partidos na bancada</h2>${barras(g.partidos.map(([p, n]) => [p, n]), 'var(--navy)', '')}</section>` : ''}
+    ${g.afinidade && g.afinidade.mais.length ? `<section class="card box"><h2 style="font-size:18px">Vota mais parecido com</h2>
+      <div class="list" style="padding:0">${g.afinidade.mais.map(([n, p]) => `<div class="li"><div style="flex:1">${linkGrupo(n)}</div><b>${p}%</b></div>`).join('')}</div>
+      ${g.afinidade.menos.some((x) => !g.afinidade.mais.some((y) => y[0] === x[0])) ? '<h2 style="font-size:18px;margin-top:6px">Vota menos parecido com</h2>' : ''}
+      <div class="list" style="padding:0">${g.afinidade.menos.filter((x) => !g.afinidade.mais.some((y) => y[0] === x[0])).map(([n, p]) => `<div class="li"><div style="flex:1">${linkGrupo(n)}</div><b>${p}%</b></div>`).join('')}</div>
+      <div class="meta">% das votações em que a maioria dos dois votou igual.</div></section>` : ''}
+    <section class="sec"><h2 style="font-size:20px">Deputados</h2>
+      <div class="card list">${membros.map((d) => linhaDep(d, `<span class="h" style="font-weight:700">${d.presenca ?? '–'}%</span>`)).join('')}</div>
+      <div class="meta">Ordenados por presença.</div></section>
+  </div></div></div>`;
+}
+
 function naoAchou() {
   app.innerHTML = `<header class="top">${LOSANGOS}<div class="row"><a class="ib" href="#inicio" aria-label="Voltar">${ICON.back}</a></div><h1 style="font-size:26px">Não encontramos esta página.</h1></header><div class="body"><a class="btnA" href="#inicio" style="align-self:center">Voltar ao início</a></div>`;
 }
 
 async function rota() {
   const h = location.hash.slice(1) || 'inicio';
-  const aba = h.startsWith('deputado') ? 'ranking' : h.startsWith('votacao') ? 'projetos' : h;
+  const aba = h.startsWith('deputado') ? 'ranking' : h.startsWith('votacao') ? 'projetos' : h.startsWith('partido') ? 'partidos' : h.startsWith('estado') ? 'estados' : h;
   document.querySelectorAll('nav.nav a').forEach((a) => (a.dataset.r === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   try {
     await base();
     if (h.startsWith('votacao-')) await telaVotacao(h.slice(8));
     else if (h.startsWith('deputado-')) await telaDeputado(Number(h.slice(9)));
     else if (h === 'ranking') await telaRanking();
+    else if (h === 'partidos') await telaGrupos('partido');
+    else if (h === 'estados') await telaGrupos('uf');
+    else if (h.startsWith('partido-')) await telaGrupo('partido', h.slice(8));
+    else if (h.startsWith('estado-')) await telaGrupo('uf', h.slice(7));
     else if (h === 'projetos') await telaProjetos();
     else if (h === 'seguindo') await telaSeguindo();
     else await telaInicio();

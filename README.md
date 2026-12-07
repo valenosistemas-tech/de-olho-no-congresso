@@ -9,6 +9,8 @@ O que o site tem:
 - **Deputado:** presença, como costuma votar, quanto vota igual ao partido, a lista dos votos e o e-mail oficial para cobrar.
 - **Ranking:** quem mais aparece para votar e quem mais falta, com filtro por estado e partido.
 - **Seguindo:** os deputados que você marcou (ficam salvos no celular).
+- **Partidos e Estados:** para cada partido e cada bancada estadual, um resumo descritivo, como a maioria votou (Sim/Não), em quantas votações ficou do lado do resultado final, os temas em que mais votou a favor e contra, os projetos que os deputados apresentaram (quantos, quantos chegaram ao Plenário, quantos foram aprovados e os temas mais frequentes), com quais partidos ou estados vota mais e menos parecido e a lista de deputados por presença.
+- **Deputado:** além dos votos, os temas em que mais votou a favor e contra e os projetos que apresentou.
 
 ## Como funciona
 
@@ -47,6 +49,11 @@ Os projetos votados mais recentemente são resumidos primeiro: até 25 resumos e
 **Para revisar:** abra o arquivo no GitHub, clique no lápis, corrija o texto e troque `"revisado": false` por `"revisado": true`. O robô nunca sobrescreve um texto revisado, e o site passa a mostrar "Resumo revisado pela equipe". Vale revisar os projetos mais importantes antes de divulgar.
 
 ## Como os números são calculados
+
+- **Temas** são os temas oficiais que a Câmara dá a cada projeto (Saúde, Educação, Segurança Pública...).
+- **Voto da maioria** de um partido ou estado é o voto (Sim ou Não) da maioria dos seus deputados naquela votação; empates não contam. Não é a orientação oficial da liderança.
+- **Projetos apresentados** inclui os que o deputado assinou junto com outros. Na primeira semana a lista vai sendo completada aos poucos (no máximo `MAX_CHAMADAS_AUTORIA` buscas por dia), e a página avisa quando ainda falta.
+- **"Em poucas palavras"** dos partidos e estados é escrito pela IA só a partir dos números da página, com a regra de descrever o que o grupo fez, sem dizer o que ele "defende" e sem adjetivos. É refeito uma vez por semana e fica em `coletor/resumos/perfil/`.
 
 - **Só votações nominais do Plenário.** Nas votações simbólicas o presidente anuncia só o resultado geral, sem registrar o voto de cada um, então elas não entram.
 - **Presença** = votações nominais em que o deputado registrou voto (Sim, Não, Abstenção, Obstrução, ou presidindo a sessão), contadas a partir da primeira votação em que ele aparece. Assim, quem assumiu no meio do mandato não é contado como ausente antes de assumir.
