@@ -37,9 +37,11 @@ while dia <= dt.date(2026, 12, 5):
             pid = 2600000 + pi
             sigla = TIPOS[pi]
             PROPS[pid] = {"id": pid, "siglaTipo": sigla, "numero": 100 + pi * 37, "ano": 2026, "ementa": EMENTAS[pi],
-                          "ementaDetalhada": "", "keywords": "teste", "urlInteiroTeor": "https://example.org/texto.pdf",
+                          "ementaDetalhada": "", "keywords": "teste", "urlInteiroTeor": f"{BASE}/texto/{pid}.pdf", "dataApresentacao": "2026-03-10T10:00",
                           "statusProposicao": {"descricaoSituacao": "Aguardando Apreciação pelo Senado Federal",
-                                               "descricaoTramitacao": "Remessa", "siglaOrgao": "MESA"}}
+                                               "descricaoTramitacao": "Remessa ao Senado Federal", "siglaOrgao": "MESA",
+                                               "despacho": "Remessa ao Senado Federal por meio do Of. nº 100/2026.",
+                                               "dataHora": "2026-12-03T10:00", "regime": "Urgência (Art. 155, RICD)"}}
             vid = f"{pid}-{k}"
             nominal = j != 2  # a terceira de cada dia é simbólica (sem votos)
             desc = ["Aprovado o Projeto.", "Rejeitado o Requerimento de retirada de pauta.",
@@ -112,6 +114,17 @@ class H(BaseHTTPRequestHandler):
             return self.responder(200, {"dados": VOTOS.get(partes[2], []), "links": []})
         if len(partes) == 3 and partes[1] == "votacoes" and partes[2] in DETALHES:
             return self.responder(200, {"dados": DETALHES[partes[2]], "links": []})
+        if len(partes) == 4 and partes[1] == "proposicoes" and partes[3] == "autores":
+            return self.responder(200, {"dados": [{"nome": "Ana Ribeiro", "tipo": "Deputado(a)"}], "links": []})
+        if len(partes) == 4 and partes[1] == "proposicoes" and partes[3] == "tramitacoes":
+            return self.responder(200, {"dados": [
+                {"dataHora": "2026-03-10T10:00", "sequencia": 1, "siglaOrgao": "PLEN", "descricaoTramitacao": "Apresentação de Proposição", "despacho": "Apresentação do PL"},
+                {"dataHora": "2026-12-01T18:00", "sequencia": 2, "siglaOrgao": "PLEN", "descricaoTramitacao": "Votação", "despacho": "Aprovado o Projeto."},
+                {"dataHora": "2026-12-03T10:00", "sequencia": 3, "siglaOrgao": "MESA", "descricaoTramitacao": "Remessa ao Senado Federal", "despacho": "Of. nº 100/2026"}], "links": []})
+        if len(partes) == 3 and partes[1] == "texto":
+            b = b"%PDF-1.4 texto falso do projeto"
+            self.send_response(200); self.send_header("Content-Type", "application/pdf"); self.end_headers(); self.wfile.write(b)
+            return
         if len(partes) == 3 and partes[1] == "proposicoes" and int(partes[2]) in PROPS:
             return self.responder(200, {"dados": PROPS[int(partes[2])], "links": []})
         self.responder(404, {"status": 404})

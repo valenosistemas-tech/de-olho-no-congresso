@@ -10,11 +10,17 @@ Depois gera os arquivos JSON que o site lê, na pasta site/dados.
 
 Roda só com a biblioteca padrão do Python 3.9+. Variáveis de ambiente opcionais:
   DATA_INICIO        primeiro dia a coletar (padrão: 2023-02-01, início da legislatura)
-  ANTHROPIC_API_KEY  se existir, gera um resumo em linguagem simples de cada projeto
+  ANTHROPIC_API_KEY  se existir, a IA lê o texto completo de cada projeto e escreve um
+                     resumo simples, o contexto e "em que pé está"
+  MODELO_RESUMO      modelo do resumo (padrão: claude-sonnet-5-5)
+  MODELO_SITUACAO    modelo do "em que pé está" (padrão: claude-haiku-5-5)
+  MAX_RESUMOS        quantos resumos novos por execução (padrão: 25)
+  MAX_SITUACOES      quantos "em que pé está" novos por execução (padrão: 80)
   CAMARA_API         endereço da API (só muda em testes)
-  MAX_RESUMOS        quantos resumos novos gerar por execução (padrão: 40)
 """
+import base64
 import datetime as dt
+import http.client
 import json
 import os
 import re
@@ -29,9 +35,12 @@ API = os.environ.get("CAMARA_API", "https://dadosabertos.camara.leg.br/api/v2").
 RAIZ = Path(__file__).resolve().parent.parent
 CACHE = RAIZ / "coletor" / "cache"
 RESUMOS = RAIZ / "coletor" / "resumos"
+SITUACOES = RESUMOS / "situacao"
 SAIDA = RAIZ / "site" / "dados"
 ID_PLENARIO = 180
 PAUSA = float(os.environ.get("PAUSA", "0.15"))
+INICIO_EXECUCAO = time.time()
+TEMPO_MAX = float(os.environ.get("TEMPO_MAX_MIN", "200")) * 60  # o GitHub para o robô em 300 min
 
 # Códigos curtos para cada tipo de voto, para os arquivos ficarem pequenos.
 CODIGO_VOTO = {"sim": "S", "não": "N", "nao": "N", "abstenção": "A", "abstencao": "A",
@@ -60,7 +69,8 @@ def get(caminho, params=None, tentativas=4):
                 log(f"  aviso: {e.code} em {url}")
                 return None
             espera = 2 ** n * 3
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+        except (urllib.error.URLError, http.client.HTTPException, ConnectionError, OSError, json.JSONDecodeError):
+            # conexão caiu no meio, resposta cortada, tempo esgotado...: tenta de novo
             espera = 2 ** n * 3
         log(f"  falhou, tentando de novo em {espera}s: {url}")
         time.sleep(espera)
@@ -91,6 +101,10 @@ def gravar(caminho, obj):
     caminho = Path(caminho)
     caminho.parent.mkdir(parents=True, exist_ok=True)
     caminho.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), "utf-8")
+
+
+def fmt_data(d):
+    return f"{d[8:10]}/{d[5:7]}/{d[:4]}" if d and len(d) >= 10 else (d or "")
 
 
 def meses(inicio, fim):
@@ -164,86 +178,214 @@ def coletar_votacoes(inicio, fim):
     todas = []
     for a, b in meses(inicio, fim):
         log(f"Votações do Plenário de {a} a {b}...")
-        lista = paginado("/votacoes", {"idOrgao": ID_PLENARIO, "dataInicio": a.isoformat(),
-                                       "dataFim": b.isoformat(), "itens": 200,
-                                       "ordem": "ASC", "ordenarPor": "dataHoraRegistro"})
+        try:
+            lista = paginado("/votacoes", {"idOrgao": ID_PLENARIO, "dataInicio": a.isoformat(),
+                                           "dataFim": b.isoformat(), "itens": 200,
+                                           "ordem": "ASC", "ordenarPor": "dataHoraRegistro"})
+        except RuntimeError as e:
+            log(f"  pulando este mês por enquanto: {e}")
+            lista = [ler(f) for f in sorted((CACHE / "votacoes").glob("*.json"))
+                     if (ler(f) or {}).get("data", "")[:7] == a.isoformat()[:7]]
+            todas += [x for x in lista if x]
+            continue
         novas = sum(1 for i in lista if not (CACHE / "votacoes" / f"{i['id']}.json").exists())
         log(f"  {len(lista)} votações ({novas} novas)")
-        todas += [coletar_votacao(i) for i in lista]
+        for i in lista:
+            if time.time() - INICIO_EXECUCAO > TEMPO_MAX:
+                log("  tempo máximo desta execução atingido: o resto fica para a próxima.")
+                return todas
+            try:
+                todas.append(coletar_votacao(i))
+            except RuntimeError as e:  # uma votação com problema não derruba a coleta
+                log(f"  pulando {i['id']} por enquanto: {e}")
     return todas
 
 
-def coletar_projeto(pid):
+def coletar_projeto(pid, recente=True):
+    """Detalhes, autores e tramitação de um projeto. Projetos votados nos últimos
+    6 meses são atualizados todo dia; os mais antigos, uma vez por semana."""
     arq = CACHE / "proposicoes" / f"{pid}.json"
-    if arq.exists() and (time.time() - arq.stat().st_mtime) < 7 * 86400:
+    validade = 20 * 3600 if recente else 7 * 86400
+    if arq.exists() and (time.time() - arq.stat().st_mtime) < validade:
         return ler(arq)
     d = (get(f"/proposicoes/{pid}") or {}).get("dados")
     if not d:
         return ler(arq)
     st = d.get("statusProposicao") or {}
+    autores = (get(f"/proposicoes/{pid}/autores") or {}).get("dados", [])
+    tram = (get(f"/proposicoes/{pid}/tramitacoes") or {}).get("dados", [])
+    tram.sort(key=lambda t: (t.get("dataHora") or "", t.get("sequencia") or 0))
     proj = {"id": pid, "sigla": d.get("siglaTipo"), "numero": d.get("numero"), "ano": d.get("ano"),
             "ementa": d.get("ementa", ""), "ementaDetalhada": d.get("ementaDetalhada") or "",
             "palavras": d.get("keywords") or "", "texto": d.get("urlInteiroTeor") or "",
+            "apresentacao": (d.get("dataApresentacao") or "")[:10],
             "situacao": st.get("descricaoSituacao") or "", "tramitacao": st.get("descricaoTramitacao") or "",
-            "orgaoAtual": st.get("siglaOrgao") or ""}
+            "despacho": st.get("despacho") or "", "orgaoAtual": st.get("siglaOrgao") or "",
+            "regime": st.get("regime") or "", "dataStatus": (st.get("dataHora") or "")[:10],
+            "autores": [{"nome": a.get("nome", ""), "tipo": a.get("tipo", "")} for a in autores[:5]],
+            "nAutores": len(autores),
+            "historico": [{"data": (t.get("dataHora") or "")[:10], "orgao": t.get("siglaOrgao") or "",
+                           "texto": t.get("descricaoTramitacao") or "", "despacho": (t.get("despacho") or "")[:400]}
+                          for t in tram[-8:]]}
     gravar(arq, proj)
     return proj
 
 
-# ---------------------------------------------------------------- resumo simples (opcional)
-
-PEDIDO_RESUMO = """Você escreve para um app apartidário que explica projetos de lei do Congresso brasileiro para qualquer pessoa.
-Use SÓ as informações abaixo. Não invente números, prazos ou detalhes que não estejam no texto. Se faltar informação, seja breve.
-Linguagem simples, frases curtas, sem juridiquês, sem opinião e sem adjetivos de valor.
-
-Projeto: {sigla} {numero}/{ano}
-Ementa: {ementa}
-Ementa detalhada: {ementaDetalhada}
-Palavras-chave: {palavras}
-
-Responda APENAS com um JSON neste formato:
-{{"titulo": "título curto e claro, até 60 caracteres",
-  "resumo": "o que o projeto faz, em até 2 frases",
-  "muda": ["até 3 mudanças práticas, cada uma em uma frase curta"],
-  "a_favor": "o principal argumento de quem defende, em 1 frase",
-  "contra": "a principal crítica ou cuidado apontado por quem se opõe, em 1 frase"}}"""
+def etapa_do_projeto(proj):
+    """Em que fase o projeto está, pelos textos oficiais de situação."""
+    s = " ".join([proj.get("situacao", ""), proj.get("tramitacao", ""), proj.get("despacho", "")]).lower()
+    if "transformad" in s and ("lei" in s or "norma" in s) or "promulgad" in s:
+        return "lei"
+    if "vetad" in s and "total" in s:
+        return "vetado"
+    if "arquivad" in s or "retirad" in s or "prejudicad" in s:
+        return "arquivado"
+    if "sanção" in s or "sancao" in s or "promulgação" in s:
+        return "sancao"
+    if "senado" in s:
+        return "senado"
+    return "camara"
 
 
-def gerar_resumo(proj):
+# ---------------------------------------------------------------- IA (opcional)
+
+def chamar_claude(conteudo, modelo, max_tokens=1500):
     chave = os.environ.get("ANTHROPIC_API_KEY")
-    if not chave:
-        return None
-    corpo = json.dumps({"model": os.environ.get("MODELO_RESUMO", "claude-haiku-5-5"), "max_tokens": 700,
-                        "messages": [{"role": "user", "content": PEDIDO_RESUMO.format(**proj)}]}).encode()
+    corpo = json.dumps({"model": modelo, "max_tokens": max_tokens,
+                        "messages": [{"role": "user", "content": conteudo}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=corpo, method="POST", headers={
         "x-api-key": chave, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        resp = json.loads(r.read())
+    texto = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+    return json.loads(re.search(r"\{.*\}", texto, re.S).group(0))
+
+
+def baixar_pdf(url, limite=8 * 1024 * 1024):
+    """Baixa o texto completo do projeto (PDF). Devolve None se não der."""
+    if not url:
+        return None
     try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            texto = json.loads(r.read())["content"][0]["text"]
-        js = json.loads(re.search(r"\{.*\}", texto, re.S).group(0))
-        return {"titulo": str(js.get("titulo", ""))[:90], "resumo": js.get("resumo", ""),
-                "muda": [str(x) for x in js.get("muda", [])][:3], "a_favor": js.get("a_favor", ""),
-                "contra": js.get("contra", ""), "revisado": False, "fonte": "ia"}
-    except Exception as e:  # um resumo que falha não deve parar a coleta
-        log(f"  resumo falhou para {proj['id']}: {e}")
+        req = urllib.request.Request(url, headers={"User-Agent": "DeOlhoNoCongresso/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            dados = r.read(limite + 1)
+        if len(dados) > limite or not dados.startswith(b"%PDF"):
+            return None
+        return dados
+    except Exception as e:
+        log(f"  não baixou o texto completo ({e})")
         return None
 
 
-def resumo_do_projeto(proj, orcamento):
-    """Resumo salvo em coletor/resumos/<id>.json. Edite o arquivo para revisar
-    e mude "revisado" para true: a coleta nunca sobrescreve um resumo existente."""
+PEDIDO_RESUMO = """Você escreve para um app apartidário que explica projetos do Congresso brasileiro para qualquer pessoa, inclusive quem nunca acompanhou política.
+
+Leia o texto completo do projeto (quando anexado) e os dados abaixo. Explique o que ele faz NA PRÁTICA, para a vida das pessoas.
+Regras:
+- Se a ementa só diz "Altera a Lei nº X", descubra no texto o que muda de verdade e diga isso em palavras simples. Pode explicar do que trata a lei alterada.
+- Linguagem de conversa, frases curtas, sem juridiquês. Se precisar usar um termo técnico, explique entre parênteses.
+- Não invente números, prazos ou valores que não estejam no texto. Sem opinião e sem adjetivos de valor.
+- "a_favor" e "contra" devem trazer argumentos que os dois lados realmente usam sobre este tipo de medida, com o mesmo cuidado e tamanho.
+
+Projeto: {sigla} {numero}/{ano} (apresentado em {apresentacao})
+Autoria: {autoria}
+Ementa oficial: {ementa}
+Ementa detalhada: {ementaDetalhada}
+Palavras-chave: {palavras}
+Votações no Plenário da Câmara: {votacoes}
+
+Responda APENAS com um JSON neste formato:
+{{"titulo": "título claro do que o projeto faz, até 70 caracteres, sem número de lei",
+  "resumo": "o que o projeto faz e para quê, em 2 ou 3 frases simples",
+  "contexto": "por que esse assunto está em discussão: como é hoje e qual problema o projeto quer resolver, em 2 ou 3 frases",
+  "muda": ["até 4 mudanças práticas, cada uma em uma frase curta"],
+  "quem_afeta": "quem é mais afetado, em 1 frase",
+  "a_favor": "o principal argumento de quem defende, em 1 ou 2 frases",
+  "contra": "a principal crítica ou preocupação de quem se opõe, em 1 ou 2 frases"}}"""
+
+
+def gerar_resumo(proj, votacoes_txt):
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return None
+    autoria = ", ".join(f"{a['nome']} ({a['tipo']})" for a in proj.get("autores", [])) or "não informada"
+    if proj.get("nAutores", 0) > 5:
+        autoria += f" e mais {proj['nAutores'] - 5}"
+    texto = PEDIDO_RESUMO.format(autoria=autoria, votacoes=votacoes_txt or "nenhuma", **{
+        k: proj.get(k, "") for k in ("sigla", "numero", "ano", "apresentacao", "ementa", "ementaDetalhada", "palavras")})
+    pdf = baixar_pdf(proj.get("texto"))
+    modelo = os.environ.get("MODELO_RESUMO", "claude-sonnet-5-5")
+    tentativas = [True, False] if pdf else [False]
+    for com_pdf in tentativas:
+        conteudo = ([{"type": "document", "source": {"type": "base64", "media_type": "application/pdf",
+                                                     "data": base64.b64encode(pdf).decode()}}] if com_pdf else [])
+        conteudo.append({"type": "text", "text": texto})
+        try:
+            js = chamar_claude(conteudo, modelo)
+            return {"titulo": str(js.get("titulo", ""))[:90], "resumo": js.get("resumo", ""),
+                    "contexto": js.get("contexto", ""), "muda": [str(x) for x in js.get("muda", [])][:4],
+                    "quem_afeta": js.get("quem_afeta", ""), "a_favor": js.get("a_favor", ""),
+                    "contra": js.get("contra", ""), "leu_texto_completo": com_pdf,
+                    "revisado": False, "fonte": "ia", "versao": 2}
+        except Exception as e:  # um resumo que falha não deve parar a coleta
+            log(f"  resumo falhou para {proj['id']} ({'com' if com_pdf else 'sem'} texto completo): {e}")
+    return None
+
+
+def resumo_do_projeto(proj, votacoes_txt, orcamento):
+    """Resumo salvo em coletor/resumos/<id>.json. Para revisar, edite o arquivo e mude
+    "revisado" para true: a coleta nunca sobrescreve um resumo revisado. Resumos de IA
+    de uma versão antiga (sem contexto) são refeitos."""
     arq = RESUMOS / f"{proj['id']}.json"
     r = ler(arq)
-    if r:
+    if r and (r.get("revisado") or r.get("versao", 1) >= 2):
         return r
-    if orcamento[0] > 0:
-        r = gerar_resumo(proj)
-        if r:
-            orcamento[0] -= 1
+    if orcamento[0] > 0 and os.environ.get("ANTHROPIC_API_KEY"):
+        orcamento[0] -= 1
+        novo = gerar_resumo(proj, votacoes_txt)
+        if novo:
             arq.parent.mkdir(parents=True, exist_ok=True)
-            arq.write_text(json.dumps(r, ensure_ascii=False, indent=2), "utf-8")  # legível para revisar
-            return r
-    return None
+            arq.write_text(json.dumps(novo, ensure_ascii=False, indent=2), "utf-8")  # legível para revisar
+            return novo
+    return r
+
+
+PEDIDO_SITUACAO = """Você explica, para qualquer pessoa, em que pé está um projeto no Congresso brasileiro.
+Use só os dados abaixo. Linguagem simples, sem siglas sem explicar (CCJC = Comissão de Constituição e Justiça, etc.), sem opinião.
+
+Projeto: {sigla} {numero}/{ano}: {ementa}
+Situação oficial: {situacao}
+Fase calculada: {etapa}
+Votações no Plenário da Câmara: {votacoes}
+Últimas movimentações (da mais antiga para a mais recente):
+{historico}
+
+Responda APENAS com um JSON: {{"texto": "2 ou 3 frases: onde o projeto está agora, o que já aconteceu de importante e qual é o próximo passo"}}"""
+
+NOMES_ETAPA = {"camara": "ainda na Câmara", "senado": "no Senado", "sancao": "esperando sanção do Presidente",
+               "lei": "virou lei", "vetado": "vetado", "arquivado": "arquivado"}
+
+
+def situacao_do_projeto(proj, etapa, votacoes_txt, orcamento):
+    """Texto simples de "em que pé está". É refeito quando a tramitação muda."""
+    hist = proj.get("historico", [])
+    assinatura = f"{proj.get('situacao')}|{hist[-1]['data'] if hist else ''}|{len(hist)}"
+    arq = SITUACOES / f"{proj['id']}.json"
+    s = ler(arq)
+    if s and (s.get("assinatura") == assinatura or s.get("revisado")):
+        return s
+    if orcamento[0] > 0 and os.environ.get("ANTHROPIC_API_KEY"):
+        orcamento[0] -= 1
+        linhas = "\n".join(f"- {h['data']} ({h['orgao']}): {h['texto']}. {h['despacho']}" for h in hist) or "sem dados"
+        try:
+            js = chamar_claude(PEDIDO_SITUACAO.format(
+                etapa=NOMES_ETAPA.get(etapa, etapa), votacoes=votacoes_txt or "nenhuma", historico=linhas,
+                **{k: proj.get(k, "") for k in ("sigla", "numero", "ano", "ementa", "situacao")}),
+                os.environ.get("MODELO_SITUACAO", "claude-haiku-5-5"), max_tokens=400)
+            novo = {"texto": js.get("texto", ""), "assinatura": assinatura, "fonte": "ia", "revisado": False}
+            gravar(arq, novo)
+            return novo
+        except Exception as e:
+            log(f"  situação falhou para {proj['id']}: {e}")
+    return s if s and s.get("revisado") else None
 
 
 # ---------------------------------------------------------------- arquivos do site
@@ -266,7 +408,7 @@ def montar_saida(deputados, votacoes):
     por_dep = {d["id"]: [] for d in deputados}
     alinhado = {d["id"]: [0, 0] for d in deputados}  # [votos Sim/Não, iguais à maioria do partido]
     lista_votacoes, projetos = [], {}
-    orcamento = [int(os.environ.get("MAX_RESUMOS", "40"))]
+    orcamento = [int(os.environ.get("MAX_RESUMOS", "25"))]
 
     for i, v in enumerate(nominais):
         mapa = {dep_id: cod for dep_id, cod, *_ in v["votos"]}
@@ -304,18 +446,39 @@ def montar_saida(deputados, votacoes):
         if p.get("id") and p.get("sigla") in TIPOS_DE_PROJETO:
             projetos.setdefault(p["id"], {"base": p, "votacoes": []})["votacoes"].append(v["id"])
 
-    # Projetos: detalhes, resumo simples e a lista das votações de cada um.
+    # Projetos: detalhes, resumo simples, situação e a lista das votações de cada um.
     log(f"Montando {len(projetos)} projetos...")
+    orc_sit = [int(os.environ.get("MAX_SITUACOES", "80"))]
+    por_vid = {x["id"]: x for x in lista_votacoes}
+    seis_meses = (dt.date.today() - dt.timedelta(days=183)).isoformat()
     indice_proj = {}
-    for pid, info in projetos.items():
-        det = coletar_projeto(pid) or {**info["base"], "ementaDetalhada": "", "palavras": "", "texto": "",
-                                       "situacao": "", "tramitacao": "", "orgaoAtual": ""}
-        res = resumo_do_projeto(det, orcamento)
-        det = {**det, "resumo": res, "votacoes": info["votacoes"]}
-        gravar(SAIDA / "projeto" / f"{pid}.json", det)
+    # Os projetos votados mais recentemente recebem os resumos primeiro.
+    ordem = sorted(projetos.items(), key=lambda kv: max(por_vid[v]["data"] or "" for v in kv[1]["votacoes"]), reverse=True)
+    for pid, info in ordem:
+        vots = [por_vid[v] for v in info["votacoes"]]
+        recente = max(v["data"] or "" for v in vots) >= seis_meses
+        try:
+            det = coletar_projeto(pid, recente)
+        except RuntimeError as e:
+            log(f"  projeto {pid} sem detalhes por enquanto: {e}")
+            det = ler(CACHE / "proposicoes" / f"{pid}.json")
+        det = det or {**info["base"], "ementaDetalhada": "", "palavras": "", "texto": "",
+                                                 "situacao": "", "tramitacao": "", "orgaoAtual": "", "despacho": "",
+                                                 "autores": [], "nAutores": 0, "historico": [], "apresentacao": ""}
+        vtxt = "; ".join(f"{fmt_data(v['data'])}: {v['descricao']} ({v['placar']['S']} sim, {v['placar']['N']} não)"
+                         for v in vots[-6:])
+        etapa = etapa_do_projeto(det)
+        res = resumo_do_projeto(det, vtxt, orcamento)
+        sit = situacao_do_projeto(det, etapa, vtxt, orc_sit)
+        hist = det.get("historico") or []
+        ultima = hist[-1] if hist else {"data": det.get("dataStatus", ""), "orgao": det.get("orgaoAtual", ""),
+                                        "texto": det.get("tramitacao", ""), "despacho": det.get("despacho", "")}
+        saida = {**det, "resumo": res, "etapa": etapa, "situacao_simples": (sit or {}).get("texto") or "",
+                 "ultima": ultima, "votacoes": info["votacoes"]}
+        gravar(SAIDA / "projeto" / f"{pid}.json", saida)
         indice_proj[pid] = {"id": pid, "nome": f"{det['sigla']} {det['numero']}/{det['ano']}",
-                            "titulo": (res or {}).get("titulo") or "", "ementa": det["ementa"],
-                            "situacao": det.get("situacao", "")}
+                            "titulo": (res or {}).get("titulo") or "", "resumo": (res or {}).get("resumo") or "",
+                            "ementa": det["ementa"], "etapa": etapa}
 
     # Estatísticas de cada deputado.
     saida_deps = []

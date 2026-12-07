@@ -47,6 +47,7 @@ h1,h2{margin:0;font-family:'Space Grotesk',Inter,sans-serif;text-wrap:balance}
 .body{padding:22px 20px;display:flex;flex-direction:column;gap:26px}
 .sec{display:flex;flex-direction:column;gap:12px}
 .sec>.row h2{font-size:20px}
+.grid2>.more,.grid3>.more{grid-column:1/-1}
 .more{font-size:14px;font-weight:600;color:var(--link);background:none;border:0;cursor:pointer;padding:8px 0}
 .card{background:#fff;border-radius:20px;border:1px solid var(--line)}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#E3E8F0;border-radius:14px;padding:4px}
@@ -106,11 +107,48 @@ nav.nav a[aria-current=page]{color:var(--navy);font-weight:700}
 .results{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;color:var(--ink)}
 .results a{padding:12px 16px;border-top:1px solid #EEF1F6;font-size:14px}
 .results a:first-child{border-top:0}
+.cols{display:flex;flex-direction:column;gap:26px}.cols>div{display:flex;flex-direction:column;gap:26px}
+.grid2,.grid3{display:flex;flex-direction:column;gap:12px}
+.hero{display:flex;flex-direction:column;gap:18px}.hero-l{display:flex;flex-direction:column;gap:14px}
+nav.nav a.navbrand{display:none}
+.etapa{font-size:11px;font-weight:700;color:var(--ink2);background:#EEF1F6;border-radius:999px;padding:4px 8px;white-space:nowrap}
+.stepper{display:flex;align-items:flex-start}
+.stepper .st{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;font-weight:600;color:var(--mute)}
+.stepper .dot{width:30px;height:30px;border-radius:50%;background:#E3E8F0;display:flex;align-items:center;justify-content:center;color:#fff}
+.stepper .st.feito .dot{background:var(--sim)}.stepper .st.feito{color:var(--ink)}
+.stepper .st.agora .dot{background:var(--amar);border:3px solid #FFF3A0}.stepper .st.agora{color:var(--ink)}
+.stepper .ln{flex:.5;height:3px;background:#D5DCE7;margin-top:14px}.stepper .ln.feito{background:var(--sim)}
+.kw{display:flex;gap:6px;flex-wrap:wrap}.kw span{font-size:12px;background:#EEF1F6;border-radius:999px;padding:4px 10px;color:var(--ink2)}
+.ptxt{margin:0;font-size:15px;line-height:1.6;color:#24304A}
+@media (max-width:999px){.cols.sf>div:last-child{order:-1}}
+@media (min-width:1000px){
+  nav.nav{top:0;right:auto;width:236px;border-top:0;border-right:1px solid var(--line);padding:28px 16px}
+  nav.nav div{display:flex;flex-direction:column;gap:4px;max-width:none}
+  nav.nav a{flex-direction:row;gap:12px;font-size:15px;padding:12px 14px;border-radius:12px}
+  nav.nav a[aria-current=page]{background:#EEF2FA}
+  nav.nav a:hover{background:#F3F5F9;color:var(--navy)}
+  nav.nav a.navbrand{display:flex!important;align-items:center;gap:10px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:17px;line-height:1.1;color:var(--navy)!important;margin-bottom:22px;padding:0 6px!important}
+  .navbrand:hover{background:none!important}
+  .app{max-width:none;margin:0 0 0 236px;padding-bottom:48px}
+  .top{border-radius:0 0 32px 32px;padding:36px clamp(32px,4vw,64px) 34px}
+  .top>*{max-width:1180px;width:100%}
+  .top .hbrand{display:none}
+  .top>.filters,.top>.search{max-width:640px}
+  .top h1{font-size:40px!important}
+  .body{padding:32px clamp(32px,4vw,64px);max-width:1308px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+  .cols{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:32px;align-items:start}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));overflow:visible}
+  .toast{bottom:32px}
+}
 </style>
 
 <div class="app" id="app"><div class="top"><div class="brand">De Olho no Congresso</div><div class="sub">Carregando dados…</div></div></div>
 
 <nav class="nav" aria-label="Principal"><div>
+  <a href="#inicio" class="navbrand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 38 20 20 38 2 20Z" fill="#FFDF00"/><circle cx="20" cy="20" r="9.5" fill="#0B1A38"/><path d="M11.5 18.5c5-2.6 11.6-2.2 17 1.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>De Olho no<br>Congresso</span></a>
   <a href="#inicio" data-r="inicio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Início</a>
   <a href="#ranking" data-r="ranking"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-6"/></svg>Deputados</a>
   <a href="#projetos" data-r="projetos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Votações</a>
@@ -170,6 +208,7 @@ function placarBar(v, h = 8) {
   const p = v.placar;
   return `<div class="bar" style="height:${h}px"><i style="flex:${p.S};background:var(--sim)"></i><i style="flex:${p.N};background:var(--nao)"></i><i style="flex:${p.A + p.O};background:var(--abs)"></i><i style="flex:${v.ausentes};background:var(--aus)"></i></div>`;
 }
+const ETAPA = { camara: 'Na Câmara', senado: 'No Senado', sancao: 'Aguardando sanção', lei: 'Virou lei', vetado: 'Vetado', arquivado: 'Arquivado' };
 const TIPO_TXT = { principal: 'Votação do texto', destaque: 'Votação de destaque/emenda', requerimento: 'Votação de requerimento' };
 
 // --------------------------------------------------------------- dados base
@@ -187,9 +226,10 @@ const nomeProj = (v) => { const p = D.projs[v.prop]; return p ? p.nome : 'Votaç
 
 function cardVotacao(v) {
   const p = D.projs[v.prop];
-  const sub = p && p.titulo ? p.ementa : '';
+  const sub = p ? (p.resumo || (p.titulo ? p.ementa : '')) : '';
   return `<a class="card pc" href="#votacao-${esc(v.id)}">
     <div class="row">${resultado(v)}<span class="meta">${esc(nomeProj(v))} · ${fmtCurta(v.data)}</span></div>
+    ${p && p.etapa && p.etapa !== 'camara' ? `<span class="etapa" style="align-self:flex-start">${esc(ETAPA[p.etapa] || '')}</span>` : ''}
     <div class="tt h">${esc(tituloVot(v))}</div>
     ${sub ? `<p>${esc(sub)}</p>` : ''}
     ${placarBar(v)}
@@ -211,20 +251,25 @@ async function telaInicio() {
   const reps = uf ? deps.filter((d) => d.uf === uf).sort((a, b) => a.nome.localeCompare(b.nome)) : [];
   app.innerHTML = `
   <header class="top">${LOSANGOS}
-    <div class="row"><div class="brand h">${ICON.logo}<span>De Olho no<br>Congresso</span></div><span class="sub" style="font-size:12px;text-align:right">Atualizado<br>${esc(meta.atualizado)}</span></div>
+    <div class="row"><div class="brand h hbrand">${ICON.logo}<span>De Olho no<br>Congresso</span></div><span class="sub" style="font-size:12px;text-align:right;margin-left:auto">Atualizado<br>${esc(meta.atualizado)}</span></div>
+    <div class="hero"><div class="hero-l">
     <div style="display:flex;flex-direction:column;gap:6px"><div class="sub">Câmara dos Deputados, últimos 30 dias</div>
       <h1 style="font-size:30px;line-height:1.12">Saiba como votou quem você elegeu.</h1></div>
-    <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;flex-direction:column;gap:8px;position:relative">
       <label class="search"><span class="sr">Buscar</span>${ICON.search}<input id="q" type="search" placeholder="Buscar deputado ou projeto" autocomplete="off"></label>
       <div class="results" id="res" hidden></div>
-    </div>
+    </div></div>
     <div class="stats">
       <div><b>${mes.length}</b><span>votações de texto</span></div>
       <div><b style="color:#6EE7B7">${mes.filter((v) => v.aprovacao === 1).length}</b><span>aprovados</span></div>
       <div><b style="color:#FDBA8C">${mes.filter((v) => v.aprovacao === 0).length}</b><span>rejeitados</span></div>
-    </div>
+    </div></div>
   </header>
-  <div class="body">
+  <div class="body"><div class="cols sf"><div>
+    <section class="sec">
+      <div class="row"><h2>Votados recentemente</h2><a class="more" href="#projetos">Ver todos</a></div>
+      <div class="grid2">${principais.slice(0, 8).map(cardVotacao).join('') || '<div class="card empty">Ainda não há votações nos dados.</div>'}</div>
+    </section></div><div>
     <div class="seg" role="group" aria-label="Casa legislativa"><button aria-pressed="true">Câmara</button><button aria-pressed="false" id="senado">Senado <small>em breve</small></button></div>
     <section class="sec">
       <div class="row"><h2>Seus representantes</h2><a class="more" href="#ranking">Ver todos</a></div>
@@ -232,12 +277,8 @@ async function telaInicio() {
       ${uf ? `<div class="reps">${reps.map((d) => `<a class="card rep" href="#deputado-${d.id}">${avatar(d, 56)}<div class="n">${esc(d.nome)}</div><div class="meta">${esc(d.partido)}</div><div style="font-size:11px;font-weight:700;color:${d.presenca >= 80 ? 'var(--simT)' : 'var(--naoT)'}">${d.presenca ?? '–'}% presença</div></a>`).join('') || '<div class="card empty">Nenhum deputado deste estado nos dados.</div>'}</div>`
         : '<div class="card empty">Escolha seu estado para ver os deputados que representam você.</div>'}
     </section>
-    <section class="sec">
-      <div class="row"><h2>Votados recentemente</h2><a class="more" href="#projetos">Ver todos</a></div>
-      ${principais.slice(0, 8).map(cardVotacao).join('') || '<div class="card empty">Ainda não há votações nos dados.</div>'}
-    </section>
     <p class="note">Dados oficiais da API de Dados Abertos da Câmara dos Deputados.<br>Só aparecem as votações nominais, em que o voto de cada deputado fica registrado.</p>
-  </div>`;
+  </div></div></div>`;
   $('#uf').onchange = (e) => { store.set('uf', e.target.value); telaInicio(); };
   $('#senado').onclick = () => toast('O Senado entra na próxima versão.');
   const q = $('#q'), res = $('#res');
@@ -254,6 +295,28 @@ async function telaInicio() {
       '<a href="#inicio">Nada encontrado.</a>';
     res.hidden = false;
   };
+}
+
+function emQuePe(proj) {
+  const ordem = ['camara', 'senado', 'sancao', 'lei'];
+  const nomes = ['Câmara', 'Senado', 'Sanção', 'Virou lei'];
+  const fim = proj.etapa === 'arquivado' || proj.etapa === 'vetado';
+  const i = fim ? -1 : ordem.indexOf(proj.etapa);
+  const ok = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  const passos = nomes.map((n, k) => {
+    const cls = proj.etapa === 'lei' && k === 3 ? 'feito' : k < i ? 'feito' : k === i ? 'agora' : '';
+    return (k ? `<div class="ln ${k <= i ? 'feito' : ''}"></div>` : '') + `<div class="st ${cls}"><div class="dot">${cls === 'feito' ? ok : ''}</div>${n}</div>`;
+  }).join('');
+  const u = proj.ultima || {};
+  const aut = (proj.autores || []).map((a) => a.nome).filter(Boolean);
+  return `<section class="card box">
+    <h2 style="font-size:18px">Em que pé está</h2>
+    ${fim ? `<span class="tag t-no" style="align-self:flex-start">${esc(ETAPA[proj.etapa])}</span>` : `<div class="stepper" aria-label="Fase atual: ${esc(ETAPA[proj.etapa] || '')}">${passos}</div>`}
+    <p class="ptxt">${esc(proj.situacao_simples || (proj.situacao ? 'Situação oficial: ' + proj.situacao + '.' : 'Sem informação de situação.'))}</p>
+    ${u.data ? `<div class="meta">Última movimentação em ${fmtData(u.data)}${u.orgao ? ' (' + esc(u.orgao) + ')' : ''}: ${esc(u.texto)}${u.despacho && u.despacho !== u.texto ? '. ' + esc(u.despacho.slice(0, 220)) : ''}</div>` : ''}
+    ${aut.length ? `<div class="meta"><b>Quem propôs:</b> ${esc(aut.join(', '))}${proj.nAutores > aut.length ? ` e mais ${proj.nAutores - aut.length}` : ''}${proj.apresentacao ? ` · apresentado em ${fmtData(proj.apresentacao)}` : ''}</div>` : ''}
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600">${proj.texto ? `<a style="color:var(--link)" href="${esc(proj.texto)}" target="_blank" rel="noopener">Ler o texto original</a>` : ''}<a style="color:var(--link)" href="https://www.camara.leg.br/propostas-legislativas/${esc(proj.id)}" target="_blank" rel="noopener">Ver na Câmara</a></div>
+  </section>`;
 }
 
 async function telaVotacao(vid) {
@@ -274,16 +337,25 @@ async function telaVotacao(vid) {
     <h1 style="font-size:27px;line-height:1.15">${esc(tituloVot(v))}</h1>
     <div class="sub" style="font-size:13px">${esc(TIPO_TXT[v.tipo])}: ${esc(v.descricao)}</div>
   </header>
-  <div class="body">
+  <div class="body"><div class="cols"><div>
     <div class="card box" style="border:2px solid var(--amar)">
       <div class="row" style="justify-content:flex-start"><div style="width:32px;height:32px;border-radius:10px;background:var(--amar);display:flex;align-items:center;justify-content:center">${ICON.bolt}</div><h2 style="font-size:18px">Em 30 segundos</h2></div>
-      <p style="margin:0;font-size:15px;line-height:1.55;color:#24304A">${esc(r ? r.resumo : (proj ? proj.ementa : v.descricao))}</p>
-      ${r ? `<span class="ai">${r.revisado ? 'Resumo revisado pela equipe' : 'Resumo feito por IA a partir da ementa oficial, ainda não revisado'}</span>` : `<span class="ai">Texto oficial (ementa)</span>`}
+      <p class="ptxt">${esc(r && r.resumo ? r.resumo : (proj ? proj.ementa : v.descricao))}</p>
+      ${r && r.resumo ? `<span class="ai">${r.revisado ? 'Resumo revisado pela equipe' : (r.leu_texto_completo ? 'Resumo feito por IA a partir do texto completo do projeto, ainda não revisado' : 'Resumo feito por IA a partir da ementa oficial, ainda não revisado')}</span>`
+        : `<span class="ai">Texto oficial (ementa). O resumo em linguagem simples ainda não foi gerado.</span>
+           ${proj && proj.ementaDetalhada ? `<p class="ptxt" style="font-size:14px">${esc(proj.ementaDetalhada)}</p>` : ''}
+           ${proj && proj.palavras ? `<div class="kw">${proj.palavras.split(/[,;]/).map((k) => k.trim()).filter(Boolean).slice(0, 10).map((k) => `<span>${esc(k)}</span>`).join('')}</div>` : ''}`}
     </div>
-    ${r && r.muda && r.muda.length ? `<section class="sec"><h2 style="font-size:20px">O que muda na prática</h2><ol class="steps card">${r.muda.map((m) => `<li><span>${esc(m)}</span></li>`).join('')}</ol></section>` : ''}
+    ${r && r.contexto ? `<section class="card box"><h2 style="font-size:18px">Entenda o contexto</h2><p class="ptxt">${esc(r.contexto)}</p></section>` : ''}
+    ${r && r.muda && r.muda.length ? `<section class="sec"><h2 style="font-size:20px">O que muda na prática</h2><ol class="steps card">${r.muda.map((m) => `<li><span>${esc(m)}</span></li>`).join('')}</ol>
+      ${r.quem_afeta ? `<div class="card box" style="padding:14px 16px;gap:4px"><div class="lab" style="color:var(--ink2)">Quem é mais afetado</div><div style="font-size:15px">${esc(r.quem_afeta)}</div></div>` : ''}</section>` : ''}
     ${r && (r.a_favor || r.contra) ? `<div class="two"><div class="card"><div class="lab" style="color:var(--simT)">Quem defende diz</div>${esc(r.a_favor)}</div><div class="card"><div class="lab" style="color:var(--naoT)">Quem critica diz</div>${esc(r.contra)}</div></div>` : ''}
+    ${proj ? emQuePe(proj) : ''}
+    ${outras.length ? `<section class="sec"><h2 style="font-size:20px">Outras votações deste projeto</h2><div class="card list">${outras.map((o) => `<a class="li" href="#votacao-${esc(o.id)}"><div style="flex:1"><div class="n">${esc(o.descricao)}</div><div class="meta">${fmtData(o.data)} · ${o.placar.S} sim, ${o.placar.N} não</div></div>${resultado(o)}</a>`).join('')}</div></section>` : ''}
+  </div><div>
     <section class="card box">
       <h2 style="font-size:20px">Placar da votação</h2>
+      <div class="meta" style="margin-top:-6px">${esc(TIPO_TXT[v.tipo])} em ${fmtData(v.data)}</div>
       <div class="score">
         <div style="background:#E6F7F0"><b style="color:var(--simT)">${v.placar.S}</b><span style="color:#05543A">Sim</span></div>
         <div style="background:#FFEEE5"><b style="color:var(--naoT)">${v.placar.N}</b><span style="color:#8A2C05">Não</span></div>
@@ -298,10 +370,7 @@ async function telaVotacao(vid) {
       <input class="input" id="bn" type="search" placeholder="Buscar pelo nome" aria-label="Buscar deputado pelo nome">
       <div class="card list" id="lv"></div>
     </section>
-    ${outras.length ? `<section class="sec"><h2 style="font-size:20px">Outras votações deste projeto</h2><div class="card list">${outras.map((o) => `<a class="li" href="#votacao-${esc(o.id)}"><div style="flex:1"><div class="n">${esc(o.descricao)}</div><div class="meta">${fmtData(o.data)} · ${o.placar.S} sim, ${o.placar.N} não</div></div>${resultado(o)}</a>`).join('')}</div></section>` : ''}
-    ${proj ? `<div class="card box"><div class="lab" style="color:var(--ink2)">Situação atual</div><div style="font-size:15px">${esc(proj.situacao || 'Sem informação')}</div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600">${proj.texto ? `<a style="color:var(--link)" href="${esc(proj.texto)}" target="_blank" rel="noopener">Ler o texto original</a>` : ''}<a style="color:var(--link)" href="https://www.camara.leg.br/propostas-legislativas/${esc(proj.id)}" target="_blank" rel="noopener">Ver na Câmara</a></div></div>` : ''}
-  </div>`;
+  </div></div></div>`;
   $('#share').onclick = () => copiar(location.href, 'Link copiado!');
   const filtros = [['todos', 'Todos'], ['S', 'Sim'], ['N', 'Não'], ['AO', 'Abstenção/Obstrução'], ['X', 'Ausentes']].concat(uf ? [['uf', 'Meu estado (' + uf + ')']] : []);
   const desenhar = () => {
@@ -340,7 +409,13 @@ async function telaDeputado(id) {
       <div><b>${d.partidario ?? '–'}${d.partidario != null ? '%' : ''}</b><span>igual ao partido</span></div>
     </div>
   </header>
-  <div class="body">
+  <div class="body"><div class="cols sf"><div>
+    <section class="sec">
+      <h2 style="font-size:20px">Como votou</h2>
+      <div class="seg" role="group" aria-label="Quais votações"><button data-a="principal" aria-pressed="true">Textos principais</button><button data-a="todas" aria-pressed="false">Todas</button></div>
+      <div class="grid2" id="lv"></div>
+    </section>
+  </div><div>
     <section class="card box">
       <h2 style="font-size:18px">Como costuma votar</h2>
       <div class="bar" style="height:14px"><i style="flex:${d.sim};background:var(--sim)"></i><i style="flex:${d.nao};background:var(--nao)"></i><i style="flex:${d.abst + d.obstr};background:var(--abs)"></i><i style="flex:${d.aus};background:var(--aus)"></i></div>
@@ -349,11 +424,6 @@ async function telaDeputado(id) {
         <div>Abstenção/obstrução · <b>${Math.round(100 * (d.abst + d.obstr) / t)}%</b></div><div>Ausente · <b>${Math.round(100 * d.aus / t)}%</b></div>
       </div>
       <div class="meta">${d.total} votações nominais do Plenário desde que assumiu (o app tem dados desde ${fmtData(D.meta.inicio)}). "Igual ao partido" compara o voto Sim/Não com o da maioria do partido.</div>
-    </section>
-    <section class="sec">
-      <h2 style="font-size:20px">Como votou</h2>
-      <div class="seg" role="group" aria-label="Quais votações"><button data-a="principal" aria-pressed="true">Textos principais</button><button data-a="todas" aria-pressed="false">Todas</button></div>
-      <div style="display:flex;flex-direction:column;gap:10px" id="lv"></div>
     </section>
     <div class="dark">
       <div class="h" style="font-size:18px;font-weight:700">Concorda ou discorda de um voto?</div>
@@ -364,7 +434,7 @@ async function telaDeputado(id) {
         <a class="btnA on" href="https://www.camara.leg.br/deputados/${d.id}" target="_blank" rel="noopener">Página oficial</a>
       </div>
     </div>
-  </div>`;
+  </div></div></div>`;
   $('#seg').onclick = () => {
     const s = store.get('seguindo', []);
     store.set('seguindo', s.includes(id) ? s.filter((x) => x !== id) : s.concat(id));
@@ -403,7 +473,7 @@ async function telaRanking() {
   <div class="body">
     <input class="input" id="bn" type="search" placeholder="Buscar pelo nome" aria-label="Buscar deputado pelo nome">
     <div class="chips" role="group" aria-label="Ordenar por" id="ord"></div>
-    <div style="display:flex;flex-direction:column;gap:10px" id="lr"></div>
+    <div class="grid3" id="lr"></div>
     <p class="note">Presença = votações nominais do Plenário em que registrou voto, desde que assumiu. Faltas justificadas (licença, missão oficial) ainda contam como ausência.</p>
   </div>`;
   const ORD = [['pres', 'Mais presentes'], ['falta', 'Mais faltas'], ['nome', 'Nome']];
@@ -438,7 +508,7 @@ async function telaProjetos() {
   <div class="body">
     <div class="seg" role="group" aria-label="Tipo"><button data-t="principal" aria-pressed="true">Textos principais</button><button data-t="todas" aria-pressed="false">Todas</button></div>
     <div class="chips" role="group" aria-label="Resultado" id="fr"></div>
-    <div style="display:flex;flex-direction:column;gap:12px" id="lp"></div>
+    <div class="grid2" id="lp"></div>
   </div>`;
   const desenhar = () => {
     document.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === tipo));
@@ -460,7 +530,7 @@ async function telaSeguindo() {
   const deps = ids.map((id) => D.porId.get(id)).filter(Boolean);
   app.innerHTML = `
   <header class="top">${LOSANGOS}<h1 style="font-size:28px;line-height:1.15">Quem você segue</h1><div class="sub" style="margin-top:-8px">Fica salvo neste aparelho.</div></header>
-  <div class="body">${deps.length ? `<div class="card list">${deps.map((d) => linhaDep(d, `<span class="h" style="font-weight:700">${d.presenca ?? '–'}%</span>`)).join('')}</div>`
+  <div class="body" style="max-width:820px">${deps.length ? `<div class="card list">${deps.map((d) => linhaDep(d, `<span class="h" style="font-weight:700">${d.presenca ?? '–'}%</span>`)).join('')}</div>`
     : '<div class="card empty">Você ainda não segue ninguém. Abra o perfil de um deputado e toque em <b>Seguir</b>.</div>'}
     <a class="btnA" href="#ranking" style="align-self:center">Ver todos os deputados</a></div>`;
 }
