@@ -1,0 +1,24 @@
+{
+  "titulo": "Lista pública de clubes punidos por racismo em jogos de futebol",
+  "resumo": "O projeto cria uma lista nacional, chamada de \"Lista Suja do Racismo no Futebol\", com equipes e entidades do esporte punidas por racismo em partidas. Quem entra na lista fica dois anos sem poder contratar com o governo nem receber patrocínio, verba ou benefício fiscal público.",
+  "contexto": "Casos de racismo em estádios brasileiros se repetem, e o projeto afirma que as punições dadas até hoje são simbólicas e insuficientes. A proposta quer criar consequências financeiras e mais transparência, inspirada na \"lista suja\" do trabalho escravo.",
+  "muda": [
+    "Cria um cadastro nacional, mantido por órgão do governo federal ligado ao Sistema Nacional do Desporto, com os clubes e entidades punidos por racismo.",
+    "Só entra na lista quem tiver decisão condenatória em processo administrativo ou judicial, ou decisão da justiça desportiva reconhecendo os atos racistas.",
+    "Por 2 anos, quem está na lista não pode contratar com o poder público nem receber patrocínios, subvenções ou benefícios fiscais.",
+    "O clube pode sair antes dos 2 anos se provar que fez ações específicas contra a discriminação; o cadastro também divulga essas ações, e o regulamento deve criar um canal de denúncia com anonimato."
+  ],
+  "quem_afeta": "Clubes de futebol e entidades que administram o esporte, que dependem de dinheiro ou contratos públicos, além de torcedores e atletas.",
+  "a_favor": "Quem defende diz que punições atuais são fracas e que perder acesso a dinheiro público faz os clubes controlarem melhor suas torcidas. Afirmam também que a lista dá transparência e a saída antecipada incentiva ações educativas.",
+  "contra": "Críticos apontam que o clube pode ser penalizado por atos de torcedores que ele não consegue controlar totalmente. Também questionam se a divulgação pública e o corte de verbas, por vezes ligadas a projetos sociais e esportivos, são proporcionais.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "lista suja do racismo",
+    "racismo no futebol",
+    "punição de clubes por racismo",
+    "cadastro de clubes racistas"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

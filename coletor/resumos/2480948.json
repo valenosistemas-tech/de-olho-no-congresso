@@ -1,0 +1,24 @@
+{
+  "titulo": "Prioridade para cidades vulneráveis nos investimentos em saneamento",
+  "resumo": "O projeto muda o Art. 11 da lei do marco do saneamento para dizer que os serviços de saneamento básico devem priorizar os municípios em situação de vulnerabilidade social. Esses municípios receberiam investimentos em primeiro lugar, com o objetivo de universalizar o acesso (ou seja, chegar a toda a população). Quem define quais cidades entram nessa lista é o Ministério do Desenvolvimento Social.",
+  "contexto": "A lei de 2020 fixou metas para que todos tenham água e esgoto tratados até 2033, mas o acesso ainda é muito desigual entre regiões. O texto cita o Amazonas: dos 62 municípios, 31 têm menos de 70% dos domicílios com água encanada, e 51 ligam menos de 10% das casas à rede de esgoto ou de águas da chuva. O autor argumenta que cidades pobres acabam ficando por último nos investimentos.",
+  "muda": [
+    "O Art. 11 da lei passa a mandar priorizar municípios em situação de vulnerabilidade social na execução do saneamento.",
+    "Esses municípios devem receber investimentos em primeiro lugar para chegar à universalização.",
+    "O Ministério do Desenvolvimento Social define quais cidades são vulneráveis, usando indicadores de pobreza, saúde pública e acesso a serviços essenciais.",
+    "O texto não detalha prazos, valores nem como a priorização será aplicada na prática."
+  ],
+  "quem_afeta": "Moradores de municípios pobres e com pouco acesso a água e esgoto, além de prefeituras e empresas que executam obras de saneamento.",
+  "a_favor": "Quem apoia diz que o dinheiro deve ir primeiro para onde a falta de saneamento causa mais doenças e mais desigualdade, e que critérios objetivos dão mais transparência à escolha das obras.",
+  "contra": "Quem critica teme que dar prioridade fixa a esses municípios deixe de fora outras cidades com carências importantes. Também aponta que o texto é genérico, deixa a definição dos critérios para o Ministério e pode ser difícil de aplicar em obras que dependem de contratos e capacidade de pagamento.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "marco do saneamento",
+    "saneamento básico",
+    "água e esgoto",
+    "municípios vulneráveis"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

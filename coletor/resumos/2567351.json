@@ -1,0 +1,24 @@
+{
+  "titulo": "Farmácia dentro de supermercado: o que passa a valer",
+  "resumo": "O projeto diz de forma expressa que supermercados podem ter farmácia ou drogaria dentro da área de venda, desde que seja um espaço separado e só para essa atividade. Também define regras de segurança, como farmacêutico presente o tempo todo e proibição de deixar remédio solto em prateleiras comuns.",
+  "contexto": "A lei de 1973 que trata do comércio de remédios não diz com clareza se farmácia pode funcionar dentro de supermercado, e o tema gera disputa entre o setor de varejo e o farmacêutico. O projeto quer deixar a regra escrita em lei, com condições sanitárias definidas.",
+  "muda": [
+    "Autoriza farmácia ou drogaria dentro do supermercado, em espaço delimitado, separado e exclusivo, com estrutura própria (consultório farmacêutico, armazenamento, controle de temperatura etc.).",
+    "Exige farmacêutico habilitado durante todo o horário de funcionamento da farmácia.",
+    "Proíbe oferecer remédios em áreas abertas, como bancadas, estandes ou gôndolas fora do espaço da farmácia.",
+    "Para remédios de controle especial, o pagamento vem antes da entrega ou o produto vai do balcão ao caixa em embalagem lacrada e inviolável."
+  ],
+  "quem_afeta": "Consumidores que compram remédios, supermercados, farmácias e drogarias e os farmacêuticos.",
+  "a_favor": "Quem defende diz que a medida dá mais comodidade ao consumidor, aumenta a concorrência e pode baixar preços, mantendo as regras sanitárias e a presença do farmacêutico.",
+  "contra": "Quem se opõe teme que o remédio seja tratado como produto comum, estimulando a automedicação, e que farmácias pequenas e independentes percam espaço para as grandes redes de supermercados.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "farmácia em supermercado",
+    "remédio no supermercado",
+    "drogaria dentro de supermercado",
+    "venda de medicamentos em supermercados"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

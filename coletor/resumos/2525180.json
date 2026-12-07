@@ -1,0 +1,24 @@
+{
+  "titulo": "Imposto de 17,5% sobre investimentos, cripto e outras mudanças",
+  "resumo": "A medida cria uma alíquota geral de 17,5% de Imposto de Renda sobre a maioria dos rendimentos de investimentos e de criptoativos, no lugar das alíquotas que hoje variam com o prazo. Também muda regras para apostas online, juros sobre capital próprio, compensação de tributos, auxílio por incapacidade e outros gastos do governo.",
+  "contexto": "Hoje, o imposto sobre investimentos de renda fixa cai quanto mais tempo o dinheiro fica aplicado (de 22,5% a 15%), e vários títulos são isentos. O governo diz que quer simplificar e uniformizar as alíquotas e aumentar a arrecadação, o que também ajuda a compensar a redução do IOF (imposto sobre operações financeiras) feita em medida paralela.",
+  "muda": [
+    "Rendimentos de aplicações financeiras e criptoativos passam a pagar 17,5% de Imposto de Renda, com acerto na declaração anual; perdas poderão ser compensadas com ganhos de outras aplicações.",
+    "Títulos hoje isentos (como LCI, LCA, CRI, CRA e debêntures de infraestrutura) passam a pagar 5% quando emitidos depois de 31/12/2025; os emitidos antes mantêm as regras atuais. A poupança segue isenta.",
+    "Juros sobre capital próprio pagos por empresas passam de 15% para 20% de imposto retido; a CSLL (contribuição sobre o lucro) sobe para bancos e outras instituições financeiras; sobe também a carga sobre as apostas online (bets).",
+    "Limita o auxílio por incapacidade concedido só por análise de documentos a 30 dias, trava os gastos com seguro-defeso do pescador artesanal e com compensação entre previdências ao valor orçado no ano, e inclui o Pé-de-Meia entre os gastos que contam para o mínimo constitucional da educação."
+  ],
+  "quem_afeta": "Investidores pessoas físicas e empresas, bancos, plataformas de apostas, pescadores artesanais, segurados do INSS e servidores da Receita Federal.",
+  "a_favor": "Quem defende diz que a alíquota única simplifica o sistema, permite compensar perdas com ganhos e acaba com a cobrança maior sobre quem investe a curto prazo, além de reforçar a arrecadação e reduzir isenções que beneficiam quem tem mais renda.",
+  "contra": "Quem critica diz que o aumento de imposto sobre títulos hoje isentos e sobre juros de capital próprio encarece o crédito imobiliário, o agro e a infraestrutura, desestimula a poupança de longo prazo e pode afetar quem depende de benefícios, como segurados do INSS e pescadores.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "MP 1303",
+    "imposto de renda sobre investimentos",
+    "taxação de LCI e LCA",
+    "tributação de criptomoedas"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

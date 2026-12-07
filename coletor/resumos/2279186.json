@@ -1,0 +1,24 @@
+{
+  "titulo": "Regime para atualizar valor de bens e regularizar patrimônio não declarado",
+  "resumo": "O projeto cria um programa em que a pessoa física pode atualizar, pelo valor atual, o preço de bens que já declara no Imposto de Renda. Também permite que pessoas e empresas declarem bens e direitos de origem lícita que ficaram de fora ou foram declarados de forma errada. Em troca, paga um imposto e, no segundo caso, uma multa, e fica livre de cobranças e de processo criminal ligados a esses bens.",
+  "contexto": "Hoje, quem tem bens declarados por valor antigo paga imposto sobre o ganho de capital (lucro na venda) com base nessa diferença. Quem deixou de declarar patrimônio, ou o declarou errado, está sujeito a cobrança de tributos, multas e até crimes. O projeto abre uma janela única para regularizar essas situações pagando um valor definido.",
+  "muda": [
+    "Pessoa física pode atualizar o valor de bens móveis e imóveis no país, comprados até 31/12/2020 e já declarados, pagando 3% de imposto sobre a diferença em relação ao custo de aquisição.",
+    "Pessoas físicas e empresas podem declarar bens e direitos de origem lícita não declarados ou declarados com erro, pagando 15% de imposto sobre o valor mais multa de 15% sobre esse imposto.",
+    "O pagamento pode ser feito de uma vez ou em até 36 parcelas mensais, com parcela mínima de R$ 1.000,00, em um prazo de adesão de 210 dias a partir da vigência da lei.",
+    "O pagamento integral extingue a punibilidade de certos crimes tributários e perdoa os tributos ligados a esses bens até 31/12/2020, mas não alcança tributos retidos e não repassados ao governo."
+  ],
+  "quem_afeta": "Contribuintes com patrimônio declarado por valor defasado e pessoas ou empresas com bens não declarados ou declarados com erro, além de quem já foi condenado, que fica de fora.",
+  "a_favor": "Defensores dizem que o programa traz dinheiro novo aos cofres públicos e permite que pessoas com bens de origem legal saiam da irregularidade e voltem ao sistema formal. Também argumentam que a atualização dá segurança ao contribuinte na venda futura dos bens.",
+  "contra": "Críticos afirmam que o programa premia quem sonegou, ao cobrar alíquotas menores que as normais e extinguir punições criminais. Também apontam o risco de uso para legitimar dinheiro de origem duvidosa, já que a licitude depende de declaração do próprio contribuinte.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "Rearp",
+    "regularização patrimonial",
+    "anistia de bens não declarados",
+    "atualização de bens imposto de renda"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

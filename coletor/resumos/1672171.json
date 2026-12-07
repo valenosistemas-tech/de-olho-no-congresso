@@ -1,0 +1,24 @@
+{
+  "titulo": "Empresas privadas em presídios: o que pode e o que não pode",
+  "resumo": "O projeto permite que empresas privadas prestem diversos serviços dentro dos presídios, como limpeza, saúde, educação e monitoramento. Ao mesmo tempo, proíbe passar para o setor privado funções de direção, de polícia e de segurança, que continuam com o Estado.",
+  "contexto": "Vários estados já entregam parte da gestão dos presídios a empresas, seja em contratos de serviços (cogestão), seja em parcerias público-privadas. A CPI do Sistema Carcerário entendeu que isso pode melhorar o sistema, mas a legalidade desses contratos vem sendo questionada na Justiça. O projeto quer colocar regras claras na Lei de Execução Penal (a lei que organiza o cumprimento das penas).",
+  "muda": [
+    "Autoriza contratar empresas para serviços como limpeza, informática, portaria, lavanderia, manutenção e copeiragem.",
+    "Autoriza terceirizar assistência material, à saúde, jurídica, educacional, social e religiosa aos presos, além de serviços ligados ao trabalho do preso, à movimentação interna e ao monitoramento eletrônico.",
+    "Proíbe passar à iniciativa privada a direção do presídio, a classificação de condenados, as punições disciplinares, o controle de rebeliões e o transporte de presos a fóruns e hospitais.",
+    "Permite às empresas contratar monitores, auxiliares e supervisores, com jornada de 12 horas de trabalho por 36 de descanso."
+  ],
+  "quem_afeta": "Presos, trabalhadores e servidores dos presídios, empresas que prestam serviços ao sistema prisional e os governos estaduais.",
+  "a_favor": "Quem defende diz que a participação privada pode melhorar a estrutura e os serviços oferecidos aos presos e ajudar o Estado a cumprir a Lei de Execução Penal, e que uma lei dá segurança jurídica a esses contratos, mantendo a fiscalização estatal.",
+  "contra": "Quem critica teme que a lógica de lucro prejudique o tratamento dos presos, que a terceirização precarize o trabalho (inclusive com jornadas de 12 horas) e que o Estado perca controle sobre uma área sensível ligada à liberdade das pessoas.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "privatização de presídios",
+    "presídios privados",
+    "cogestão prisional",
+    "terceirização no sistema prisional"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

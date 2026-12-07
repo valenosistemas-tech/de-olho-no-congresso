@@ -1,0 +1,24 @@
+{
+  "titulo": "Imposto único de 5% para clubes esportivos sem fins lucrativos",
+  "resumo": "O projeto cria um regime opcional em que clubes esportivos organizados como associação (sem fins lucrativos) pagam um único valor mensal de 5% sobre o que faturam, no lugar de quatro tributos federais. Para aderir, o clube precisa investir em esportes olímpicos ou paralímpicos e manter a contabilidade separada por modalidade. O texto também escreve na lei dos clubes-empresa (SAF) que ela já tem a mesma alíquota de 5%.",
+  "contexto": "Os clubes que viraram Sociedade Anônima do Futebol (SAF) têm um regime que reúne alguns tributos federais numa alíquota única de 5% sobre a receita. Os clubes que continuam como associação, sem fins lucrativos, seguem no regime geral, que é mais complexo. Quem defende o projeto diz que isso cria uma desvantagem na hora de competir.",
+  "muda": [
+    "Clubes associativos podem optar por pagar 5% sobre a receita bruta mensal, em vez de IRPJ, CSLL, PIS e Cofins separados.",
+    "Clube com uma modalidade que dá muito dinheiro (como o futebol) deve investir por ano pelo menos 20% da receita comercial bruta em outras modalidades olímpicas ou paralímpicas.",
+    "Clube poliesportivo, sem modalidade dominante, deve manter pelo menos 5 modalidades olímpicas ou paralímpicas com competição e formação de atletas.",
+    "O clube precisa apresentar balanços completos e manter contabilidade separada por modalidade; as mensalidades de sócios com direito a voto e as doações e verbas públicas para esporte ficam fora da base de cálculo."
+  ],
+  "quem_afeta": "Clubes esportivos organizados como associação, como os grandes clubes de futebol e os clubes poliesportivos, além da Receita Federal, que passa a fiscalizar o regime.",
+  "a_favor": "Quem apoia diz que o projeto dá o mesmo tratamento tributário que as SAFs já têm e ainda obriga os clubes a financiar o esporte olímpico e paralímpico. Também afirma que a apuração simplificada reduz custos para clubes e para a fiscalização.",
+  "contra": "Críticos apontam que a medida reduz a arrecadação federal e abre mais um regime especial, e questionam se a Receita conseguirá fiscalizar o cumprimento das exigências de investimento. Há também a preocupação de que a alíquota única fique maior do que o clube paga hoje, dependendo da situação de cada um.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "imposto dos clubes de futebol",
+    "tributação de clubes associativos",
+    "RETAD",
+    "clube-empresa SAF imposto"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

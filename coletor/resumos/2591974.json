@@ -1,0 +1,24 @@
+{
+  "titulo": "Cria a Universidade Federal do Esporte, com sede em Brasília",
+  "resumo": "O projeto cria a Universidade Federal do Esporte (UFEsporte), ligada ao Ministério da Educação, com sede em Brasília e possibilidade de abrir outros campi nos estados. Ela vai oferecer ensino, pesquisa e extensão em Ciência do Esporte, para formar gestores, técnicos e pesquisadores da área.",
+  "contexto": "O governo diz que o Brasil tem poucos profissionais qualificados em gestão e ciência do esporte, principalmente no setor público e social. A nova universidade quer suprir essa falta e também dar acesso ao ensino superior a atletas, inclusive os que estão em transição de carreira. A exposição de motivos cita ainda a Copa do Mundo de Futebol Feminino de 2027, no Brasil, como oportunidade de legado.",
+  "muda": [
+    "Cria uma universidade pública federal, na forma de autarquia, vinculada ao Ministério da Educação.",
+    "Prevê formação em gestão de políticas e entidades esportivas, treinamento de atletas e paradesporto, com foco em inclusão, equidade de gênero e étnico-racial e combate à discriminação.",
+    "Permite formas alternativas de ingresso, respeitadas as regras de inclusão e cotas.",
+    "Define as fontes de dinheiro: Orçamento da União, convênios, doações e verba das apostas de quota fixa (as chamadas bets) ligadas ao Ministério do Esporte."
+  ],
+  "quem_afeta": "Estudantes e atletas que buscam ensino superior na área do esporte, além de entidades esportivas e órgãos públicos que precisam de profissionais qualificados.",
+  "a_favor": "Quem apoia diz que o país precisa de formação especializada em gestão e ciência do esporte, que a universidade amplia o acesso gratuito ao ensino superior, inclusive para atletas, mulheres, pessoas negras e pessoas com deficiência. O governo afirma que a implantação não aumenta a despesa com pessoal, pois usa cargos já existentes e vagas previstas em outro projeto.",
+  "contra": "Críticos questionam se é prioridade criar uma nova universidade federal com custos de estrutura e manutenção, quando as já existentes enfrentam limites de verba, e se esses cursos não poderiam ser ampliados em instituições atuais. A implantação depende de dotação no Orçamento, e parte dos recursos viria das apostas, o que também gera debate.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "Universidade Federal do Esporte",
+    "UFEsporte",
+    "universidade do esporte",
+    "faculdade pública de esporte"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

@@ -1,0 +1,24 @@
+{
+  "titulo": "Novas regras para disputas de impostos entre contribuintes e o Fisco",
+  "resumo": "O projeto muda o Código Tributário Nacional (a lei que reúne as regras gerais sobre impostos no país) para criar um caminho mais claro e menos litigioso nas disputas de impostos. Ele limita multas, cria regras para o processo administrativo (a discussão com o Fisco antes da Justiça) e prevê mediação e arbitragem como formas de resolver conflitos.",
+  "contexto": "Hoje, muitas disputas entre empresas e o Fisco vão parar na Justiça e demoram anos, e as regras do processo administrativo variam muito entre União, estados e municípios. As multas também são vistas por muitos como altas. O projeto quer padronizar regras, dar mais previsibilidade e reduzir o número de processos.",
+  "muda": [
+    "As multas ficam limitadas a 75% do imposto em geral, 100% em caso de fraude ou sonegação e 150% em caso de reincidência, com possibilidade de redução para quem tem bons antecedentes ou cumpre as regras (a redução de 10% a 50% vale para a União).",
+    "O contribuinte passa a ter prazos e direitos garantidos no processo administrativo: 60 dias para contestar a multa ou cobrança, 30 dias para recorrer, e a contestação suspende a cobrança do imposto.",
+    "Ficam previstas arbitragem (um árbitro decide) e mediação (um terceiro ajuda as partes a chegarem a um acordo) em conflitos de impostos, e a transação, mediação e arbitragem não contam como perdão de receita.",
+    "Decisões vinculantes do STF e do STJ (que valem para todos) passam a valer também para o Fisco, que não poderá cobrar o que já foi decidido a favor do contribuinte; certidões de regularidade passam a sair em até 5 dias úteis."
+  ],
+  "quem_afeta": "Empresas e pessoas que pagam impostos e têm ou podem ter disputas com o Fisco, além de União, estados e municípios, que terão de ajustar suas regras.",
+  "a_favor": "Quem defende diz que o projeto traz segurança jurídica, evita multas desproporcionais, desafoga a Justiça e dá ao contribuinte regras iguais e previsíveis em todo o país.",
+  "contra": "Críticos temem que a redução de multas e o uso de arbitragem e transação enfraqueçam a arrecadação e o combate à sonegação, e que estados e municípios percam autonomia para definir seus próprios processos.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "contencioso tributário",
+    "processo administrativo fiscal",
+    "arbitragem tributária",
+    "limite de multas tributárias"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

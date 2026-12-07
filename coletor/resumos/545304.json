@@ -1,0 +1,24 @@
+{
+  "titulo": "Política nacional para estimular produção e consumo sustentáveis",
+  "resumo": "O projeto cria uma política nacional para incentivar empresas e consumidores a produzirem e consumirem de forma que gaste menos recursos naturais e gere menos lixo. Cria um selo para produtos e serviços sustentáveis e dá descontos de impostos a quem obtiver o selo ou trabalhar com reciclagem.",
+  "contexto": "Hoje não existe uma política federal única que trate de produção e consumo sustentáveis. O texto parte de compromissos internacionais assumidos pelo Brasil (Rio-92 e Agenda 21) e da ideia de que o modo como se produz e se consome causa desperdício e agrava problemas ambientais e sociais. O projeto tenta criar incentivos para mudar esses hábitos.",
+  "muda": [
+    "Cria o Selo de Produção e Consumo Sustentáveis, dado por instituições credenciadas, que avalia lixo gerado, poluição, uso de energia e de recursos naturais e se o produto pode ser reciclado.",
+    "Fábricas com o selo ganham, até 31/12/2016, desconto de 10% no imposto de renda sobre o lucro ligado aos produtos com selo.",
+    "Empresas de reciclagem com selo ficam sem IPI (imposto sobre produtos industrializados) na compra de máquinas para reciclar e podem ter crédito do imposto conforme o uso de material reciclado.",
+    "Falsificar o selo ou usá-lo fora das regras vira crime ambiental, com detenção de 1 a 6 meses e multa; o governo deve priorizar produtos reciclados e sustentáveis nas suas compras."
+  ],
+  "quem_afeta": "Indústrias, empresas de reciclagem, consumidores e órgãos públicos que compram bens e serviços.",
+  "a_favor": "Quem defende diz que os incentivos de imposto e o selo ajudam o consumidor a escolher produtos melhores, estimulam a reciclagem e a geração de renda e fazem o país cumprir compromissos ambientais.",
+  "contra": "Quem critica aponta que os benefícios fiscais reduzem a arrecadação do governo e que o selo pode criar burocracia e custos extras, principalmente para empresas pequenas.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "consumo sustentável",
+    "selo de sustentabilidade",
+    "incentivo à reciclagem",
+    "produção sustentável"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

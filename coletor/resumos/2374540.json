@@ -1,0 +1,24 @@
+{
+  "titulo": "Novas regras para ações de controle de constitucionalidade no STF",
+  "resumo": "O projeto reúne em uma só lei as regras sobre como o Supremo Tribunal Federal (STF) julga ações que questionam se leis e atos do governo respeitam a Constituição. Ele atualiza o procedimento, cria regras sobre liminares, efeitos das decisões e acordos, e muda um artigo do Código de Processo Civil sobre reclamações.",
+  "contexto": "Hoje essas ações são regidas por duas leis de 1999 (a das ADIs/ADCs e a da ADPF), e a prática do STF mudou muito desde então. O projeto, elaborado por uma comissão de juristas presidida pelo ministro Gilmar Mendes, quer juntar e atualizar essas regras e transformar em lei práticas que o Tribunal já adota.",
+  "muda": [
+    "Reúne em uma só lei o processo de quatro tipos de ação: ADI, ADI por omissão, ADC e ADPF, que passam a poder ser trocadas entre si quando necessário.",
+    "Cria regras para liminares: precisam de maioria absoluta dos ministros, e decisão individual do relator só vale em casos excepcionais e deve ser levada ao Plenário na primeira sessão seguinte.",
+    "Prevê decisões do STF que completam o texto de uma lei ou fixam regras provisórias, e permite acordos homologados pelo Tribunal, sempre sem validar norma inconstitucional.",
+    "Altera o Código de Processo Civil para permitir reclamação ao STF contra quem descumpre decisões de constitucionalidade, inclusive quando a norma tem teor idêntico à de outro ente político."
+  ],
+  "quem_afeta": "Quem aciona ou é parte em ações no STF, como governos, Congresso, partidos, entidades e a OAB, e quem depende de leis e atos questionados nessas ações.",
+  "a_favor": "Defensores dizem que a lei atual está defasada, que as regras trazem mais clareza e segurança jurídica, e que limitar liminares individuais e permitir acordos torna o controle mais colegiado e eficiente.",
+  "contra": "Críticos temem que o projeto amplie o poder do STF ao prever decisões que complementam leis e fixam regras provisórias, o que interferiria no papel do Legislativo. Também questionam acordos sobre temas constitucionais.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "lei das ADIs",
+    "controle de constitucionalidade",
+    "ADPF",
+    "decisões monocráticas no STF"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

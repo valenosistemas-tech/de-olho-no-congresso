@@ -1,0 +1,24 @@
+{
+  "titulo": "Cria vagas e cargos de chefia no quadro de pessoal do CNJ",
+  "resumo": "O projeto cria novos cargos efetivos (de concursados), cargos em comissão (de livre nomeação) e funções comissionadas (gratificações para servidores que assumem chefias) no Conselho Nacional de Justiça. Para isso, altera a lei que organiza o quadro de pessoal do órgão. A ideia é ampliar a equipe do CNJ.",
+  "contexto": "O CNJ é o órgão que fiscaliza e coordena o funcionamento do Judiciário em todo o país. A estrutura de pessoal dele está definida em lei de 2006, e qualquer aumento de cargos precisa passar pelo Congresso. O projeto, enviado pelo próprio CNJ, quer atualizar essa estrutura. O texto completo não foi anexado, então não é possível detalhar quantos cargos são criados nem seus custos.",
+  "muda": [
+    "Cria novos cargos efetivos no quadro de pessoal do CNJ.",
+    "Cria novos cargos em comissão, de livre nomeação.",
+    "Cria novas funções comissionadas para servidores que assumirem chefias ou assessorias.",
+    "Altera a Lei nº 11.364/2006, que organiza o quadro de pessoal do órgão."
+  ],
+  "quem_afeta": "Os servidores e futuros contratados do CNJ e, de forma indireta, quem depende do trabalho do órgão de fiscalização do Judiciário.",
+  "a_favor": "Quem defende diz que o CNJ ganhou muitas tarefas ao longo dos anos e precisa de mais gente para dar conta delas, com cargos efetivos garantindo equipe permanente e qualificada.",
+  "contra": "Quem critica aponta que a criação de cargos, principalmente os de livre nomeação, aumenta gastos públicos permanentes e pode abrir espaço para indicações sem concurso, em um momento de busca por contenção de despesas.",
+  "leu_texto_completo": false,
+  "apelidos": [
+    "cargos no CNJ",
+    "quadro de pessoal do CNJ",
+    "Conselho Nacional de Justiça",
+    "servidores do CNJ"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

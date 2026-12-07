@@ -1,0 +1,24 @@
+{
+  "titulo": "Mais controle sobre a origem, venda e transporte do ouro",
+  "resumo": "O projeto cria regras para rastrear o ouro desde a mina de garimpo até a venda. A primeira venda passa a ser só para instituições financeiras autorizadas pelo Banco Central, e todo transporte precisa de uma guia eletrônica e nota fiscal eletrônica. Ouro sem a documentação correta pode ser apreendido.",
+  "contexto": "Hoje, o ouro de garimpo pode ser vendido com base na boa-fé do vendedor, e isso facilita o 'esquentamento' (dar aparência legal a ouro tirado de forma ilegal, como em terras indígenas). O governo diz que o problema alimenta garimpo ilegal, crime organizado e lavagem de dinheiro, e o STF mandou criar um novo marco de fiscalização do comércio de ouro.",
+  "muda": [
+    "A primeira compra do ouro de garimpo só pode ser feita por instituições do sistema financeiro autorizadas pelo Banco Central, com pagamento em reais por crédito em conta.",
+    "Todo transporte e custódia de ouro passa a exigir uma Guia eletrônica da Agência Nacional de Mineração, com dados de quem vende, quem compra, origem, quantidade, teor e licença ambiental. A guia vale por no máximo 30 dias.",
+    "Nota fiscal eletrônica fica obrigatória nas operações com ouro. Ouro sem guia, fora das regras ou com informação falsa pode ser apreendido e perdido para a União, sem prejuízo de punição civil e criminal.",
+    "Quem tem mineração própria, atua como procurador de quem tem direito minerário ou foi condenado por certos crimes (como lavagem de dinheiro e corrupção) fica impedido de controlar ou administrar instituições que compram ouro de garimpo. Acaba a presunção de boa-fé nessas compras."
+  ],
+  "quem_afeta": "Garimpeiros, compradores e transportadores de ouro, instituições financeiras que compram ouro e órgãos de fiscalização como a ANM.",
+  "a_favor": "Defensores dizem que o rastreamento dificulta lavar ouro ilegal, protege terras indígenas e unidades de conservação e reduz o garimpo ilegal, o mercúrio e a violência associados a ele.",
+  "contra": "Críticos temem que a burocracia, o limite de transporte à região produtora e a exigência de vender só a instituições financeiras prejudiquem pequenos garimpeiros legalizados e empurrem parte do comércio para a informalidade, além de sobrecarregar a ANM.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "controle do ouro",
+    "garimpo ilegal",
+    "guia de transporte de ouro",
+    "fim da boa-fé no ouro"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

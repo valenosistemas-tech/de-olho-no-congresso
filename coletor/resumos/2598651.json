@@ -1,0 +1,24 @@
+{
+  "titulo": "Regulamenta a profissão de trabalhador em cozinhas coletivas",
+  "resumo": "O projeto cria a profissão de Trabalhador em Refeições Coletivas, que reúne quem trabalha em cozinhas que servem muita gente (escolas, hospitais, empresas, fast food, aviões, plataformas). Ele define regras sobre piso salarial, jornada, adicionais de risco, número mínimo de funcionários e aposentadoria especial.",
+  "contexto": "Hoje esses trabalhadores não têm uma lei própria e dependem de acordos de cada sindicato e das regras gerais da CLT (Consolidação das Leis do Trabalho). O autor diz que essa falta de regras leva a vagas precárias, troca constante de funcionários e exposição a calor, frio, piso molhado e outros riscos.",
+  "muda": [
+    "O piso salarial passa a ser definido por convenção ou acordo coletivo de cada região, e vale o instrumento mais favorável ao trabalhador quando houver mais de um.",
+    "Permite jornadas reduzidas, com mínimo de 6 horas por dia, sem corte automático de salário, e fixa intervalos para refeição e descanso.",
+    "Garante adicional de insalubridade (pagamento extra por trabalho em condições que prejudicam a saúde) por calor, frio, umidade e pisos molhados, e adicional de periculosidade em casos de risco acentuado. Os dois não podem ser somados: o trabalhador escolhe um.",
+    "Exige número mínimo de funcionários proporcional às refeições servidas, a ser definido pelo Ministério do Trabalho, além de EPIs (equipamentos de proteção) e treinamentos. Prevê também aposentadoria especial (com menos tempo de contribuição) para quem trabalha em condições prejudiciais à saúde."
+  ],
+  "quem_afeta": "Cozinheiros, auxiliares, atendentes e outros trabalhadores de cozinhas coletivas, e as empresas e órgãos públicos que as operam ou contratam.",
+  "a_favor": "Quem defende diz que a categoria é essencial para a alimentação de milhões de pessoas e trabalha sob riscos reais, e que regras claras de jornada, segurança e quantidade de pessoal protegem a saúde e melhoram o serviço.",
+  "contra": "Quem critica teme aumento de custos para empresas, escolas, hospitais e prefeituras, e vê risco de reduzir contratações ou encarecer contratos, além de considerar que regras fixas limitam a negociação entre as partes.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "profissão de cozinheiro de refeições coletivas",
+    "trabalhadores de cozinha industrial",
+    "merendeiras e cozinheiros escolares",
+    "aposentadoria especial cozinha"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

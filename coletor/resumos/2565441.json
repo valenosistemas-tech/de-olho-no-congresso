@@ -1,0 +1,24 @@
+{
+  "titulo": "Cada diretório de partido paga as próprias multas",
+  "resumo": "O projeto determina que multas e outras sanções em dinheiro aplicadas a um diretório de partido (nacional, estadual ou municipal) sejam pagas só por ele. Fica proibido descontar essas dívidas do Fundo Partidário de outro diretório. Também cria regras para pagar em parcelas e para a Justiça Eleitoral acompanhar o cumprimento.",
+  "contexto": "Hoje, uma regra do TSE (Tribunal Superior Eleitoral, que organiza as eleições) permite descontar do dinheiro do diretório nacional as dívidas de diretórios menores. Os autores dizem que isso contraria a Lei dos Partidos e a decisão do STF na ADC 31, segundo a qual cada órgão responde pelos próprios atos. O projeto quer escrever isso na lei e detalhar como as sanções são cumpridas.",
+  "muda": [
+    "Só o diretório que causou o problema responde pela multa, pela devolução de valores ou pela sanção em dinheiro; não há responsabilidade compartilhada.",
+    "Fica vedado descontar, reter ou compensar dinheiro da cota do Fundo Partidário de um diretório para pagar dívida de outro, nacional ou local.",
+    "O diretório pode pedir parcelamento: cada parcela mensal não pode passar de 2% da cota do Fundo Partidário recebida no mês, e o conjunto de parcelas de várias sanções fica limitado a 20%.",
+    "O pagamento é feito direto pelo diretório devedor, que comprova na Justiça Eleitoral da sua região. O parcelamento pode ser cancelado se houver atraso em mais de 2 parcelas seguidas ou 3 alternadas."
+  ],
+  "quem_afeta": "Diretórios nacionais, estaduais e municipais dos partidos, e a Justiça Eleitoral, que acompanha a cobrança das sanções.",
+  "a_favor": "Quem defende diz que a medida segue a lei e a decisão do STF, evitando que um diretório pague por erros de outro, e que dar mais autonomia aos diretórios locais torna a cobrança mais ágil, com limites que não paralisam o partido.",
+  "contra": "Quem critica teme que os limites de 2% e 20% façam as dívidas demorarem muito para ser quitadas, enfraquecendo o efeito das sanções. Também há preocupação com a aplicação das novas regras a processos já julgados e com a menor possibilidade de cobrar o diretório nacional.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "multas de partidos",
+    "Fundo Partidário",
+    "parcelamento de multas eleitorais",
+    "prestação de contas partidária"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

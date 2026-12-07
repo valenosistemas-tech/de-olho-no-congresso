@@ -1,0 +1,19 @@
+{
+  "titulo": "Tira do teto de gastos verbas extras de saúde, educação e empréstimos externos",
+  "resumo": "O projeto muda a lei do arcabouço fiscal (as regras que limitam o gasto do governo federal) para que certas despesas não contem no limite de gastos. São elas: o dinheiro extra do Fundo Social para educação pública e saúde, e os gastos pagos com empréstimos internacionais. O dinheiro extra de saúde e educação também sai das metas fiscais e não substitui o mínimo que a Constituição já exige para essas áreas.",
+  "contexto": "O arcabouço fiscal limita quanto as despesas do governo podem crescer a cada ano. Uma lei de 2025 destinou 5% dos recursos que entram todo ano no Fundo Social para educação pública e saúde, por cinco anos, o que o texto estima em cerca de R$ 1,5 bilhão por ano. Pelo texto, se esse valor entrasse no limite, ele espremeria outros gastos livres do governo, e os recursos de empréstimos externos, presos a contratos, poderiam atrasar.",
+  "muda": [
+    "Os gastos temporários de educação pública e saúde pagos com o Fundo Social deixam de contar no limite de despesas do arcabouço fiscal.",
+    "Esses mesmos gastos também não entram no cálculo do resultado das contas públicas (a meta fiscal) nem dos pisos constitucionais de saúde e educação, ou seja, são um valor a mais.",
+    "Despesas pagas com empréstimos internacionais, e a parte que o governo paga como contrapartida, também ficam fora do limite.",
+    "A cada ano, a Lei de Diretrizes Orçamentárias define quanto vai para saúde e quanto para educação e quais ações terão prioridade."
+  ],
+  "quem_afeta": "Quem usa escolas e serviços públicos de saúde, além dos órgãos federais que dependem de verba livre e dos projetos financiados por organismos internacionais.",
+  "a_favor": "Quem defende diz que o dinheiro do Fundo Social vira de fato recurso novo para saúde e educação, sem tirar verba de outras áreas, e que os empréstimos externos, por terem contrato e finalidade definida, não deveriam sofrer atrasos ou multas.",
+  "contra": "Quem critica teme que abrir exceções ao limite de gastos enfraqueça o arcabouço fiscal e abra caminho para novas exclusões, o que pode pressionar a dívida pública e reduzir a credibilidade das regras.",
+  "leu_texto_completo": true,
+  "apelidos": [],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

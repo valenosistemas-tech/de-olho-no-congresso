@@ -1,0 +1,24 @@
+{
+  "titulo": "Licença-paternidade de 15 dias, com estabilidade e adoção",
+  "resumo": "O projeto regulamenta na CLT (a lei que reúne as regras do trabalho) a licença-paternidade, fixando 15 dias seguidos de afastamento, sem perda de salário nem de emprego. Também garante o direito a pais que adotam e proíbe a demissão sem motivo por 30 dias depois da licença.",
+  "contexto": "A Constituição prevê a licença-paternidade, mas não diz quantos dias ela dura nem como funciona. Na prática, o prazo foi definido de forma provisória em disposição transitória, e o projeto quer fixar regras claras na lei trabalhista.",
+  "muda": [
+    "A licença-paternidade passa a ser de 15 dias consecutivos, sem prejuízo do emprego e do salário.",
+    "O pai não precisa de autorização do patrão: basta avisar e apresentar cópia da certidão de nascimento. A licença começa na data do nascimento.",
+    "Se o nascimento ocorrer nas férias, a licença só começa no primeiro dia útil depois delas. Se for pedida nos 15 dias seguintes ao início das férias, as férias são prorrogadas até o fim da licença.",
+    "Fica proibido demitir sem motivo por 30 dias após o fim da licença, e pais adotantes também têm direito, qualquer que seja a idade da criança adotada."
+  ],
+  "quem_afeta": "Trabalhadores com carteira assinada que se tornam pais por nascimento ou adoção, e as empresas que os empregam.",
+  "a_favor": "Quem defende diz que mais dias de licença permitem ao pai participar dos primeiros cuidados com o bebê, dividir tarefas com a mãe e fortalecer o vínculo com o filho. Também afirmam que a estabilidade evita retaliações e que incluir a adoção dá tratamento igual às famílias.",
+  "contra": "Quem critica aponta que o aumento do período de afastamento eleva custos e dificulta a organização de empresas, principalmente as pequenas, que precisam cobrir a ausência do empregado. Alguns também temem que a estabilidade de 30 dias reduza a flexibilidade na gestão de pessoal.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "licença-paternidade",
+    "licença paternidade 15 dias",
+    "licença para pai adotivo",
+    "estabilidade após licença-paternidade"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

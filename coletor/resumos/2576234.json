@@ -1,0 +1,24 @@
+{
+  "titulo": "Gastos com defesa fora da meta fiscal do governo",
+  "resumo": "O projeto permite que o governo deixe de contar, na meta de resultado primário e no limite de despesas, parte dos gastos com projetos estratégicos de defesa nacional. O desconto vale por até R$ 5 bilhões por ano, entre o ano seguinte à publicação da lei e o sexto ano depois. Os projetos precisam ajudar a desenvolver a indústria de defesa do país.",
+  "contexto": "O governo tem uma meta anual de resultado primário (a diferença entre o que arrecada e o que gasta, sem contar juros) e um limite para o crescimento das despesas, previsto na Lei Complementar 200/2023. Gastos com defesa hoje entram nesses cálculos, e o projeto quer tirar parte deles dessa conta para dar espaço a investimentos no setor.",
+  "muda": [
+    "Até R$ 5 bilhões por ano em projetos estratégicos de defesa não contam na meta de resultado primário nem no limite de despesas.",
+    "O desconto vale do ano seguinte à publicação da lei até o sexto ano depois, e não pode passar do valor previsto para o Novo PAC no Ministério da Defesa.",
+    "Em 2025, até 60% do teto de R$ 5 bilhões pode ser descontado, e o que for empenhado (reservado para pagar) em 2025 será abatido do limite de 2026.",
+    "Só despesas de capital (como equipamentos e obras) podem ser descontadas, os projetos devem apoiar a indústria de defesa e podem usar fundos públicos ligados ao Ministério da Defesa."
+  ],
+  "quem_afeta": "Forças Armadas, empresas da indústria de defesa e o governo federal, que cuida das contas públicas.",
+  "a_favor": "Defensores dizem que investimentos em defesa são de longo prazo e não devem ser engessados pela meta anual, e que o apoio à indústria nacional de defesa gera tecnologia e empregos.",
+  "contra": "Críticos afirmam que retirar despesas da meta e do limite de gastos enfraquece o controle das contas públicas e abre precedente para outros setores pedirem o mesmo tratamento.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "gastos com defesa fora da meta fiscal",
+    "projetos estratégicos de defesa",
+    "arcabouço fiscal e defesa",
+    "indústria de defesa"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

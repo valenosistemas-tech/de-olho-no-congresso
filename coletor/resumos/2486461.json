@@ -1,0 +1,24 @@
+{
+  "titulo": "Incentivos financeiros para a indústria química brasileira",
+  "resumo": "O projeto cria o PRESIQ, um programa que dá créditos financeiros (valores que a empresa pode descontar de impostos federais ou receber em dinheiro) para fábricas de produtos químicos. Também prorroga e amplia, até o fim de 2026, um regime de desconto de PIS/Cofins que já existe para o setor. O objetivo é fazer as fábricas produzirem mais, investirem em tecnologia mais limpa e competirem com produtos importados.",
+  "contexto": "A indústria química brasileira operou com 64% da capacidade em 2023, o pior nível desde 1990, e perdeu espaço para importações, principalmente da Ásia. O regime atual de desconto de PIS/Cofins (o Reiq) vale só até o fim de 2026, porque essas contribuições serão extintas em 2027 pela reforma tributária. O projeto propõe um novo programa para substituir esse apoio a partir de 2027.",
+  "muda": [
+    "A partir de 2027, empresas que compram nafta, gás natural e outros insumos químicos podem receber crédito de até 5% do valor da compra, com teto de R$ 4 bilhões por ano até 2029.",
+    "Empresas que se comprometerem a investir em ampliação ou modernização de fábricas podem receber crédito de até 3% da receita bruta, com teto de R$ 1 bilhão por ano até 2029.",
+    "Quem usar o benefício deve aplicar pelo menos 10% do valor em pesquisa e desenvolvimento, ou 8% em pesquisa e 2% em programas socioeducativos.",
+    "Os créditos podem ser usados para abater IRPJ e CSLL (impostos sobre o lucro) ou ser devolvidos em dinheiro pela Receita em até três meses, inclusive para empresas com prejuízo."
+  ],
+  "quem_afeta": "Empresas da indústria química e petroquímica (inclusive biorrefinarias e fábricas de fertilizantes), seus trabalhadores e as indústrias que usam produtos químicos como insumo.",
+  "a_favor": "Quem defende diz que o apoio ajudaria as fábricas a usar a capacidade parada, manter empregos bem pagos, reduzir a dependência de importados e diminuir emissões de carbono por tonelada produzida. Também argumenta que países como EUA, Reino Unido e União Europeia já subsidiam o setor.",
+  "contra": "Críticos apontam que o programa significa renúncia de receita (dinheiro que o governo deixa de arrecadar) de até R$ 5 bilhões por ano em um momento de pressão fiscal. Também questionam se benefícios fiscais setoriais são a melhor forma de resolver os custos altos de energia, gás e matéria-prima.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "PRESIQ",
+    "Reiq",
+    "incentivo à indústria química",
+    "benefício fiscal petroquímica"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

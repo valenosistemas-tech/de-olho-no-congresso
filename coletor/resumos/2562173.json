@@ -1,0 +1,24 @@
+{
+  "titulo": "Transforma a ANPD em agência e cria carreira para fiscalizar dados",
+  "resumo": "A medida provisória transforma a Autoridade Nacional de Proteção de Dados (ANPD), órgão que cuida da proteção de dados pessoais, em uma agência reguladora. Também cria uma carreira própria de servidores para regular e fiscalizar essa área e transforma cargos já existentes no Poder Executivo federal para formar essa estrutura.",
+  "contexto": "A Lei Geral de Proteção de Dados (LGPD), de 2018, diz como empresas e órgãos públicos devem tratar informações pessoais. A ANPD é quem fiscaliza o cumprimento dessas regras, e hoje faz isso sem uma carreira própria de servidores. A palavra-chave do projeto cita ainda o Estatuto Digital da Criança e do Adolescente, cuja aplicação também envolve a ANPD.",
+  "muda": [
+    "A ANPD passa a ter o formato de agência reguladora.",
+    "A lei de 2018 (LGPD) é alterada para tratar dessa nova agência.",
+    "Cria a Carreira de Regulação e Fiscalização de Proteção de Dados, com o cargo de Especialista em Regulação de Proteção de Dados.",
+    "Transforma cargos vagos, cargos em comissão e funções comissionadas do Poder Executivo federal."
+  ],
+  "quem_afeta": "Empresas e órgãos públicos que usam dados pessoais, as pessoas donas desses dados e os servidores que atuarão na fiscalização.",
+  "a_favor": "Quem defende diz que uma agência com servidores de carreira e estrutura própria teria mais capacidade técnica e estabilidade para fiscalizar o uso de dados, inclusive de crianças e adolescentes.",
+  "contra": "Quem critica aponta que criar agência e carreira gera novos custos para o governo e questiona o uso de medida provisória, instrumento pensado para casos de urgência, para reorganizar a estrutura do Estado.",
+  "leu_texto_completo": false,
+  "apelidos": [
+    "ANPD agência reguladora",
+    "LGPD",
+    "proteção de dados pessoais",
+    "carreira de proteção de dados"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

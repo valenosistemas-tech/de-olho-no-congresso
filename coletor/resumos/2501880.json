@@ -1,0 +1,24 @@
+{
+  "titulo": "Sardinha em conserva na cesta básica sem CBS e IBS",
+  "resumo": "O projeto muda a lei da reforma tributária para incluir a sardinha em lata na lista de alimentos da cesta básica. Esses alimentos têm alíquota zero dos novos impostos sobre consumo, a CBS e o IBS.",
+  "contexto": "A lei da reforma tributária (Lei Complementar 214/2025) colocou peixes na cesta básica, mas a lista de códigos deixou de fora a sardinha em conserva (código 1604.13). O autor diz que mais de 95% da sardinha pescada vira conserva, então o benefício não chegaria ao produto que as pessoas realmente compram. O projeto quer corrigir isso.",
+  "muda": [
+    "Inclui a sardinha em conserva (código 1604.13) na lista da cesta básica nacional.",
+    "Altera o item 20 do Anexo I da Lei Complementar 214/2025, tirando a sardinha da lista de exceções das conservas de peixe.",
+    "Zera as alíquotas da CBS e do IBS sobre a sardinha em lata.",
+    "Entra em vigor na data da publicação da lei."
+  ],
+  "quem_afeta": "Consumidores de sardinha enlatada, principalmente os de menor renda, e a indústria de conservas e a frota pesqueira que a abastece.",
+  "a_favor": "A sardinha em lata é um alimento barato, nutritivo e de longa duração, e sem a isenção o preço poderia subir, com alíquota estimada de 28,5% segundo o autor. Isso atingiria o consumo das famílias mais pobres e os empregos de toda a cadeia, da pesca às fábricas.",
+  "contra": "Cada produto incluído na cesta básica reduz a arrecadação, e o governo pode precisar compensar essa perda com alíquotas maiores em outros itens. Há também o argumento de que ampliar a lista de exceções torna o sistema tributário mais complexo e abre espaço para pedidos de outros setores.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "sardinha em lata",
+    "cesta básica reforma tributária",
+    "imposto sobre sardinha",
+    "conserva de peixe isenta"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

@@ -1,0 +1,24 @@
+{
+  "titulo": "Regras nacionais para o ônibus e o transporte público das cidades",
+  "resumo": "Cria uma lei geral para organizar, pagar e fiscalizar o transporte público coletivo nas cidades (ônibus, metrô e similares). Define quem manda em cada tipo de serviço, como as empresas são contratadas e de onde vem o dinheiro para manter o sistema. Também muda outras leis, como a da Mobilidade Urbana e a do Estatuto da Cidade.",
+  "contexto": "Hoje o transporte público é um serviço que a Constituição trata como direito social, mas cada cidade se vira com regras próprias, e muitos sistemas dependem quase só da passagem paga pelo passageiro. O projeto quer padronizar regras, dar mais transparência aos contratos e abrir outras fontes de dinheiro para a tarifa não ficar tão cara.",
+  "muda": [
+    "Define que prefeituras mandam no transporte dentro da cidade, estados no que liga cidades vizinhas e a União no que cruza estados, com possibilidade de consórcios regionais.",
+    "Exige que as empresas sejam contratadas por licitação e que o contrato separe a tarifa cobrada do passageiro do valor pago à empresa, com metas de qualidade.",
+    "Prevê novas fontes de dinheiro além da passagem: publicidade, estacionamento, taxas sobre apps de transporte e áreas de congestionamento, valorização de imóveis, entre outras.",
+    "Obriga que gratuidades e descontos (como para idosos) sejam pagos pelo governo que os concede, e não pelos demais passageiros, com prazo de 5 anos para as cidades se adaptarem."
+  ],
+  "quem_afeta": "Quem usa ônibus, metrô e trem nas cidades, as empresas operadoras e as prefeituras, estados e a União.",
+  "a_favor": "Defensores dizem que regras claras trazem mais qualidade, transparência e segurança nos contratos, e que ter outras fontes de dinheiro ajuda a manter a tarifa mais baixa e o serviço funcionando.",
+  "contra": "Críticos temem que novas taxas e cobranças pesem sobre motoristas e apps, que os governos locais e estaduais assumam custos que não conseguem bancar, e que as regras nacionais reduzam a autonomia das cidades.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "marco legal do transporte público",
+    "tarifa zero e subsídio ao ônibus",
+    "mobilidade urbana",
+    "financiamento do transporte coletivo"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

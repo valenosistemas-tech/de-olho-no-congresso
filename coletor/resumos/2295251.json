@@ -1,0 +1,24 @@
+{
+  "titulo": "MEI poderá faturar até R$ 130 mil por ano e ter 2 empregados",
+  "resumo": "O projeto aumenta o limite de faturamento anual do Microempreendedor Individual (MEI) para R$ 130.000,00. Também permite que o MEI mantenha até 2 empregados, cada um recebendo 1 salário mínimo ou o piso da categoria.",
+  "contexto": "O MEI é a forma simplificada de formalizar um pequeno negócio, com imposto fixo mensal e poucas obrigações. Quem passa do limite de faturamento sai do regime e passa a pagar mais impostos e a cumprir mais regras. O projeto quer dar mais espaço para esses negócios crescerem sem perder o enquadramento.",
+  "muda": [
+    "O limite de faturamento anual do MEI passa a ser de até R$ 130.000,00.",
+    "Quem começa o negócio no meio do ano tem limite proporcional: R$ 10.833,33 por mês de atividade, contando mês parcial como mês inteiro.",
+    "O MEI pode ter até 2 empregados, cada um com salário de 1 salário mínimo ou do piso da categoria, sem receber mais que isso.",
+    "Se um ou os dois empregados se afastarem legalmente, o MEI pode contratar substitutos, inclusive por prazo determinado, até o fim do afastamento."
+  ],
+  "quem_afeta": "Microempreendedores individuais, especialmente os que estão perto do limite de faturamento, e quem trabalha ou pode vir a trabalhar para eles.",
+  "a_favor": "Quem defende diz que o limite atual está defasado, trava o crescimento de pequenos negócios e empurra gente de volta à informalidade. Dizem também que permitir mais um empregado ajuda a gerar emprego formal.",
+  "contra": "Quem critica teme que negócios maiores usem o MEI para pagar menos imposto e encargos, e que isso reduza a arrecadação e a proteção previdenciária. Também há preocupação com a precarização de vagas, já que os empregados teriam salário limitado a um mínimo ou piso.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "limite do MEI",
+    "MEI R$ 130 mil",
+    "MEI contratar empregados",
+    "aumento do teto do MEI"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

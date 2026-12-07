@@ -1,0 +1,24 @@
+{
+  "titulo": "Atualiza a lei da AGU e inclui procuradores federais e do BC",
+  "resumo": "O projeto reescreve partes da lei que organiza a Advocacia-Geral da União (AGU), o órgão que defende a União na Justiça e dá orientação jurídica ao governo federal. Ele coloca de forma oficial, na lei, a Procuradoria-Geral Federal e a Procuradoria-Geral do Banco Central como parte da AGU, junto com suas carreiras. Também cria o cargo de Vice Advogado-Geral da União e uma Secretaria-Geral de Contencioso.",
+  "contexto": "A lei de 1993 que organiza a AGU não cita as carreiras de Procurador Federal e de Procurador do Banco Central, que na prática já fazem parte do órgão, criadas por leis posteriores. O governo diz que a lei está desatualizada e quer que o texto reflita a realidade. Também quer facilitar a coordenação, a supervisão e a fiscalização interna das quatro carreiras.",
+  "muda": [
+    "Procuradoria-Geral Federal e Procuradoria-Geral do Banco Central passam a constar na lei como órgãos de direção superior da AGU.",
+    "Procuradores Federais e Procuradores do Banco Central passam a ser listados como membros da AGU, ao lado de Advogados da União e Procuradores da Fazenda Nacional.",
+    "Cria-se o Vice Advogado-Geral da União, que substitui o chefe da AGU e coordena a articulação entre os órgãos; o atual cargo de Secretário-Geral de Consultoria é transformado nele.",
+    "Cria-se a Secretaria-Geral de Contencioso, que coordena a atuação da AGU no Supremo Tribunal Federal, e revogam-se trechos de leis de 1995 e 2002 sobre o tema."
+  ],
+  "quem_afeta": "Os membros das quatro carreiras jurídicas da AGU e os órgãos federais que dependem do seu trabalho jurídico.",
+  "a_favor": "Defensores dizem que a mudança põe na lei uma situação que já existe, dá mais organização à AGU e permite uniformizar a fiscalização e a gestão das carreiras. O governo afirma que não há aumento de despesa nem mudança nas atribuições de cada carreira.",
+  "contra": "Críticos podem temer que a integração mais forte reduza a autonomia de carreiras específicas, como a do Banco Central e a da Fazenda Nacional, ou concentre poder na chefia da AGU. Também há preocupação de que a criação de novos postos de direção, como o de vice, aumente a estrutura de cargos de livre indicação.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "Lei Orgânica da AGU",
+    "Advocacia-Geral da União",
+    "Procuradoria-Geral Federal",
+    "Procuradores do Banco Central"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

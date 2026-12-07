@@ -1,0 +1,24 @@
+{
+  "titulo": "Nova carreira e salários dos servidores do Tribunal de Contas da União",
+  "resumo": "O projeto reorganiza a carreira dos servidores do TCU. Atualiza o nome dos cargos, passa a exigir nível superior para os técnicos, muda a gratificação de desempenho e cria uma indenização para quem ocupa funções de confiança. Também revoga a lei que criou o quarto cargo de Ministro Substituto.",
+  "contexto": "A lei de 2001 que organiza o quadro de pessoal do TCU ainda usa nomes de cargos antigos e regras de remuneração que o Tribunal considera desatualizadas. O TCU propõe modernizar a carreira, ajustar a distribuição das funções de confiança e corrigir diferenças entre os cargos. O projeto foi apresentado pelo próprio Tribunal.",
+  "muda": [
+    "Os cargos passam a se chamar Auditor Federal de Controle Externo e Técnico Federal de Controle Externo, e o cargo de Técnico passa a exigir diploma de nível superior.",
+    "A Gratificação de Desempenho vira a Gratificação de Desempenho e Alinhamento Estratégico, entre 40% e 100%, definida por avaliação de desempenho e metas; para subir de classe na carreira, será exigida pós-graduação.",
+    "Cria a Indenização por Regime Especial de Dedicação Gerencial para quem tem função de confiança: até 25% da remuneração (10% até haver regulamento), sem imposto de renda e sem entrar na aposentadoria.",
+    "Revoga a Lei 11.854/2008, que criou o quarto cargo de Ministro Substituto do TCU, e extingue o cargo de Auxiliar de Controle Externo quando vagar."
+  ],
+  "quem_afeta": "Os servidores do quadro de pessoal do TCU, principalmente auditores, técnicos e ocupantes de funções de confiança.",
+  "a_favor": "Quem defende diz que a mudança atualiza nomes e exigências, premia o desempenho e dá retorno financeiro a quem assume funções de chefia com muito trabalho. Também afirma que a indenização não pesa na aposentadoria e que o número total de funções de confiança não aumenta.",
+  "contra": "Quem critica aponta que o projeto cria nova indenização e gratificação com custo para os cofres públicos, e que parte dela pode ficar sem teto claro até a regulamentação. Também questiona se uma lei de pessoal do próprio órgão de controle deve criar vantagens para seus servidores, e há quem discorde da exigência de pós-graduação e de nível superior para técnicos.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "carreira do TCU",
+    "salário servidores TCU",
+    "reestruturação Tribunal de Contas da União",
+    "Auditor Federal de Controle Externo"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

@@ -1,0 +1,24 @@
+{
+  "titulo": "Novas regras e mais controle no seguro-defeso do pescador artesanal",
+  "resumo": "A medida muda as regras do seguro-defeso, o benefício pago ao pescador artesanal nos meses em que a pesca é proibida para as espécies se reproduzirem. O pedido passa a ser feito no Ministério do Trabalho e Emprego, com mais exigências de comprovação e punições mais duras para fraude. Também limita o gasto total com o benefício a cada ano.",
+  "contexto": "Hoje o pedido do seguro-defeso é analisado pelo INSS, e há suspeitas de pagamentos a quem não é pescador de verdade. O governo quer reforçar a conferência dos dados e a fiscalização, sem aumentar a despesa prevista no orçamento.",
+  "muda": [
+    "O Ministério do Trabalho e Emprego passa a receber os pedidos e a aprovar os beneficiários, no lugar do INSS (para defesos que começam a partir de 1º de novembro de 2025).",
+    "O pescador precisa fazer registro biométrico (digitais, por exemplo), estar no CadÚnico e comprovar que mora no município da área do defeso ou em um vizinho.",
+    "É preciso apresentar notas de venda do pescado de pelo menos 6 dos 12 meses anteriores e, entre um defeso e outro, enviar relatório periódico sobre a venda da produção.",
+    "Quem usar fraude fica 3 anos sem poder pedir o benefício e pode ter o registro de pescador cancelado por 3 anos; valores recebidos indevidamente são descontados automaticamente de benefícios futuros."
+  ],
+  "quem_afeta": "Pescadores profissionais artesanais que recebem o seguro-defeso e os órgãos que cuidam do benefício (Ministério do Trabalho, INSS e Ministério da Pesca).",
+  "a_favor": "Defensores dizem que o cruzamento de dados, a biometria e a comprovação de venda ajudam a barrar fraudes e garantem que o dinheiro chegue a quem realmente vive da pesca. Também apontam que o pedido pelo celular ou pelo portal facilita o acesso.",
+  "contra": "Críticos temem que a burocracia e a tecnologia exigidas dificultem o acesso de pescadores com pouca escolaridade ou internet precária, e que o teto de gastos deixe gente de fora em anos de mais pedidos. Também questionam o uso de medida provisória para mudar regras de um benefício de sobrevivência.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "seguro-defeso",
+    "seguro-desemprego do pescador",
+    "defeso da pesca",
+    "benefício do pescador artesanal"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

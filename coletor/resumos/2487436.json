@@ -1,0 +1,24 @@
+{
+  "titulo": "Isenção do IR até R$ 5 mil e imposto mínimo para altas rendas",
+  "resumo": "O projeto zera o Imposto de Renda de quem ganha até R$ 5 mil por mês e reduz o imposto de quem ganha até R$ 7 mil. Para compensar, cria um imposto mínimo sobre quem recebe mais de R$ 600 mil por ano e passa a cobrar imposto sobre lucros e dividendos de valores altos.",
+  "contexto": "Hoje, quem ganha a partir de cerca de R$ 2.428 por mês já paga Imposto de Renda, enquanto lucros e dividendos que empresas pagam aos sócios são isentos. O governo diz que, com isso, quem tem renda muito alta acaba pagando proporcionalmente menos imposto. O projeto quer aliviar a conta da classe média e baixa e aumentar a tributação no topo.",
+  "muda": [
+    "Quem recebe até R$ 5.000 por mês não paga Imposto de Renda; entre R$ 5.000,01 e R$ 7.000 o desconto diminui aos poucos até acabar, a partir de 2026.",
+    "Na declaração anual, quem tem rendimentos tributáveis até R$ 60.000 não paga imposto; o desconto diminui até R$ 84.000, a partir da declaração de 2027 (ano-base 2026).",
+    "Lucros e dividendos pagos por uma empresa a uma pessoa física acima de R$ 50.000 no mês passam a ter 10% retidos na fonte, como antecipação.",
+    "Quem recebe mais de R$ 600.000 por ano passa a pagar um imposto mínimo de até 10% (alíquota cheia a partir de R$ 1,2 milhão), com desconto do que já foi pago e um redutor para evitar tributação excessiva sobre o lucro da empresa. Lucros enviados ao exterior pagam 10% na fonte."
+  ],
+  "quem_afeta": "Trabalhadores que ganham até R$ 7 mil por mês, de um lado, e pessoas com renda anual acima de R$ 600 mil e sócios que recebem dividendos altos, de outro.",
+  "a_favor": "Defensores dizem que o projeto dá mais renda a quem ganha menos, o que também estimula o consumo, e corrige uma distorção em que os mais ricos, que vivem de lucros e dividendos isentos, pagam proporcionalmente menos imposto.",
+  "contra": "Críticos temem que a tributação de dividendos reduza investimentos, aumente a burocracia e a insegurança para empresas e sócios, e questionam se a arrecadação nova cobrirá de fato a perda de receita com a isenção, já que o impacto do redutor não foi estimado.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "isenção do Imposto de Renda até R$ 5 mil",
+    "taxação dos super-ricos",
+    "imposto sobre dividendos",
+    "reforma do Imposto de Renda"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

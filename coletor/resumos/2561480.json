@@ -1,0 +1,24 @@
+{
+  "titulo": "Cria a Bancada Cristã como grupo formal na Câmara dos Deputados",
+  "resumo": "O projeto muda o Regimento Interno (as regras de funcionamento da Câmara) para criar oficialmente a Bancada Cristã, formada por deputados que se declaram cristãos. O grupo teria coordenação própria e espaço fixo para falar no plenário toda semana.",
+  "contexto": "Hoje existem na Câmara as frentes parlamentares (grupos de deputados ligados a um tema, como a Frente Parlamentar Evangélica e a Católica), mas elas não fazem parte formal do Regimento. Os autores querem dar à representação cristã um status institucional, com voz nas reuniões de lideranças e tempo de fala no plenário.",
+  "muda": [
+    "A Bancada Cristã passa a existir no Regimento, com 1 coordenador(a)-geral e 3 vice-coordenadores(as), que substituem o titular em ordem.",
+    "Quem faz parte é definido pela autodeclaração de fé cristã, feita em formulário de adesão no início da legislatura (o mandato de 4 anos).",
+    "A Bancada participa, com voz e voto, das reuniões de líderes convocadas pelo presidente da Câmara.",
+    "A Bancada ganha 5 minutos por semana nas Comunicações de Liderança (o momento em que líderes falam no plenário) para expor sua posição sobre votações."
+  ],
+  "quem_afeta": "Os deputados federais, principalmente os que se declaram cristãos, e o modo como a Câmara organiza as reuniões de líderes e os tempos de fala.",
+  "a_favor": "Defensores dizem que mais de 80% dos brasileiros se declaram cristãos e que essa realidade deve ter organização e voz no Parlamento, em linha com a liberdade religiosa e o pluralismo político. O texto prevê que não haverá custo adicional para a Câmara.",
+  "contra": "Críticos apontam que o Estado é laico e que dar voto e tempo de fala fixos a um grupo definido pela religião pode favorecer uma fé específica e abrir espaço para outros grupos religiosos pedirem o mesmo. Também questionam a autodeclaração como critério e o peso de um grupo não partidário nas reuniões de líderes.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "Bancada Cristã",
+    "bancada evangélica",
+    "frente parlamentar cristã",
+    "Regimento Interno da Câmara"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

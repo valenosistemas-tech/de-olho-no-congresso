@@ -1,0 +1,24 @@
+{
+  "titulo": "Garantia do FGO para empréstimos do Pronaf a agricultores familiares",
+  "resumo": "O projeto permite usar até R$ 500 milhões de recursos do Fundo Garantidor de Operações (FGO) que hoje estão parados para dar garantia a empréstimos do Pronaf. O Pronaf é o programa de crédito rural para agricultores familiares. Com a garantia, o banco tem mais segurança para emprestar e corre menos risco se o agricultor não conseguir pagar.",
+  "contexto": "O FGO é um fundo criado para garantir parte dos empréstimos de pequenos negócios, e a Lei 13.999/2020 trata do programa de crédito para micro e pequenas empresas (Pronampe). Parte do dinheiro do fundo não está comprometida com nenhuma operação. O projeto quer aproveitar essa sobra para facilitar o crédito a quem produz em pequena escala no campo.",
+  "muda": [
+    "Até R$ 500 milhões do FGO que não estão comprometidos poderão cobrir empréstimos do Pronaf.",
+    "Bancos que dão crédito rural pelo Pronaf poderão pedir essa garantia ao fundo, conforme o estatuto do FGO.",
+    "Os ministérios do Desenvolvimento Agrário e da Fazenda vão definir, em ato conjunto, os limites da garantia e quais agricultores e cooperativas poderão ser atendidos.",
+    "Não será cobrada dos bancos a comissão que normalmente se paga ao fundo pela garantia, e o valor que o fundo pode pagar fica limitado ao dinheiro reservado para o Pronaf."
+  ],
+  "quem_afeta": "Agricultores familiares e suas cooperativas de produção, os bancos que concedem crédito rural pelo Pronaf e o próprio FGO, que tem a União entre os cotistas.",
+  "a_favor": "Quem defende diz que a garantia reduz o risco dos bancos e pode ampliar o acesso e baratear o crédito para o pequeno produtor, usando dinheiro que já existe no fundo e sem exigir novo gasto direto.",
+  "contra": "Quem critica teme que o dinheiro do fundo, que é de cotistas incluindo a União, seja usado para cobrir calotes, e que a isenção da comissão enfraqueça o fundo e transfira risco ao poder público. Há também o receio de desviar recursos pensados para as micro e pequenas empresas.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "Pronaf",
+    "crédito para agricultura familiar",
+    "Fundo Garantidor de Operações",
+    "FGO"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}
