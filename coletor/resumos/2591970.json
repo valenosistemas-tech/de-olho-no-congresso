@@ -1,0 +1,24 @@
+{
+  "titulo": "Cria a Universidade Federal Indígena, com sede em Brasília",
+  "resumo": "O projeto cria a Universidade Federal Indígena (Unind), ligada ao Ministério da Educação, com sede em Brasília e possibilidade de campi em várias regiões do país. Ela oferecerá ensino, pesquisa e extensão voltados aos povos indígenas, unindo conhecimento científico e saberes tradicionais. Reitor e vice-reitor terão de ser docentes indígenas.",
+  "contexto": "Desde a Constituição de 1988 o acesso de indígenas à educação cresceu, com políticas como a Lei de Cotas. Mesmo assim, povos indígenas pedem há anos uma universidade que reflita suas culturas, línguas e formas de conhecimento. O governo diz que a proposta vem de grupos de trabalho desde 2012 e de seminários de escuta em vinte localidades em 2024.",
+  "muda": [
+    "Cria uma universidade federal (autarquia) própria para os povos indígenas, com sede em Brasília e campi possíveis em várias regiões.",
+    "Permite processos seletivos próprios, ouvidas as comunidades, com um percentual mínimo de vagas para candidatos indígenas.",
+    "Exige que reitor e vice-reitor sejam docentes indígenas.",
+    "Prevê concursos públicos com percentual mínimo de indígenas aprovados; professores e técnicos serão criados em lei específica e a implantação depende de verba no Orçamento da União."
+  ],
+  "quem_afeta": "Estudantes, professores e comunidades indígenas, além de servidores e do Ministério da Educação, que fará a implantação.",
+  "a_favor": "Defensores dizem que a universidade responde a uma reivindicação antiga dos povos indígenas, valoriza suas línguas e saberes e forma profissionais para gerir territórios e defender direitos.",
+  "contra": "Críticos questionam o custo de criar mais uma universidade federal e a dependência de verba futura. Alguns também preferem ampliar vagas e permanência de indígenas nas universidades já existentes, e questionam a exigência de que reitor e vice sejam indígenas.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "Universidade Federal Indígena",
+    "Unind",
+    "universidade indígena",
+    "faculdade para indígenas"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

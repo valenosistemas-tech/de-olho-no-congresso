@@ -1,0 +1,24 @@
+{
+  "titulo": "Regras próprias para os Campos de Altitude da Mata Atlântica",
+  "resumo": "O projeto cria uma lei específica para os campos de altitude (vegetação de capim e arbustos em serras e planaltos) que fazem parte da Mata Atlântica. Eles saem do alcance da Lei da Mata Atlântica e passam a ter regras próprias, que permitem atividades agrícolas e pecuárias e exigem autorização e compensação para cortar a vegetação.",
+  "contexto": "Hoje, a Lei da Mata Atlântica trata os campos de altitude com as mesmas restrições das florestas do bioma. Quem defende o projeto diz que isso impede produtores do Sul, como nos Campos de Cima da Serra, de usar suas terras e gera multas. O texto quer manter a proteção, mas com regras mais adequadas a esse tipo de vegetação.",
+  "muda": [
+    "Define os campos de altitude pela faixa de altitude e pela latitude (por exemplo, de 400 a 1.000 m acima de 24º S).",
+    "Altera a Lei da Mata Atlântica para tirar os campos de altitude da lista do bioma e criar um regime jurídico próprio para eles.",
+    "Para cortar vegetação primária ou secundária em estágio avançado ou médio, exige autorização e compensação (área equivalente à desmatada, 50% ou 10%, conforme o caso). Em áreas urbanas e regiões metropolitanas, vale 50% dessa compensação.",
+    "Dispensa autorização para pequenos produtores e populações tradicionais que retirem plantas nativas de forma eventual, para consumo próprio, sem fim comercial."
+  ],
+  "quem_afeta": "Produtores rurais e pecuaristas de regiões de campos de altitude, principalmente no Sul do país, além de órgãos ambientais e comunidades tradicionais.",
+  "a_favor": "Quem apoia diz que a lei atual trata campos como se fossem florestas, inviabiliza a produção tradicional, que mantém a vegetação campestre, e gera multas a quem só quer sobreviver da terra. O projeto manteria a proteção e daria segurança jurídica.",
+  "contra": "Quem critica teme que sair da Lei da Mata Atlântica enfraqueça a proteção de um ecossistema raro e rico em espécies, facilite a conversão dos campos em lavouras e permita regularizar áreas já desmatadas.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "Campos de Altitude",
+    "Campos de Cima da Serra",
+    "Lei da Mata Atlântica",
+    "campos de altitude e produtores rurais"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

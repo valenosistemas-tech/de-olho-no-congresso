@@ -1,0 +1,24 @@
+{
+  "titulo": "Penas maiores para furto, roubo, receptação e fraude bancária",
+  "resumo": "O projeto aumenta as penas de prisão para furto e roubo. A versão atual também endurece as penas de receptação (comprar ou vender coisa roubada) e de interromper serviços como telefone e internet, e cria crimes novos, como o de fraude bancária.",
+  "contexto": "Hoje, o furto tem pena de 1 a 4 anos de prisão e o roubo, de 4 a 10 anos. O autor diz que essas penas não inibem o crime e cita o aumento de roubos e furtos de celulares e veículos em 2022. O texto original só mexia em furto e roubo; a nova ementa amplia a mudança para outros crimes ligados ao patrimônio.",
+  "muda": [
+    "Furto passa a ter pena de 4 a 8 anos de prisão, mais multa (hoje é de 1 a 4 anos).",
+    "Roubo passa a ter pena de 8 a 20 anos de prisão, mais multa (hoje é de 4 a 10 anos).",
+    "Segundo a ementa atualizada, as penas de receptação, receptação de animal e interrupção de serviços telefônicos, de internet e de utilidade pública também aumentam.",
+    "Segundo a ementa atualizada, ficam criados os crimes de recepção de animal doméstico e de fraude bancária."
+  ],
+  "quem_afeta": "Quem comete ou é acusado desses crimes, as vítimas, a polícia, a Justiça e o sistema prisional.",
+  "a_favor": "Quem defende diz que penas mais duras aumentam o custo de cometer o crime e reduzem a sensação de impunidade, protegendo quem é vítima de roubos e furtos.",
+  "contra": "Quem critica diz que o aumento do rigor não costuma reduzir o crime, pode lotar ainda mais os presídios e tratar de forma muito dura casos de furto de pequeno valor, sem investir em prevenção e investigação.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "aumento da pena de furto",
+    "aumento da pena de roubo",
+    "endurecimento do Código Penal",
+    "fraude bancária crime"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

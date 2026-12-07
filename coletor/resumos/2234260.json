@@ -1,0 +1,24 @@
+{
+  "titulo": "Estatuto do Aprendiz: novas regras para jovens aprendizes",
+  "resumo": "O projeto cria um Estatuto do Aprendiz que reúne em uma só lei as regras do contrato de aprendizagem para jovens de 14 a 24 anos incompletos. Ele define direitos do aprendiz, obrigações das empresas e das entidades que oferecem os cursos, e revoga a atual Lei da Aprendizagem e os artigos da CLT sobre o tema.",
+  "contexto": "Hoje as regras do trabalho de aprendizes estão espalhadas na CLT, na Lei 10.097/2000 e em portarias e instruções do antigo Ministério do Trabalho. Os autores dizem que isso gera insegurança jurídica e que o desemprego entre jovens é alto (43,6% entre 14 e 17 anos e 28,1% entre 18 e 24, segundo o IBGE de 2018), e querem incentivar mais contratações.",
+  "muda": [
+    "Reúne em uma lei única o contrato de aprendizagem, que dura até 3 anos, com exceções (por exemplo, para pessoas com deficiência) e prorrogação para quem começa com 14 ou 15 anos.",
+    "Mantém a cota de aprendizes entre 4% e 15% dos empregados, com percentuais mínimos menores para estabelecimentos muito grandes. Jovens em situação de vulnerabilidade contam em dobro na cota.",
+    "Fixa jornada de até 6 horas por dia (até 8 para quem já concluiu o ensino básico), vale-transporte, férias coladas às férias escolares e FGTS de 2%. Garante estabilidade provisória a aprendiz gestante e a quem recebe auxílio-doença acidentário.",
+    "Exige 400 horas teóricas no mínimo, permite até 25% das aulas à distância (75% para micro e pequenas empresas) e proíbe cobrar qualquer valor do aprendiz. Prevê multa de R$ 1.000 por aprendiz irregular e revoga a Lei 10.097/2000 e os arts. 428 a 433 da CLT."
+  ],
+  "quem_afeta": "Adolescentes e jovens de 14 a 24 anos que trabalham como aprendizes, empresas obrigadas a ter cota, e entidades como Senai, Senac e ONGs que oferecem os cursos.",
+  "a_favor": "Defensores dizem que uma lei única e atualizada dá segurança jurídica às empresas, estimula mais contratações de jovens e mantém a proteção ao estudo e à saúde do aprendiz. Também apontam que o programa já ajuda egressos a estudar e trabalhar.",
+  "contra": "Críticos temem que mudanças como mais aulas à distância, cumprimento alternativo da cota e regras específicas para pequenas empresas reduzam a qualidade da formação e a proteção dos jovens. Também preocupa a revogação de normas antigas e o risco de enfraquecer a fiscalização.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "Estatuto do Aprendiz",
+    "jovem aprendiz",
+    "Lei da Aprendizagem",
+    "cota de aprendizes"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

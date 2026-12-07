@@ -1,0 +1,24 @@
+{
+  "titulo": "Regras para serviços de vídeo por demanda, como Netflix",
+  "resumo": "O projeto cria regras para empresas que vendem filmes e séries pela internet, como Netflix e similares. Elas teriam de se cadastrar na Ancine (agência do cinema), oferecer uma cota de títulos brasileiros, dar destaque a eles no catálogo e pagar uma contribuição sobre o faturamento para financiar a produção nacional.",
+  "contexto": "Hoje a TV por assinatura segue regras sobre conteúdo brasileiro e paga contribuições ao setor audiovisual, mas os serviços de streaming (vídeo pela internet) não têm obrigações equivalentes. O texto original do projeto, de 2017, quer igualar o tratamento entre os dois tipos de serviço e garantir apoio à produção brasileira. O texto foi votado e modificado na Câmara em novembro de 2025.",
+  "muda": [
+    "As empresas de vídeo por demanda passam a precisar de credenciamento na Ancine para operar, inclusive as sediadas no exterior que atendem o público brasileiro.",
+    "O catálogo deve ter uma cota de títulos de produtoras brasileiras, definida pela Ancine, sendo metade de produtoras independentes. Microempresas e pequenas empresas do Simples Nacional ficam de fora.",
+    "Obras brasileiras devem ter destaque nos menus e buscas, em todos os gêneros do catálogo.",
+    "A empresa paga uma contribuição (Condecine) de 0% a 4% da receita bruta no país, conforme o tamanho. Pode abater até 30% desse valor investindo em obras brasileiras independentes, e 30% dos recursos vão para produtoras do Norte, Nordeste e Centro-Oeste."
+  ],
+  "quem_afeta": "Plataformas de streaming nacionais e estrangeiras, produtoras brasileiras de audiovisual e quem assiste conteúdo por demanda.",
+  "a_favor": "Quem defende diz que os serviços de streaming competem com a TV por assinatura, que já tem obrigações, e que a contribuição e as cotas ajudam a financiar e dar visibilidade à produção brasileira, inclusive a regional.",
+  "contra": "Quem se opõe teme que a contribuição e as cotas aumentem custos, que podem ser repassados às assinaturas ou levar empresas a reduzir o catálogo oferecido no Brasil, além de ver risco de excesso de intervenção estatal na escolha do que o público assiste.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "lei do streaming",
+    "regulação do streaming",
+    "Condecine streaming",
+    "cota de conteúdo brasileiro na Netflix"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

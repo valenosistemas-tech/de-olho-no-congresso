@@ -1,0 +1,24 @@
+{
+  "titulo": "Novo adicional por qualificação para servidores do Judiciário",
+  "resumo": "O projeto muda as regras do Adicional de Qualificação (AQ), um valor extra no salário dos servidores do Judiciário da União que fazem cursos, pós-graduação, mestrado, doutorado ou certificações. O valor passa a ser calculado com base em um 'Valor de Referência' (VR), igual a 6,5% do valor integral da função comissionada CJ-1, e cada tipo de título vale um múltiplo desse VR.",
+  "contexto": "Hoje o AQ já existe na lei das carreiras do Judiciário, mas os critérios e percentuais são outros. O projeto, enviado pelos presidentes do STF e dos demais tribunais superiores, quer padronizar o cálculo e estimular a qualificação, além de reduzir a saída de servidores qualificados para outras carreiras. A despesa fica condicionada a autorização no orçamento e aos limites do Regime Fiscal Sustentável.",
+  "muda": [
+    "Doutorado vale 5 vezes o VR e mestrado 3,5 vezes, sem acumular entre si e absorvendo adicionais menores (exceto o de ações de capacitação).",
+    "Especialização vale 1 VR (até 2 cursos), segundo curso de graduação vale 1 VR e certificação profissional vale 0,5 VR (até 2); a soma desses três tem teto de 2 VR.",
+    "Conjunto de 120 horas de capacitação vale 0,2 VR (até 3 conjuntos), pode somar com os demais, e certificações e capacitações valem por 4 anos.",
+    "O adicional entra no cálculo de aposentadorias e pensões se o título foi obtido antes da aposentadoria; técnicos judiciários com nível médio têm direito ao AQ da primeira graduação, e quem recebia vantagem pessoal equivalente tem o valor convertido em AQ."
+  ],
+  "quem_afeta": "Servidores do Poder Judiciário da União, especialmente técnicos e analistas que fazem ou já têm cursos de pós-graduação, graduação e certificações.",
+  "a_favor": "Defensores dizem que o texto dá regras claras e uniformes, valoriza quem se qualifica e ajuda a manter servidores preparados nos tribunais, com gasto limitado pelo orçamento de cada órgão.",
+  "contra": "Críticos apontam que o benefício aumenta despesa com pessoal e cria privilégio para uma categoria, num momento de limites fiscais, e que a lei fixa regras de forma centralizada em cima de títulos que nem sempre se refletem em melhor serviço.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "adicional de qualificação",
+    "AQ servidores do Judiciário",
+    "aumento servidores Judiciário",
+    "gratificação por pós-graduação"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

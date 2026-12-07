@@ -1,0 +1,24 @@
+{
+  "titulo": "Teto para encargo na conta de luz e contratação de hidrelétricas",
+  "resumo": "A medida limita o valor da Conta de Desenvolvimento Energético (CDE), um fundo pago na conta de luz que banca subsídios do setor elétrico. Também prevê a contratação de pequenas hidrelétricas e muda regras para a União vender o gás natural que recebe do pré-sal.",
+  "contexto": "O Congresso derrubou vetos da lei das eólicas offshore, o que obrigaria a contratação de várias fontes de energia, e o governo diz que isso poderia custar até R$ 35 bilhões por ano. A CDE vem crescendo e deve chegar perto de R$ 50 bilhões em 2025. O governo quer segurar esses custos e aproveitar para facilitar a venda do gás da União a preços menores.",
+  "muda": [
+    "A parte da CDE paga pelos consumidores fica limitada ao valor total de despesas previsto no orçamento de 2026. Se faltar dinheiro, os beneficiários da CDE pagam a diferença, com exceções como a tarifa social (baixa renda) e a universalização da energia.",
+    "Esse pagamento extra começa com 50% em 2027 e chega a 100% a partir de 2028.",
+    "Prevê a contratação de até 3.000 MW de hidrelétricas de até 50 MW em leilão até o primeiro trimestre de 2026, e até 4.900 MW no total. Toda contratação de energia fica limitada à necessidade apontada pelo planejamento do setor.",
+    "A PPSA (estatal que gere o petróleo e o gás da União) poderá contratar escoamento, processamento e transporte de gás, e o CNPE (conselho de política energética) definirá as condições e o valor de acesso a essas estruturas. Também ficam revogados os artigos 20 e 21 da lei de privatização da Eletrobras."
+  ],
+  "quem_afeta": "Consumidores de energia elétrica, empresas que recebem benefícios da CDE, geradoras de energia e indústrias que compram gás natural.",
+  "a_favor": "Quem defende diz que o teto segura a alta da conta de luz e que trocar térmicas inflexíveis por hidrelétricas menores sai mais barato. Também afirmam que facilitar a venda do gás da União baixa o preço para a indústria.",
+  "contra": "Críticos dizem que o teto pode jogar custos sobre os beneficiários da CDE e, no fim, sobre os consumidores. Também apontam que uma medida provisória não seria o instrumento adequado para mexer em temas tão amplos e que a contratação de hidrelétricas ainda traz custos.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "conta de luz",
+    "CDE",
+    "Conta de Desenvolvimento Energético",
+    "gás natural da União"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

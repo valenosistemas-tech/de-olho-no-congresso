@@ -1,0 +1,24 @@
+{
+  "titulo": "Comitê que administra o novo imposto sobre consumo (IBS) e regras de herança",
+  "resumo": "O projeto cria o Comitê Gestor do IBS, órgão que vai administrar o novo imposto sobre consumo de estados e municípios. Também define como será o processo de cobrança e de defesa de quem for multado, como o dinheiro arrecadado será dividido entre estados e municípios e quais as regras do imposto sobre herança e doação.",
+  "contexto": "A reforma tributária de 2023 vai trocar o ICMS (dos estados) e o ISS (dos municípios) por um único imposto, o IBS. Como ele será de estados e municípios juntos, é preciso criar um órgão comum para cobrar, fiscalizar e repartir o dinheiro. O projeto regulamenta esses pontos que a reforma deixou para uma lei complementar (lei que detalha regras da Constituição).",
+  "muda": [
+    "Cria o Comitê Gestor do IBS, com representantes de estados e municípios, para administrar o imposto.",
+    "Define como funciona o processo administrativo quando o Fisco multa ou cobra um contribuinte do IBS, e como a pessoa ou empresa pode se defender.",
+    "Estabelece os critérios para dividir o dinheiro do IBS entre estados, Distrito Federal e municípios, e como usar saldos de crédito de ICMS que as empresas já têm.",
+    "Fixa regras para o imposto sobre herança e doação (ITCMD) e faz ajustes no Código Tributário Nacional, na Lei Kandir e nas regras do Simples Nacional."
+  ],
+  "quem_afeta": "Empresas de todos os portes, governos estaduais e municipais e quem recebe herança ou doação.",
+  "a_favor": "Quem defende diz que um órgão único e regras claras dão segurança às empresas, reduzem disputas entre estados e municípios e permitem que a reforma tributária funcione na prática, com um imposto só e fiscalização padronizada.",
+  "contra": "Críticos temem que o comitê concentre muito poder e tenha pouca transparência e controle externo, além de preocupações com a divisão da arrecadação entre os entes e com possíveis aumentos no imposto sobre herança e doação, conforme as regras de cada estado.",
+  "leu_texto_completo": false,
+  "apelidos": [
+    "Comitê Gestor do IBS",
+    "regulamentação da reforma tributária",
+    "imposto sobre herança ITCMD",
+    "IBS e CBS"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

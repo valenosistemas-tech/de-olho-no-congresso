@@ -1,0 +1,23 @@
+{
+  "titulo": "Aumenta o número de desembargadores do TRF da 5ª Região",
+  "resumo": "O projeto muda a lei que define como é formado o Tribunal Regional Federal da 5ª Região, com sede em Recife. A ideia é criar mais cargos de desembargador (juiz que atua no tribunal de segunda instância) nesse tribunal. Ele atende Alagoas, Ceará, Paraíba, Pernambuco, Rio Grande do Norte e Sergipe.",
+  "contexto": "O TRF5 é o tribunal que revisa decisões de juízes federais desses seis estados. A quantidade de desembargadores está fixada em lei, atualmente a Lei nº 9.967, de 2000. O pedido veio do próprio Judiciário, que quer ampliar a equipe para dar conta dos processos que chegam ao tribunal.",
+  "muda": [
+    "Aumenta a quantidade de cargos de desembargador federal no TRF da 5ª Região.",
+    "Altera a lei de 2000 que define a composição desse tribunal.",
+    "Cria os cargos necessários para essa ampliação."
+  ],
+  "quem_afeta": "Quem tem processo na Justiça Federal em Alagoas, Ceará, Paraíba, Pernambuco, Rio Grande do Norte e Sergipe, além de juízes e servidores do tribunal.",
+  "a_favor": "Quem defende diz que mais desembargadores permitem julgar os recursos com mais rapidez e distribuir melhor o volume de processos, o que tende a encurtar a espera de quem recorre à Justiça Federal.",
+  "contra": "Quem critica aponta que novos cargos aumentam os gastos públicos com salários e estrutura, e que a demora pode ser tratada com melhor organização e tecnologia, sem ampliar o número de magistrados.",
+  "leu_texto_completo": false,
+  "apelidos": [
+    "novos desembargadores TRF5",
+    "TRF da 5ª Região",
+    "Tribunal Regional Federal Recife",
+    "cargos de desembargador federal"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

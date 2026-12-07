@@ -1,0 +1,24 @@
+{
+  "titulo": "Define o que é chocolate e o mínimo de cacau em cada tipo",
+  "resumo": "O projeto cria definições oficiais para produtos de cacau, como chocolate amargo, ao leite e branco, e fixa a quantidade mínima de cacau em cada um. Também permite que o rótulo informe o percentual de cacau do produto, nacional ou importado.",
+  "contexto": "Hoje há produtos vendidos com aparência e nome de chocolate que têm pouco cacau, e o consumidor tem dificuldade de saber o que está comprando. O projeto quer padronizar os nomes e dar mais clareza na hora da compra. No Plenário da Câmara, em 17/03/2026, um requerimento ligado ao projeto foi rejeitado por 318 votos a 44.",
+  "muda": [
+    "Chocolate amargo ou meio amargo precisa ter no mínimo 35% de sólidos de cacau.",
+    "Chocolate ao leite precisa ter no mínimo 25% de sólidos de cacau e 14% de sólidos de leite.",
+    "Chocolate branco precisa ter no mínimo 20% de manteiga de cacau e 14% de sólidos de leite.",
+    "Produtos que não atingem esses mínimos devem usar nomes como 'chocolate composto', 'cobertura sabor chocolate' ou 'achocolatado', sem induzir o consumidor a erro."
+  ],
+  "quem_afeta": "Consumidores de chocolate e fabricantes e importadores de chocolates e derivados de cacau.",
+  "a_favor": "Quem defende diz que o consumidor passa a saber o que está comprando e que produtos com pouco cacau não podem mais se passar por chocolate, o que também valoriza quem usa mais cacau.",
+  "contra": "Quem critica diz que as regras podem aumentar custos de adaptação de rótulos e receitas, sobretudo para pequenos fabricantes, e que a informação do percentual no rótulo é opcional, o que limita o ganho de transparência.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "lei do chocolate",
+    "percentual de cacau no rótulo",
+    "o que é chocolate",
+    "chocolate com pouco cacau"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

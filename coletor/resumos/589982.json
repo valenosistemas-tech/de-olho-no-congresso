@@ -1,0 +1,24 @@
+{
+  "titulo": "Cria o crime de desaparecimento forçado de pessoas e o torna hediondo",
+  "resumo": "O projeto define como crime o desaparecimento forçado de uma pessoa, ou seja, quando alguém é privado de liberdade e o paradeiro dela é escondido ou negado. Também coloca esse crime na lista dos crimes hediondos (os considerados mais graves pela lei, com regras mais duras). O texto prevê ainda redução de pena para o condenado que ajudar a localizar a vítima ou a identificar os autores.",
+  "contexto": "Hoje o Código Penal brasileiro não tem um crime com esse nome. Casos desse tipo costumam ser tratados por outros crimes, como sequestro ou ocultação de cadáver, que não descrevem toda a situação. O projeto quer preencher essa lacuna e tratar o tema de forma específica, o que também envolve compromissos internacionais sobre direitos humanos.",
+  "muda": [
+    "Cria no Código Penal o artigo 149-A, que define o crime de desaparecimento forçado de pessoa.",
+    "Inclui esse crime na lista de crimes hediondos, que têm tratamento mais rigoroso na lei.",
+    "Prevê pena de reclusão (prisão em regime mais duro) para quem cometer o crime.",
+    "Permite reduzir a pena de quem colaborar e der informações que levem à localização da vítima ou à identificação dos autores."
+  ],
+  "quem_afeta": "Afeta principalmente vítimas e familiares de pessoas desaparecidas em situações de violência ou abuso de poder, e quem poderia ser acusado desse crime.",
+  "a_favor": "Quem defende diz que um crime com nome e regras próprias facilita investigar e punir esses casos, dá resposta às famílias e alinha o país a tratados internacionais. A redução de pena para quem colaborar pode ajudar a encontrar vítimas.",
+  "contra": "Críticos apontam que a definição do crime precisa ser muito clara para não gerar dúvidas na aplicação, e que endurecer penas nem sempre reduz esse tipo de crime. Há também quem questione benefícios de pena para quem participou do desaparecimento.",
+  "leu_texto_completo": false,
+  "apelidos": [
+    "desaparecimento forçado",
+    "crime hediondo",
+    "pessoas desaparecidas",
+    "tipificação de desaparecimento"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

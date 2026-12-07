@@ -1,0 +1,24 @@
+{
+  "titulo": "Reduz impostos da indústria química e petroquímica em 2026",
+  "resumo": "O projeto reduz, durante 2026, as alíquotas de PIS/Pasep e Cofins (tributos federais sobre vendas e importações) pagas pela indústria química e petroquímica na compra de certos insumos, como gás natural, eteno, propeno e benzeno. Também limita o custo dessa renúncia de impostos a R$ 1,1 bilhão no ano e dispensa o projeto de algumas regras de controle fiscal.",
+  "contexto": "Hoje existe o Regime Especial da Indústria Química (REIQ), que dá alíquotas menores de PIS/Cofins ao setor. A Reforma Tributária vai extinguir esses tributos a partir de 2027, e um novo programa (PRESIQ) começa em 2027. O projeto cria uma regra de transição para 2026, em um setor que, segundo a justificação, tem mais de 30% da capacidade parada e disputa mercado com produtos importados.",
+  "muda": [
+    "De março a dezembro de 2026, as alíquotas de PIS/Pasep e Cofins nas vendas e importações de insumos químicos cobertos caem para 0,62% e 2,83% (de janeiro a fevereiro de 2026 ficam em 1,52% e 7%).",
+    "Amplia a lista de produtos que podem usar a alíquota reduzida, tanto em vendas internas quanto em importações.",
+    "Empresas que pedirem habilitação ao REIQ pela primeira vez poderão usar 1º de dezembro de 2025 como data de referência para cumprir uma exigência da lei.",
+    "Limita a R$ 1,1 bilhão em 2026 a renúncia fiscal do benefício previsto no art. 57-D da Lei 11.196/2005 e afasta, para esta lei, regras da Lei de Responsabilidade Fiscal e da LDO 2026 sobre novos benefícios tributários."
+  ],
+  "quem_afeta": "Indústrias químicas e petroquímicas, que pagariam menos imposto, e o governo federal, que deixaria de arrecadar.",
+  "a_favor": "Defensores dizem que a química é a base de várias cadeias produtivas e enfrenta gás caro, ociosidade alta e concorrência de importados, e que a medida garante estabilidade até o novo programa começar em 2027. Afirmam também que a perda de receita está prevista no orçamento e será compensada.",
+  "contra": "Críticos apontam que a medida reduz a arrecadação em um momento de contas públicas apertadas e que dispensar regras de responsabilidade fiscal e de controle de benefícios tributários abre um precedente. Também questionam se benefícios a um setor específico geram resultados proporcionais ao custo.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "REIQ",
+    "benefício fiscal indústria química",
+    "PIS Cofins indústria química",
+    "PRESIQ"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

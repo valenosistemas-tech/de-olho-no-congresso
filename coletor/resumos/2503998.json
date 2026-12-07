@@ -1,0 +1,24 @@
+{
+  "titulo": "Acesso da ANP às notas fiscais de empresas de combustíveis",
+  "resumo": "O projeto permite que a ANP (agência que regula petróleo, gás e combustíveis) peça aos órgãos de fiscalização de impostos os dados das notas fiscais eletrônicas das empresas que ela regula. Esses dados mostram produção, venda, estoques e preços de combustíveis. A ANP teria de manter esses dados em sigilo.",
+  "contexto": "Hoje a ANP fiscaliza o setor de combustíveis sem acesso direto às notas fiscais das empresas, que ficam com os órgãos de impostos e são protegidas por sigilo fiscal (proibição de divulgar dados tributários). Os autores dizem que isso torna a fiscalização lenta e cara e que ajuda quem age fora da lei, com adulteração de combustível e sonegação de impostos. Como a regra envolve sigilo, ela precisa ser feita por lei complementar (tipo de lei que exige maioria absoluta dos votos). O texto foi aprovado na Câmara em versão substitutiva, e o texto original aqui lido tem só dois artigos.",
+  "muda": [
+    "A ANP passa a poder obter, junto aos órgãos de fiscalização de impostos, dados de notas fiscais eletrônicas das empresas reguladas.",
+    "Os dados incluem produção, venda, movimentação, estoques e preços de derivados de petróleo, gás natural, biocombustíveis e combustíveis sintéticos.",
+    "O acesso vale para a concessão e a autorização de operação das atividades que a ANP regula.",
+    "A ANP fica obrigada a manter o sigilo fiscal dessas informações."
+  ],
+  "quem_afeta": "Empresas que produzem, distribuem e vendem combustíveis, que passam a ter suas notas fiscais consultadas pela ANP, e os consumidores de combustíveis.",
+  "a_favor": "Quem defende diz que o cruzamento de dados permite achar rápido fraudes, adulteração e sonegação, reduz o custo de fiscalização das empresas que cumprem as regras e nivela a concorrência.",
+  "contra": "Quem critica teme que o compartilhamento de dados protegidos por sigilo fiscal amplie o risco de vazamento e de uso indevido, afetando a privacidade e a intimidade das empresas.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "ANP e notas fiscais",
+    "sigilo fiscal combustíveis",
+    "fiscalização de combustíveis",
+    "adulteração de combustível"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

@@ -1,0 +1,24 @@
+{
+  "titulo": "Regras para ajustar divisas entre Municípios em conflito territorial",
+  "resumo": "O projeto cria um procedimento mais simples para passar um pedaço de um Município para outro, quando há disputa ou dúvida sobre onde fica a divisa. Não permite criar Município novo. Exige um estudo de viabilidade e uma votação (plebiscito) com a população.",
+  "contexto": "A Constituição exige uma lei federal para regular mudanças em Municípios, mas essa lei nunca foi aprovada. Por isso, o STF entende que nem ajustes de divisa podem ser feitos, e bairros disputados ficam com serviços públicos precários e dúvidas sobre qual prefeitura cobra impostos. O projeto quer destravar esses casos sem abrir caminho para novas emancipações.",
+  "muda": [
+    "Define o \"desmembramento simplificado\": tirar parte de um Município e anexar a outro, sem criar Município novo.",
+    "Exige um estudo de viabilidade resumido, que olha a ligação territorial entre os Municípios, a preservação da história e cultura local e os serviços públicos essenciais na área.",
+    "Exige plebiscito com a população envolvida, marcado preferencialmente junto com eleições municipais ou gerais; se a Assembleia Legislativa rejeitar a consulta, ela não pode ser pedida de novo por quatro anos.",
+    "A área que muda de Município só passa a receber repasses do Fundo de Participação dos Municípios e outras transferências depois do ano em que a lei estadual foi aprovada e do ano seguinte."
+  ],
+  "quem_afeta": "Moradores de bairros em áreas de divisa disputada entre Municípios, além de prefeituras e Assembleias Legislativas envolvidas.",
+  "a_favor": "Resolve um impasse de quase 30 anos que deixa moradores de áreas de divisa sem serviços adequados e com insegurança sobre qual prefeitura responde por eles, mantendo o plebiscito e o estudo exigidos pela Constituição.",
+  "contra": "Há receio de que o procedimento sirva de brecha para novos desmembramentos e de que mexa na divisão de recursos entre Municípios; críticos também questionam se a regra deveria vir junto com a lei geral que ainda falta sobre criação e fusão de Municípios.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "desmembramento de municípios",
+    "conflito de divisa entre municípios",
+    "limites municipais",
+    "plebiscito para mudar município"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

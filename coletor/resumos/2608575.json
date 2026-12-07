@@ -1,0 +1,24 @@
+{
+  "titulo": "Isenção de ISS para a Copa do Mundo Feminina de 2027",
+  "resumo": "O projeto permite que municípios e o Distrito Federal deem isenção do ISS (imposto municipal sobre serviços) a empresas ligadas à organização ou à realização da Copa do Mundo Feminina da FIFA 2027. Só podem receber o benefício as empresas que já tenham isenção de tributos federais prevista em lei específica para o evento.",
+  "contexto": "Quando o Brasil se candidatou a sediar o torneio, o governo prometeu desonerações fiscais em todos os níveis da Federação. Como a lei geral do ISS não trata de isenção, o governo propõe uma lei complementar (tipo de lei que a Constituição exige para fixar regras gerais de tributos) para definir como essa isenção pode ser dada.",
+  "muda": [
+    "Municípios e o Distrito Federal ficam autorizados a isentar de ISS fatos ligados à organização ou realização do torneio.",
+    "Só empresas que já têm isenção de tributos federais para o evento podem ser beneficiadas.",
+    "A isenção do ISS deve durar o mesmo prazo dos incentivos federais.",
+    "A isenção não é automática: cada município ou o DF precisa aprovar sua própria lei para concedê-la."
+  ],
+  "quem_afeta": "Empresas que organizam ou prestam serviços para a Copa Feminina de 2027, e as prefeituras e o governo do DF, que decidem se concedem ou não o benefício.",
+  "a_favor": "Quem defende diz que a medida cumpre os compromissos assumidos com a FIFA na candidatura e ajuda a viabilizar o evento, além de respeitar a autonomia de cada município, que só concede a isenção se quiser.",
+  "contra": "Quem critica aponta que isenções reduzem a arrecadação de municípios que podem ter custos extras com o evento, e que benefícios fiscais para eventos de entidades privadas internacionais merecem mais debate e transparência sobre seu custo.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "isenção de ISS Copa do Mundo Feminina",
+    "Copa Feminina 2027",
+    "benefício fiscal Copa 2027",
+    "ISS FIFA"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

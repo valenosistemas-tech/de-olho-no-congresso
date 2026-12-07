@@ -1,0 +1,24 @@
+{
+  "titulo": "Combate ao golpe do falso advogado e fraudes em processos online",
+  "resumo": "O projeto cria crimes e regras para combater golpistas que se passam por advogados e usam dados de processos judiciais para enganar pessoas. Também obriga os tribunais a reforçar a segurança dos sistemas de processo eletrônico e cria um cadastro nacional de condenados por esse tipo de golpe.",
+  "contexto": "Golpistas têm usado informações públicas de processos para ligar ou mandar mensagem (principalmente pelo WhatsApp) fingindo ser o advogado da vítima e pedir depósitos. Segundo o texto, a OAB (Ordem dos Advogados do Brasil) já tinha registrado 2.619 relatos até agosto de 2025. O projeto quer dificultar o acesso a esses dados e punir quem aplica o golpe.",
+  "muda": [
+    "Cria novos crimes: fraude por impersonação de advogado (4 a 8 anos de prisão), uso indevido de credenciais de acesso à Justiça (2 a 6 anos) e exercício ilegal da advocacia (1 a 3 anos).",
+    "Obriga os tribunais a adotarem, em 180 dias, autenticação em duas etapas, marca d'água nos documentos baixados, registro de acessos por 5 anos e separação dos dados de contato (telefone, e-mail, endereço) em arquivo sigiloso.",
+    "Permite ao juiz bloquear valores e chaves de pagamento dos investigados por 72 horas (renovável) e mandar devolver rapidamente o dinheiro às vítimas; bancos devem manter canais de atendimento de emergência.",
+    "Cria o Cadastro Nacional de Condenados por Estelionato Eletrônico, de acesso restrito, e obriga plataformas a bloquear contas e guardar dados quando houver ordem judicial."
+  ],
+  "quem_afeta": "Pessoas que têm processos na Justiça e podem ser alvo do golpe, advogados, tribunais, bancos e plataformas como WhatsApp e redes sociais.",
+  "a_favor": "Defensores dizem que o golpe cresce rápido e causa prejuízo financeiro e abalo à confiança na Justiça, e que penas mais duras, bloqueio rápido de valores e segurança nos sistemas dos tribunais são respostas necessárias e de baixo custo.",
+  "contra": "Críticos apontam o risco de endurecer demais as penas e criar crimes que se sobrepõem ao estelionato já existente, além de preocupações com bloqueios e devoluções de dinheiro antes de uma condenação, com a guarda de dados por plataformas e bancos e com o custo e o prazo curto para os tribunais se adaptarem.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "golpe do falso advogado",
+    "golpe do WhatsApp com processo judicial",
+    "fraude em processo eletrônico",
+    "estelionato eletrônico"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

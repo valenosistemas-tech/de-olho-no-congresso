@@ -1,0 +1,24 @@
+{
+  "titulo": "Assistência jurídica gratuita para vítimas de violência vulneráveis",
+  "resumo": "O projeto cria uma política nacional para garantir advogado gratuito a vítimas de violência em situação de vulnerabilidade, como mulheres, crianças, idosos e pessoas com deficiência. Defensoria, Ministério Público, OAB, faculdades de Direito e entidades conveniadas dividem a tarefa de atender essas vítimas. Também muda o Código de Processo Penal para remeter essa assistência a uma lei específica.",
+  "contexto": "Hoje o acusado tem defesa técnica garantida por lei, mas a vítima muitas vezes chega a delegacias e audiências sem orientação jurídica. Em cidades pequenas e médias, falta Defensoria ou há poucos defensores, voltados sobretudo à defesa de réus. O projeto quer evitar que a vítima fique sozinha enquanto as instituições discutem de quem é a responsabilidade.",
+  "muda": [
+    "Cria a Política Nacional de Assistência Jurídica Obrigatória às Vítimas de Violência (PNAJOV), com atendimento jurídico gratuito e contínuo.",
+    "Divide o atendimento entre Defensorias, Ministérios Públicos, advogados dativos da OAB, escritórios-escola de faculdades e entidades conveniadas, que devem se complementar se um deles não puder atuar.",
+    "Obriga o juiz a garantir assistência jurídica à vítima nos atos em que ela for ouvida; se não houver, o ato é adiado por pelo menos 48 horas, salvo urgência justificada.",
+    "A OAB criará um cadastro de advogados para essas vítimas e uma tabela social de honorários, pagos por verbas públicas, convênios ou recursos de empresas."
+  ],
+  "quem_afeta": "Vítimas de violência em situação de vulnerabilidade e seus familiares, além de advogados, Defensorias, Ministério Público e prefeituras e estados que podem financiar o serviço.",
+  "a_favor": "Quem defende diz que corrige o desequilíbrio entre o réu, que tem defesa garantida, e a vítima, que muitas vezes fica sem orientação, e que o atendimento em rede evita a disputa de competências entre instituições.",
+  "contra": "Quem critica teme que o projeto crie custos e obrigações para estados e municípios sem fonte de dinheiro definida e que o uso de advogados dativos pague honorários a profissionais privados em vez de fortalecer a Defensoria Pública.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "advogado gratuito para vítimas",
+    "assistência jurídica à vítima",
+    "PNAJOV",
+    "proteção às vítimas de violência"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

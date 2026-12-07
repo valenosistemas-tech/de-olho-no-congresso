@@ -1,0 +1,24 @@
+{
+  "titulo": "Auxílio Gás do Povo: botijão grátis na revenda",
+  "resumo": "A medida muda o nome do Auxílio Gás dos Brasileiros para Auxílio Gás do Povo e cria uma segunda forma de ajuda: o botijão de gás gratuito, retirado direto na revenda. A forma atual, com pagamento em dinheiro, continua existindo, e cada família só pode receber por uma das duas.",
+  "contexto": "Hoje o auxílio é pago em dinheiro, e a família pode gastar o valor com qualquer coisa, não só com gás. O governo diz que muitas famílias pobres trocam o gás por lenha ou outros combustíveis que fazem mal à saúde. A nova modalidade quer garantir que a ajuda vire botijão de fato.",
+  "muda": [
+    "O programa passa a se chamar Auxílio Gás do Povo e ganha duas modalidades: dinheiro ou botijão gratuito (a família só pode receber uma delas).",
+    "Na gratuidade, a família inscrita no CadÚnico (cadastro de programas sociais) e com renda por pessoa de até meio salário mínimo retira o botijão na revenda autorizada, com um vínculo por família. A quantidade depende do número de pessoas da família, e o benefício não acumula e vale por no máximo seis meses.",
+    "Revendas aderem de forma voluntária, precisam seguir preços regionais definidos pelo governo e autorizar a ANP (agência do setor) a ver suas notas fiscais eletrônicas. Distribuidoras grandes (10% ou mais do mercado no estado) devem garantir o acesso onde não houver revenda credenciada.",
+    "Caixa e Dataprev operam a gratuidade por contrato sem licitação, e um comitê gestor coordenado pelo Ministério do Desenvolvimento Social cuida da governança. A medida só autoriza: gastar depende de orçamento disponível, e o pagamento em dinheiro, quando feito, será preferencialmente à mulher responsável pela família."
+  ],
+  "quem_afeta": "Famílias de baixa renda inscritas no CadÚnico, revendas e distribuidoras de gás e os bancos públicos que operam o programa.",
+  "a_favor": "Quem defende diz que o botijão grátis garante que a ajuda seja usada para cozinhar, reduz o uso de lenha e carvão e protege a saúde de mulheres e crianças.",
+  "contra": "Críticos apontam o risco de fraudes e de problemas de logística, especialmente onde há poucas revendas, além do custo para o orçamento e da dispensa de licitação para Caixa e Dataprev.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "Auxílio Gás",
+    "Gás do Povo",
+    "botijão de gás grátis",
+    "vale gás"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

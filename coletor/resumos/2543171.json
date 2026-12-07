@@ -1,0 +1,24 @@
+{
+  "titulo": "Novo sistema de apoio oficial ao crédito à exportação",
+  "resumo": "O projeto cria regras gerais para o financiamento e o seguro oficiais usados por empresas brasileiras que vendem para o exterior. Abre espaço para bancos e seguradoras privados participarem, cria um portal único na internet para pedir apoio e muda leis sobre o fundo de garantia e o BNDES.",
+  "contexto": "Hoje o apoio oficial à exportação está espalhado em várias leis e órgãos, e quase todo o seguro de crédito passa pelo governo. O projeto quer reunir as regras, dar mais agilidade ao processo e atrair o setor privado, além de ampliar o que o BNDES e o fundo de garantia podem apoiar.",
+  "muda": [
+    "Bancos e seguradoras privados podem ser habilitados a operar o apoio oficial à exportação de forma indireta.",
+    "Cria um portal único na internet para pedir apoio, em que o mesmo pedido pode ser analisado por vários operadores ao mesmo tempo, com transparência sobre custos e prazos.",
+    "O seguro do Fundo de Garantia à Exportação passa a cobrir micro, pequenas e médias empresas (operações de até 750 dias antes do embarque e até 2 anos depois) e projetos de investimento de alta tecnologia ou da economia verde.",
+    "O BNDES passa a poder financiar a exportação de serviços e custos no país do importador, com regras de transparência e relatório anual ao Senado; novos créditos a governos estrangeiros inadimplentes com o Brasil ficam proibidos, salvo renegociação da dívida."
+  ],
+  "quem_afeta": "Empresas exportadoras, especialmente as pequenas e médias, bancos e seguradoras privados, o BNDES e os agentes públicos que decidem sobre esses financiamentos.",
+  "a_favor": "Defensores dizem que as regras ficam mais claras e ágeis, que o setor privado ganha espaço e que as exportadoras brasileiras passam a competir em condições parecidas com as de outros países. Também apontam que há mais transparência e controle sobre o financiamento a serviços no exterior.",
+  "contra": "Críticos temem que a União tenha de pagar a conta se o fundo de garantia não tiver dinheiro para cobrir calotes, o que aumenta o risco para os cofres públicos. Também questionam o limite de responsabilização de agentes públicos a dolo ou erro grosseiro e o financiamento de obras e serviços no exterior.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "crédito à exportação",
+    "Fundo de Garantia à Exportação",
+    "BNDES exportação de serviços",
+    "seguro de crédito à exportação"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

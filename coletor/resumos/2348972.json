@@ -1,0 +1,24 @@
+{
+  "titulo": "Coisa julgada tributária só cai por ação rescisória",
+  "resumo": "O projeto diz que, se uma empresa ou pessoa ganhou na Justiça o direito de não pagar um tributo, esse direito só pode ser desfeito por uma nova ação judicial (ação rescisória). Isso vale quando o STF depois decide que a lei do tributo é constitucional. A decisão do STF continua valendo para todos, mas, para quem já tem sentença definitiva a favor, só passa a valer depois que a rescisória terminar.",
+  "contexto": "Em fevereiro de 2023, o STF decidiu que, quando julga em definitivo que um tributo é válido, as sentenças antigas que liberavam alguém de pagá-lo perdem o efeito automaticamente, sem precisar de nova ação. Com isso, a Receita pode cobrar valores de até cinco anos atrás. O projeto quer reverter esse ponto e exigir um processo judicial para desfazer a sentença.",
+  "muda": [
+    "Cria uma nova hipótese de ação rescisória: sentença definitiva que contraria decisão do STF que declara constitucional uma lei tributária, em controle concentrado ou repercussão geral.",
+    "Para quem já tem sentença definitiva contrária, a decisão do STF só passa a valer contra ele após o fim da ação rescisória.",
+    "A Receita Federal não poderia desfazer a sentença por ato administrativo; precisaria entrar na Justiça.",
+    "Altera o Código de Processo Civil e a lei que trata das ações de controle de constitucionalidade (Lei 9.868/1999)."
+  ],
+  "quem_afeta": "Contribuintes (empresas e pessoas) que têm sentença definitiva dispensando o pagamento de tributo, e a Receita Federal.",
+  "a_favor": "Defensores dizem que protege a coisa julgada e a segurança jurídica, evita cobranças retroativas surpresa e dá paridade entre contribuinte e Fisco, que precisaria de um processo judicial para desfazer a sentença.",
+  "contra": "Críticos afirmam que o processo da rescisória é lento e mantém por mais tempo tratamentos desiguais entre contribuintes que pagam o tributo e os que têm sentença antiga, além de enfraquecer a força das decisões do STF e reduzir a arrecadação.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "coisa julgada tributária",
+    "ação rescisória",
+    "decisão do STF sobre tributos",
+    "Temas 881 e 885"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

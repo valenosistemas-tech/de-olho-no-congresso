@@ -1,0 +1,24 @@
+{
+  "titulo": "Política nacional para minerais críticos e estratégicos",
+  "resumo": "O projeto cria uma política nacional e um comitê de ministros para definir quais minerais são críticos (como lítio e terras raras) ou estratégicos para o Brasil. Também oferece incentivos fiscais e de crédito para quem pesquisa, extrai e processa esses minerais no país.",
+  "contexto": "Minerais usados em baterias, painéis solares e motores elétricos terão mais demanda com a transição energética. O Brasil tem grandes reservas de alguns deles, como nióbio e grafita, mas importa mais de 70% dos fertilizantes que consome. O projeto quer organizar o planejamento do setor e atrair investimentos.",
+  "muda": [
+    "Cria o Comitê de Minerais Críticos e Estratégicos, presidido pelo Ministro de Minas e Energia, que define por resolução quais minerais entram na lista e revê essa lista a cada 2 anos.",
+    "Governo federal passa a apoiar o licenciamento ambiental desses projetos, e órgãos públicos devem priorizar a análise dos que forem habilitados ou acreditados.",
+    "Estende a esses projetos benefícios da Lei do Bem e do Reidi (regime que reduz tributos em obras de infraestrutura), isenta de imposto de renda na fonte o pagamento ao exterior por uso de tecnologia, e cria regime aduaneiro especial.",
+    "Obriga empresas de grande porte do setor a investir ao menos 0,40% da receita bruta por ano em pesquisa e inovação tecnológica."
+  ],
+  "quem_afeta": "Mineradoras e indústrias de processamento, governos estaduais e municipais, e comunidades das regiões onde há esses minerais.",
+  "a_favor": "Defensores dizem que a política dá previsão e atrai investimento, ajuda o país a agregar valor em vez de só exportar minério e reduz a dependência externa de insumos como fertilizantes.",
+  "contra": "Críticos temem perda de arrecadação com os incentivos fiscais e receiam que a prioridade na análise de projetos enfraqueça o rigor do licenciamento ambiental e a escuta das comunidades afetadas.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "minerais críticos",
+    "terras raras",
+    "lítio",
+    "transição energética"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

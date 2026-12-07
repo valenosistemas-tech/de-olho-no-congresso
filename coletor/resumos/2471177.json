@@ -1,0 +1,24 @@
+{
+  "titulo": "Regras para confirmar títulos de terras na faixa de fronteira",
+  "resumo": "O projeto cria o passo a passo para que donos de terras rurais na faixa de fronteira, com títulos dados pelos Estados, confirmem (\"ratifiquem\") seus registros no cartório. Também amplia para 15 anos, a partir de 2015, o prazo para pedir essa confirmação ao Incra, e define documentos exigidos conforme o tamanho da área.",
+  "contexto": "A faixa de fronteira é uma área considerada estratégica para a segurança do país. No passado, alguns Estados deram títulos de terras que eram da União ou sem a autorização exigida na época. Uma lei de 2015 mandou confirmar esses registros, mas não detalhou o procedimento, e cada Estado criou suas próprias regras. Quem não confirmar dentro do prazo pode perder a propriedade para a União.",
+  "muda": [
+    "O pedido de confirmação passa a ser feito no cartório de registro de imóveis, que analisa os documentos e averba (anota) a ratificação.",
+    "Imóveis de até 15 módulos fiscais precisam de georreferenciamento (mapa com coordenadas) certificado pelo Incra, cadastro rural (CCIR), Cadastro Ambiental Rural e certidões negativas de disputa com a União.",
+    "Imóveis maiores que 15 módulos fiscais também precisam comprovar que a terra é produtiva e que o dono não está na lista de empregadores que usaram trabalho análogo ao escravo; acima de 2.500 hectares, o Congresso Nacional precisa aprovar.",
+    "Terras com disputa na Justiça ou em órgão federal, ou alvo de desapropriação para reforma agrária, ficam de fora; o prazo da lei de 2015 passa a ser de 15 anos."
+  ],
+  "quem_afeta": "Produtores rurais e proprietários de terras na faixa de fronteira, além de cartórios, Incra e órgãos federais responsáveis por terras da União.",
+  "a_favor": "Quem defende diz que o projeto dá regras claras e iguais em todo o país, traz segurança jurídica a milhares de produtores e evita que percam a terra ou fiquem sem crédito por falta de regularização.",
+  "contra": "Críticos temem que o texto facilite a legalização de terras públicas tituladas de forma irregular, entregue a cartórios uma análise que envolve interesse da União e segurança nacional, e favoreça grandes proprietários, inclusive estrangeiros.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "terras na faixa de fronteira",
+    "ratificação de registros de imóveis rurais",
+    "regularização fundiária na fronteira",
+    "Lei 13.178 ratificação de títulos"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

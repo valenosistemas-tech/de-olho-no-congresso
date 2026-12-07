@@ -1,0 +1,24 @@
+{
+  "titulo": "Libera exceções a regras fiscais para benefícios e licença-paternidade",
+  "resumo": "O projeto cria exceções, só para 2026, a travas de controle de gastos e de perda de arrecadação. As exceções valem para três casos: benefícios ligados às áreas de livre comércio, créditos de PIS/Cofins na compra de certos materiais e a licença e o salário-paternidade.",
+  "contexto": "Hoje, leis que reduzem impostos ou criam gastos fixos precisam mostrar de onde virá o dinheiro ou como a perda será compensada, segundo a Lei de Responsabilidade Fiscal e a lei do orçamento de 2026. O projeto quer tirar esses três temas de algumas dessas exigências, para que possam ser aprovados sem cumprir todas elas.",
+  "muda": [
+    "Benefícios tributários de áreas de livre comércio ficam livres de duas regras fiscais, desde que a perda de receita esteja prevista no orçamento de 2026 ou tenha compensação.",
+    "Projetos que permitam descontar PIS e Cofins na compra de certos materiais, ou isentem essas contribuições na venda de desperdícios, resíduos e aparas, também ficam livres dessas regras.",
+    "Projetos sobre licença-paternidade e salário-paternidade ficam fora de uma trava da lei do orçamento de 2026 sobre aumento de despesas obrigatórias.",
+    "Os gastos com licença e salário-paternidade deixam de seguir uma regra de compensação da Lei Complementar 200/2023 (o arcabouço fiscal), mas a Constituição ainda exige indicar a fonte de custeio."
+  ],
+  "quem_afeta": "Empresas de áreas de livre comércio e da cadeia de reciclagem e, no caso da licença-paternidade, pais trabalhadores e quem paga o benefício.",
+  "a_favor": "Quem defende diz que as exceções destravam medidas já previstas no orçamento ou compensadas, como a ampliação da licença-paternidade, e evitam que regras gerais barrem políticas consideradas prioritárias.",
+  "contra": "Quem critica diz que abrir exceções às regras fiscais enfraquece o controle das contas públicas e pode aumentar gastos ou reduzir arrecadação sem compensação clara, abrindo precedente para novas exceções.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "licença-paternidade",
+    "salário-paternidade",
+    "benefícios tributários 2026",
+    "créditos de PIS e Cofins"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

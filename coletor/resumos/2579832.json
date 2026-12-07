@@ -1,0 +1,24 @@
+{
+  "titulo": "Penas mais duras e novas regras contra facções criminosas",
+  "resumo": "O projeto cria o crime de \"facção criminosa\" (organização que tenta controlar territórios ou atividades econômicas com violência ou ameaça), com pena de 8 a 15 anos. Também endurece penas, amplia o acesso a dados de investigados, facilita o bloqueio de bens e muda regras de presídios e visitas.",
+  "contexto": "Hoje a lei de organizações criminosas prevê pena de 3 a 8 anos para esse tipo de crime. O governo diz que há 88 facções e milícias no país, algumas com atuação em outros países, que dominam territórios e tentam se infiltrar em órgãos públicos. O projeto quer dar mais ferramentas para investigar, punir e tirar o dinheiro desses grupos.",
+  "muda": [
+    "Facção criminosa passa a ser crime com pena de 8 a 15 anos, e a pena aumenta para líderes, para quem usa armas pesadas ou envolve crianças, entre outros casos. Quem participa e é réu primário pode ter a pena reduzida.",
+    "Juiz pode bloquear e perder bens suspeitos de vir do crime organizado, intervir em empresas usadas por facções e suspender contratos delas com o governo.",
+    "Polícia e Ministério Público terão mais acesso a dados (como localização e compras), e os prazos para concluir o inquérito e para o juiz decidir pedidos ficam definidos em lei.",
+    "Conversas e visitas de presos ligados a facções poderão ser gravadas com ordem judicial. Conversas com advogado só em caso de suspeita fundada de conluio criminoso, com regras de proteção."
+  ],
+  "quem_afeta": "Integrantes e líderes de facções e milícias, empresas usadas por esses grupos, presos e seus visitantes, além de policiais, promotores e juízes.",
+  "a_favor": "Quem defende diz que as facções já funcionam como grandes empresas armadas, e que penas maiores, bloqueio de bens e controle dos presídios são necessários para enfraquecê-las e impedir que comandem o crime de dentro da cadeia.",
+  "contra": "Críticos temem excesso de punição e riscos a direitos, como acesso a dados sem ordem judicial, monitoramento de conversas com advogados e bloqueio de bens antes de condenação. Também apontam que penas maiores, por si só, podem lotar ainda mais os presídios, onde as facções recrutam gente.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "PL Antifacção",
+    "marco legal do crime organizado",
+    "facção criminosa crime hediondo",
+    "lei contra organizações criminosas"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

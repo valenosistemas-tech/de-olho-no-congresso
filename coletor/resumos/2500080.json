@@ -1,0 +1,24 @@
+{
+  "titulo": "Muda a Constituição para reorganizar a segurança pública no país",
+  "resumo": "A proposta dá à União o papel de definir a política nacional de segurança pública e de coordenar um sistema único que reúne polícias e outros órgãos. Também amplia as funções da Polícia Federal e transforma a Polícia Rodoviária Federal em Polícia Viária Federal, e coloca as guardas municipais na Constituição. A Câmara aprovou o texto em dois turnos, em 04/03/2026.",
+  "contexto": "Hoje a Constituição divide a segurança pública entre União, Estados e Municípios, e o Sistema Único de Segurança Pública (Susp) existe só em lei comum. O governo diz que o crime organizado e as milícias atuam além das fronteiras dos estados e que isso exige planejamento nacional. A Polícia Federal, por exemplo, muitas vezes só entra em casos assim com decisão judicial ou quando há autoridade com foro privilegiado envolvida.",
+  "muda": [
+    "A União passa a definir a política nacional de segurança pública e a coordenar o sistema único (o Susp) e o sistema penitenciário, ouvido um conselho com representantes de União, Estados, Municípios e sociedade civil.",
+    "A Polícia Federal passa a ter competência expressa para investigar crimes de organizações criminosas e milícias com repercussão entre estados ou no exterior, além de crimes contra o meio ambiente.",
+    "A Polícia Rodoviária Federal vira Polícia Viária Federal: passa a patrulhar também ferrovias e hidrovias federais e pode ser usada em emergências, como apoio a governadores e em calamidades. Ela não investiga crimes.",
+    "As guardas municipais entram na lista dos órgãos de segurança pública, podem fazer policiamento ostensivo e comunitário e ficam sob controle externo do Ministério Público. Também ficam garantidos fundos nacionais de segurança pública e penitenciário, sem contingenciamento (bloqueio de verba), e corregedorias e ouvidorias autônomas."
+  ],
+  "quem_afeta": "Policiais federais, rodoviários federais, civis e militares, guardas municipais, governos estaduais e municipais e quem vive em áreas afetadas pelo crime organizado.",
+  "a_favor": "Quem defende diz que o crime organizado age em vários estados e países e precisa de resposta coordenada e uniforme. Também afirma que o texto preserva a subordinação das polícias estaduais aos governadores e garante verba estável por meio dos fundos.",
+  "contra": "Críticos temem que a União ganhe poder demais sobre a política de segurança e invada a autonomia dos Estados. Também há preocupação com possível sobreposição de funções entre as polícias e com o fato de as guardas municipais passarem a fazer policiamento ostensivo.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "PEC da Segurança Pública",
+    "Polícia Viária Federal",
+    "Susp na Constituição",
+    "guarda municipal polícia"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}
