@@ -1,0 +1,24 @@
+{
+  "titulo": "Regras de concorrência para as grandes plataformas digitais",
+  "resumo": "O projeto cria, dentro do Cade (órgão que defende a livre concorrência), uma área própria para vigiar as maiores plataformas digitais. O Cade poderá declarar que uma empresa é de \"relevância sistêmica\" e, depois, impor regras específicas para ela. O objetivo é evitar que essas empresas prejudiquem concorrentes e usuários.",
+  "contexto": "Hoje o Cade só age caso a caso: analisa fusões e investiga abusos depois que eles acontecem. O governo diz que os mercados digitais mudam rápido e que as grandes plataformas formam ecossistemas dos quais muitos negócios dependem. Por isso propõe um instrumento de prevenção mais ágil, como já existe em outros países.",
+  "muda": [
+    "Cria a Superintendência de Mercados Digitais no Cade, com chefe nomeado pelo Presidente da República após aprovação do Senado, para um mandato de dois anos, com uma recondução possível.",
+    "Permite designar como de \"relevância sistêmica\" empresas cujo grupo tenha faturamento anual global acima de R$ 50 bilhões ou no Brasil acima de R$ 5 bilhões. Também são considerados critérios como efeitos de rede, grande volume de dados e número de usuários. A designação vale por até dez anos.",
+    "Permite impor regras às empresas designadas: proibir favorecer os próprios produtos, exigir transparência sobre preços e critérios de ranqueamento, garantir portabilidade de dados e interoperabilidade (compatibilidade com serviços de terceiros), permitir a instalação de aplicativos de terceiros e comunicar ao Cade as compras de empresas. Quem descumprir sofre as sanções já previstas na lei de concorrência.",
+    "Fixa um rito com defesa da empresa, audiência pública e prazos. Órgãos federais, como a Secretaria de Acompanhamento Econômico, podem provocar a abertura dos processos. A empresa designada deve manter escritório no Brasil, com multa diária inicial de R$ 20 mil em caso de descumprimento."
+  ],
+  "quem_afeta": "Principalmente as grandes empresas de tecnologia que operam no Brasil, além de lojistas, desenvolvedores e consumidores que usam suas plataformas.",
+  "a_favor": "Quem defende diz que as grandes plataformas controlam o acesso a mercados e usuários, e que punir abusos só depois que acontecem é lento demais. Regras prévias, definidas caso a caso, dariam mais espaço a pequenos negócios e mais opções aos consumidores.",
+  "contra": "Quem critica teme que as regras gerem insegurança jurídica, deem poder demais a um órgão administrativo e desestimulem investimento e inovação. Também aponta que os critérios de designação são amplos e que as obrigações podem prejudicar a segurança e o funcionamento dos serviços.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "regulação das big techs",
+    "mercados digitais Cade",
+    "relevância sistêmica",
+    "defesa da concorrência plataformas digitais"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

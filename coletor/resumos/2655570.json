@@ -1,0 +1,24 @@
+{
+  "titulo": "Novas regras para controlar gastos e cortar benefícios fiscais da União",
+  "resumo": "O projeto muda leis do controle das contas públicas. Dá ao governo federal mais poder para segurar gastos durante o ano e limita o crescimento real das despesas a 2% ao ano, a partir de 2027, quando essas medidas forem usadas. Também reduz benefícios tributários (descontos de imposto) e coloca tetos em algumas despesas específicas.",
+  "contexto": "Hoje o governo federal segue o arcabouço fiscal (regra que limita quanto os gastos podem crescer e fixa uma meta para as contas). O projeto cria novas ferramentas para cumprir essa meta, sobretudo bloqueio de gastos, corte parcial de benefícios fiscais e limites a certas despesas. O texto diz que o objetivo é garantir a estabilidade da economia e criar condições para o desenvolvimento.",
+  "muda": [
+    "Autoriza o governo a bloquear gastos e a limitar a movimentação financeira quando o resultado das contas ficar na faixa inferior de tolerância da meta. Com essas medidas, o crescimento real da despesa não passa de 2% ao ano a partir de 2027.",
+    "Permite reduzir a compensação de tributos (usar crédito de um imposto para pagar dívida de outro) na Receita Federal. O governo define os percentuais por decreto. Fica de fora a compensação de créditos de PIS/Pasep e Cofins com débitos da CBS.",
+    "Corta parte de benefícios tributários: isenção e alíquota zero passam a pagar 20% da alíquota padrão, e outros benefícios são reduzidos em 20%. Ficam protegidos os incentivos para compra de veículos por pessoas com deficiência ou com autismo.",
+    "Limita despesas a tetos fixos: R$ 3 bilhões ao ano na Lei 9.796 (entre 2027 e 2030), R$ 1 bilhão ao ano em financiamento às exportações (Proex, até 2030) e R$ 2 bilhões por ano em uma entrega prevista na Lei Complementar 176 (até 2030)."
+  ],
+  "quem_afeta": "Empresas e pessoas que usam benefícios fiscais ou compensação de tributos, além de órgãos e programas do governo federal que dependem de verbas limitadas ou bloqueadas.",
+  "a_favor": "Defensores dizem que o projeto dá ao governo meios para cumprir a meta fiscal sem aumentar impostos. Segundo eles, cortar benefícios fiscais e fixar tetos de gasto traz mais previsibilidade e estabilidade para a economia.",
+  "contra": "Críticos dizem que a medida pode elevar a carga tributária de setores que hoje têm benefícios e reduzir o dinheiro de áreas como ciência, exportações e programas públicos. Também afirmam que dar mais poder ao Executivo por decreto e bloquear gastos prejudica o planejamento e a execução de políticas.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "arcabouço fiscal",
+    "corte de benefícios fiscais",
+    "contingenciamento de gastos",
+    "meta fiscal"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

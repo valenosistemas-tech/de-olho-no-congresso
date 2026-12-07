@@ -1,0 +1,24 @@
+{
+  "titulo": "Regras para a quebra de bancos, seguradoras e bolsas",
+  "resumo": "O projeto cria regras novas para o que acontece quando um banco, uma seguradora, uma bolsa de valores ou outra instituição financeira entra em crise grave. O Banco Central, a CVM e a Susep ganham dois caminhos: o regime de estabilização (a instituição continua funcionando enquanto é reorganizada) e o de liquidação compulsória (a instituição é encerrada e os credores recebem em fila). O objetivo é proteger o sistema financeiro e usar dinheiro público só como último recurso.",
+  "contexto": "Hoje a lei trata de instituições em crise de forma antiga (Lei 6.024/1974 e outras), com poucas ferramentas para lidar com instituições grandes, cuja quebra afeta toda a economia. O Brasil assumiu no G-20 o compromisso de adotar padrões internacionais criados depois da crise de 2008. A proposta quer fazer com que os donos e os credores da própria instituição arquem com as perdas primeiro.",
+  "muda": [
+    "Em instituição grande em crise, o regulador pode assumir a gestão, afastar os administradores, transferir partes do negócio a outra empresa e suspender por até dois dias úteis a cobrança de dívidas e depósitos.",
+    "As perdas são cobertas primeiro pelos acionistas. Depois, se preciso, dívidas subordinadas e outros créditos podem virar ações (conversão em capital), com exceções, como a parte dos depósitos coberta pelo Fundo Garantidor de Crédito, créditos da Fazenda Pública e do FGTS.",
+    "Os bancos e outras instituições passam a ter fundos de resolução, administrados por entidades privadas. A União só pode emprestar ou capitalizar depois de esgotadas as outras fontes, com aprovação do Conselho Monetário Nacional.",
+    "Donos e ex-administradores de instituição liquidada podem ter os bens bloqueados enquanto se apura a responsabilidade. Quem comprar partes da instituição em crise não herda dívidas trabalhistas e tributárias, salvo se mantiver os empregos."
+  ],
+  "quem_afeta": "Clientes, investidores e credores de bancos, seguradoras, planos de previdência aberta, consórcios e bolsas, além de acionistas, administradores e empregados dessas empresas.",
+  "a_favor": "Quem defende diz que o projeto dá ao regulador ferramentas rápidas para resolver crises sem parar serviços essenciais e sem usar dinheiro dos contribuintes primeiro. Também alinha o Brasil às práticas internacionais e dá segurança jurídica a quem comprar ativos de instituições em crise.",
+  "contra": "Críticos temem que a conversão de créditos em ações, o bloqueio de bens e a limitação de decisões judiciais (revisão só da legalidade, sem suspender os atos) enfraqueçam direitos de credores, investidores e trabalhadores. Preocupam-se também com o poder concentrado nos reguladores e com a regra que isenta de dívidas trabalhistas quem comprar ativos.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "quebra de bancos",
+    "resolução bancária",
+    "liquidação extrajudicial",
+    "bail-in"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

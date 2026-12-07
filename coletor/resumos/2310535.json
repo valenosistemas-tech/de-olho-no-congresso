@@ -1,0 +1,24 @@
+{
+  "titulo": "Política Nacional de Arborização Urbana: regras para árvores nas cidades",
+  "resumo": "O projeto cria uma política nacional para planejar, proteger e ampliar as árvores nas cidades. Municípios maiores precisarão ter um plano de arborização. Também cria um sistema de informações sobre as árvores urbanas e novos crimes ambientais, como podar ou cortar árvore sem autorização.",
+  "contexto": "Hoje não existe uma lei nacional que organize a arborização das cidades. Cada município cuida do tema do seu jeito, e muitas cidades têm poucas árvores. O texto diz que isso contribui para problemas como enchentes, ilhas de calor e poluição, e quer padronizar regras e dar prioridade ao assunto.",
+  "muda": [
+    "Municípios com mais de 20 mil habitantes e o Distrito Federal precisam fazer um plano municipal de arborização. Sem ele, não podem receber recursos da União e dos Estados, com exceção dos recursos para fazer o próprio plano.",
+    "Cortar ou remover árvore, em área pública ou particular, exige autorização prévia do órgão municipal. Quem remover precisa compensar plantando novas árvores. O poder público poderá pedir mudanças em projetos de obras para preservar árvores existentes.",
+    "Loteamentos precisam ter arborização e áreas verdes, com plantio obrigatório de mudas. Construções também terão que plantar árvores, conforme o uso e a área construída.",
+    "Ficam criados novos crimes na Lei de Crimes Ambientais, com pena de detenção ou multa. Entre eles: pintar, pregar cartaz, amarrar objetos, podar drasticamente, cortar ou plantar em local inadequado, instalar infraestrutura sobre o espaço da árvore e furtar mudas ou protetores. Também cria um comitê gestor federal e o sistema nacional de informações (SISNAU), e revoga o art. 49 da Lei de Crimes Ambientais, que trata de destruir ou danificar plantas ornamentais em logradouros públicos."
+  ],
+  "quem_afeta": "Prefeituras, donos de imóveis, construtoras e loteadoras, empresas de poda e serviços de infraestrutura, e moradores das cidades.",
+  "a_favor": "Quem defende diz que árvores reduzem calor, enchentes e poluição, melhoram a saúde e o bem-estar, e que uma regra nacional dá padrão e incentivo para cidades que hoje investem pouco no assunto.",
+  "contra": "Críticos temem mais burocracia e custos para prefeituras pequenas, construtores e proprietários, além do risco de punições criminais por podas ou cortes sem autorização, inclusive em imóveis particulares. Também apontam que a exigência de plano pode travar repasses a municípios sem estrutura técnica.",
+  "leu_texto_completo": true,
+  "apelidos": [
+    "arborização urbana",
+    "plantio de árvores nas cidades",
+    "poda e corte de árvores",
+    "crimes contra árvores urbanas"
+  ],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}

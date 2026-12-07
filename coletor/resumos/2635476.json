@@ -1,0 +1,19 @@
+{
+  "titulo": "Muda o teto de faturamento e de empregados do MEI",
+  "resumo": "O projeto mexe nas regras que definem quem pode ser Microempreendedor Individual (MEI): quanto a pessoa pode faturar por ano e quantos empregados pode ter. Pelas palavras-chave, a ideia central é aumentar o limite de faturamento. Na Câmara, o plenário aprovou uma versão substituta do texto, e os valores finais não constam nos dados disponíveis.",
+  "contexto": "O MEI é uma forma simplificada de formalizar um pequeno negócio, com imposto reduzido e valor fixo. Quem ultrapassa o teto de faturamento ou contrata além do permitido sai do MEI e passa a pagar mais impostos e a cumprir mais obrigações. O projeto quer ajustar esses limites, que ficam na Lei Complementar 123/2006 (a lei geral das micro e pequenas empresas).",
+  "muda": [
+    "Altera o limite de receita bruta anual (faturamento) para continuar como MEI.",
+    "Altera o número de empregados que o MEI pode ter.",
+    "Pode mudar o enquadramento de pequenos negócios, incluindo os rurais, entre MEI e microempresa.",
+    "Pode mudar a tributação e os benefícios fiscais de quem está nessas faixas."
+  ],
+  "quem_afeta": "Quem já é MEI, quem trabalha por conta própria e pensa em se formalizar, e donos de pequenos negócios que estão perto do teto atual.",
+  "a_favor": "Quem defende diz que os limites perderam valor com o tempo e a inflação, o que força negócios em crescimento a sair do MEI cedo demais. Para esse lado, atualizar os limites ajuda a manter a formalização e a geração de empregos.",
+  "contra": "Quem critica teme que ampliar o MEI reduza a arrecadação e a contribuição à Previdência. Também alerta que empresas maiores podem usar o regime para pagar menos impostos, e que isso pode gerar concorrência desigual com pequenas empresas de outros regimes.",
+  "leu_texto_completo": false,
+  "apelidos": [],
+  "revisado": false,
+  "fonte": "ia",
+  "versao": 2
+}
