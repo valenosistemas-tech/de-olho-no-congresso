@@ -44,7 +44,7 @@ Com a chave `ANTHROPIC_API_KEY`, o robô:
 2. Escreve **título claro, resumo, contexto, o que muda, quem é afetado, quem defende diz e quem critica diz**. Fica em `coletor/resumos/<id>.json`.
 3. Escreve **"em que pé está"** a partir das últimas movimentações oficiais, e refaz esse texto sozinho sempre que o projeto anda. Fica em `coletor/resumos/situacao/<id>.json`.
 
-Os projetos votados mais recentemente são resumidos primeiro: até 25 resumos e 80 "em que pé está" por dia (variáveis `MAX_RESUMOS` e `MAX_SITUACOES`). O resumo usa o modelo `claude-sonnet-5-5`, que lê melhor textos longos; para gastar menos, defina a variável `MODELO_RESUMO` como `claude-haiku-5-5` no arquivo do robô.
+Os projetos votados mais recentemente são resumidos primeiro: até 120 resumos e 80 "em que pé está" por execução (variáveis `MAX_RESUMOS` e `MAX_SITUACOES`). O resumo usa o modelo `claude-sonnet-5-5`, que lê melhor textos longos (PDFs acima de 3 MB não são anexados, para controlar o custo; nesses casos a IA usa a ementa e os dados oficiais); para gastar menos, defina a variável `MODELO_RESUMO` como `claude-haiku-5-5` no arquivo do robô.
 
 **Para revisar:** abra o arquivo no GitHub, clique no lápis, corrija o texto e troque `"revisado": false` por `"revisado": true`. O robô nunca sobrescreve um texto revisado, e o site passa a mostrar "Resumo revisado pela equipe". Vale revisar os projetos mais importantes antes de divulgar.
 

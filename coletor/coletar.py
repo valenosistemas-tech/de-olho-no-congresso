@@ -14,7 +14,7 @@ Roda só com a biblioteca padrão do Python 3.9+. Variáveis de ambiente opciona
                      resumo simples, o contexto e "em que pé está"
   MODELO_RESUMO      modelo do resumo (padrão: claude-sonnet-5-5)
   MODELO_SITUACAO    modelo do "em que pé está" (padrão: claude-haiku-5-5)
-  MAX_RESUMOS        quantos resumos novos por execução (padrão: 25)
+  MAX_RESUMOS        quantos resumos novos por execução (padrão: 120)
   MAX_SITUACOES      quantos "em que pé está" novos por execução (padrão: 80)
   CAMARA_API         endereço da API (só muda em testes)
 """
@@ -271,7 +271,7 @@ def chamar_claude(conteudo, modelo, max_tokens=1500):
     return json.loads(re.search(r"\{.*\}", texto, re.S).group(0))
 
 
-def baixar_pdf(url, limite=8 * 1024 * 1024):
+def baixar_pdf(url, limite=3 * 1024 * 1024):
     """Baixa o texto completo do projeto (PDF). Devolve None se não der."""
     if not url:
         return None
@@ -678,7 +678,7 @@ def montar_saida(deputados, votacoes, aut=None):
     por_dep = {d["id"]: [] for d in deputados}
     alinhado = {d["id"]: [0, 0] for d in deputados}  # [votos Sim/Não, iguais à maioria do partido]
     lista_votacoes, projetos = [], {}
-    orcamento = [int(os.environ.get("MAX_RESUMOS", "25"))]
+    orcamento = [int(os.environ.get("MAX_RESUMOS", "120"))]
 
     for i, v in enumerate(nominais):
         mapa = {dep_id: cod for dep_id, cod, *_ in v["votos"]}

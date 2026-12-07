@@ -274,6 +274,28 @@ function buscaProjetos(texto) {
   return out.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
 }
 
+
+// Explica em palavras simples o que foi votado, a partir do texto oficial da votação.
+function explicaVotacao(v) {
+  const t = normBusca(v.descricao);
+  const res = v.aprovacao === 1 ? 'aprovado' : v.aprovacao === 0 ? 'rejeitado' : '';
+  const fim = (s) => s + (res && !/mantido o texto/.test(t) ? ` Resultado: ${res}.` : '');
+  if (/requerimento de urgencia/.test(t)) return fim('Votação para dar urgência ao projeto: se aprovada, ele pode ser votado direto no Plenário, sem esperar todas as comissões. Ainda não é a votação do conteúdo.');
+  if (/retirada de pauta/.test(t)) return fim('Votação para tirar o projeto da pauta do dia. Não é a votação do conteúdo.');
+  if (/adiamento/.test(t)) return fim('Votação para adiar a discussão ou a votação do projeto. Não é a votação do conteúdo.');
+  if (/encerramento da discussao/.test(t)) return fim('Votação para encerrar o debate e partir para a votação. Não é a votação do conteúdo.');
+  if (/requerimento/.test(t)) return fim('Votação de um pedido sobre o andamento da sessão (requerimento), e não do conteúdo do projeto.');
+  if (/mantido o texto/.test(t)) return 'Votação de um destaque, um pedido para mudar um trecho do texto. Os deputados decidiram manter o texto como estava.';
+  if (/destaque|dvs/.test(t) && !/ressalvad/.test(t)) return fim('Votação de um destaque, um pedido para mudar um trecho específico do texto.');
+  if (/emendas? do senado/.test(t)) return fim('Votação das mudanças que o Senado fez no projeto, que voltou para a Câmara dar a palavra final.');
+  if (/emendas? (de plenario|n)/.test(t)) return fim('Votação de uma mudança pontual (emenda) proposta por deputados no texto.');
+  if (/segundo turno/.test(t)) return fim('Segunda e última votação na Câmara desta mudança na Constituição. São precisos pelo menos 308 votos a favor.');
+  if (/primeiro turno/.test(t)) return fim('Primeira das duas votações obrigatórias na Câmara de uma mudança na Constituição. São precisos pelo menos 308 votos a favor.');
+  if (/redacao final/.test(t)) return fim('Aprovação da versão final do texto, já com todas as mudanças feitas durante a votação.');
+  if (/substitutivo|subemenda substitutiva/.test(t)) return fim('Votação do texto principal, na versão reescrita pelo relator (o deputado responsável por analisar o projeto).');
+  return fim('Votação do texto principal do projeto.');
+}
+
 // --------------------------------------------------------------- telas
 async function telaInicio() {
   const { meta, deps, vots } = D;
@@ -370,14 +392,16 @@ async function telaVotacao(vid) {
     <div class="row"><a class="ib" href="#inicio" aria-label="Voltar">${ICON.back}</a><button class="ib" id="share" aria-label="Copiar link">${ICON.share}</button></div>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${resultado(v)}<span class="sub" style="font-size:12px">${esc(nomeProj(v))} · ${fmtData(v.data)}</span></div>
     <h1 style="font-size:27px;line-height:1.15">${esc(tituloVot(v))}</h1>
-    <div class="sub" style="font-size:13px">${esc(TIPO_TXT[v.tipo])}: ${esc(v.descricao)}</div>
+    <div style="font-size:15px;line-height:1.5;color:#fff;max-width:760px">${esc(explicaVotacao(v))}</div>
+    <details class="sub" style="font-size:12px"><summary style="cursor:pointer;text-decoration:underline">Texto oficial da votação</summary>${esc(v.descricao)}</details>
   </header>
   <div class="body"><div class="cols"><div>
     <div class="card box" style="border:2px solid var(--amar)">
       <div class="row" style="justify-content:flex-start"><div style="width:32px;height:32px;border-radius:10px;background:var(--amar);display:flex;align-items:center;justify-content:center">${ICON.bolt}</div><h2 style="font-size:18px">Em 30 segundos</h2></div>
+      ${r && r.resumo ? '' : '<p class="ptxt" style="font-weight:600">O resumo simples deste projeto ainda está sendo preparado. Por enquanto, este é o texto oficial:</p>'}
       <p class="ptxt">${esc(r && r.resumo ? r.resumo : (proj ? proj.ementa : v.descricao))}</p>
       ${r && r.resumo ? `<span class="ai">${r.revisado ? 'Resumo revisado pela equipe' : (r.leu_texto_completo ? 'Resumo feito por IA a partir do texto completo do projeto, ainda não revisado' : 'Resumo feito por IA a partir da ementa oficial, ainda não revisado')}</span>`
-        : `<span class="ai">Texto oficial (ementa). O resumo em linguagem simples ainda não foi gerado.</span>
+        : `<span class="ai">Texto oficial (ementa) da Câmara</span>
            ${proj && proj.ementaDetalhada ? `<p class="ptxt" style="font-size:14px">${esc(proj.ementaDetalhada)}</p>` : ''}
            ${proj && proj.palavras ? `<div class="kw">${proj.palavras.split(/[,;]/).map((k) => k.trim()).filter(Boolean).slice(0, 10).map((k) => `<span>${esc(k)}</span>`).join('')}</div>` : ''}`}
     </div>
