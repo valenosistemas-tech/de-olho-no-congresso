@@ -48,6 +48,10 @@ Os projetos votados mais recentemente são resumidos primeiro: até 25 resumos e
 
 **Para revisar:** abra o arquivo no GitHub, clique no lápis, corrija o texto e troque `"revisado": false` por `"revisado": true`. O robô nunca sobrescreve um texto revisado, e o site passa a mostrar "Resumo revisado pela equipe". Vale revisar os projetos mais importantes antes de divulgar.
 
+## Busca e apelidos dos projetos
+
+A busca do site procura pelo número (ex.: "PEC 221"), pelo título e resumo, pela ementa, pelas palavras-chave e pelos temas oficiais, e aceita "6x1", "6 x 1" ou "6×1". Muita gente procura um projeto pelo nome que ele tem na imprensa ("fim da escala 6x1"), que não aparece no texto oficial. Para isso existe o arquivo `coletor/apelidos.json`: coloque o nome oficial e os apelidos, por exemplo `"PEC 221/2019": ["fim da escala 6x1", "jornada de 40 horas"]`. A IA também sugere apelidos quando escreve cada resumo novo.
+
 ## Como os números são calculados
 
 - **Temas** são os temas oficiais que a Câmara dá a cada projeto (Saúde, Educação, Segurança Pública...).

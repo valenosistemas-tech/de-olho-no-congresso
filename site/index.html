@@ -143,8 +143,8 @@ details summary{list-style:none}details summary::-webkit-details-marker{display:
   .body{padding:32px clamp(32px,4vw,64px);max-width:1308px}
   .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
   .cols{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:32px;align-items:start}
-  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
   .reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));overflow:visible}
   .toast{bottom:32px}
 }
@@ -247,6 +247,33 @@ function linhaDep(d, direita) {
   return `<a class="li" href="#deputado-${d.id}">${avatar(d, 40)}<div style="flex:1"><div class="n">${esc(d.nome)}</div><div class="meta">${esc(d.partido)} · ${esc(d.uf)}</div></div>${direita}</a>`;
 }
 
+
+// --------------------------------------------------------------- busca
+const PARADAS = new Set('a o as os de da do das dos e em no na nos nas para por com sem um uma que fim sobre lei projeto pl pec'.split(' '));
+function normBusca(t) {
+  return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/(\d)\s*(x|×|por)\s*(\d)/g, '$1x$3')
+    .replace(/n[º°]\s*/g, '').replace(/\.(?=\d{3})/g, '');
+}
+function termos(t) {
+  return normBusca(t).split(/[^a-z0-9/]+/).filter((w) => w.length > 1 && !PARADAS.has(w));
+}
+function buscaProjetos(texto) {
+  const ts = termos(texto);
+  if (!ts.length) {
+    const n = normBusca(texto).replace(/\s+/g, ' ').trim();
+    return n ? Object.values(D.projs).filter((p) => normBusca(p.nome).replace(/\s+/g, ' ').includes(n)) : [];
+  }
+  const out = [];
+  for (const p of Object.values(D.projs)) {
+    if (!p._h) p._h = normBusca([p.nome, (p.nome || '').replace(/\s+/, ''), p.titulo, p.resumo, p.ementa, p.palavras, (p.temas || []).join(' '), (p.apelidos || []).join(' ')].join(' '));
+    let score = 0;
+    for (const w of ts) if (p._h.includes(w)) score += (p.apelidos || []).some((a) => normBusca(a).includes(w)) ? 3 : 1;
+    if (score) out.push([score, p]);
+  }
+  return out.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+}
+
 // --------------------------------------------------------------- telas
 async function telaInicio() {
   const { meta, deps, vots } = D;
@@ -296,11 +323,11 @@ async function telaInicio() {
     const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const tn = norm(t);
     const ds = deps.filter((d) => norm(d.nome).includes(tn)).slice(0, 5);
-    const ps = Object.values(D.projs).filter((p) => norm(p.nome + ' ' + p.titulo + ' ' + p.ementa).includes(tn)).slice(0, 5);
+    const ps = buscaProjetos(t).slice(0, 6);
     const ultimaVot = (pid) => D.vots.find((v) => v.prop === pid && v.tipo === 'principal') || D.vots.find((v) => v.prop === pid);
     res.innerHTML = ds.map((d) => `<a href="#deputado-${d.id}"><b>${esc(d.nome)}</b> · ${esc(d.partido)}-${esc(d.uf)}</a>`).join('') +
       ps.map((p) => { const v = ultimaVot(p.id); return v ? `<a href="#votacao-${esc(v.id)}"><b>${esc(p.nome)}</b> · ${esc(p.titulo || p.ementa).slice(0, 80)}</a>` : ''; }).join('') ||
-      '<a href="#inicio">Nada encontrado.</a>';
+      '<a href="#projetos">Nada encontrado. Lembre que só aparecem projetos que já tiveram votação nominal no Plenário da Câmara.</a>';
     res.hidden = false;
   };
 }
@@ -524,8 +551,8 @@ async function telaProjetos() {
     document.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === tipo));
     $('#fr').innerHTML = [['todos', 'Todos'], ['1', 'Aprovados'], ['0', 'Rejeitados']].map(([id, l]) => `<button data-r="${id}" aria-pressed="${res === id}">${l}</button>`).join('');
     const bn = busca.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-    const l = D.vots.filter((v) => (tipo === 'todas' || v.tipo === 'principal') && (res === 'todos' || String(v.aprovacao) === res) &&
-      (!bn || (nomeProj(v) + ' ' + tituloVot(v) + ' ' + v.descricao).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(bn)));
+    const achados = busca ? new Set(buscaProjetos(busca).map((p) => p.id)) : null;
+    const l = D.vots.filter((v) => (tipo === 'todas' || v.tipo === 'principal') && (res === 'todos' || String(v.aprovacao) === res) && (!achados || achados.has(v.prop) || normBusca(v.descricao).includes(normBusca(busca))));
     $('#lp').innerHTML = l.slice(0, limite).map(cardVotacao).join('') + (l.length > limite ? `<button class="more" id="mais">Mostrar mais (${l.length - limite})</button>` : '') + (l.length ? '' : '<div class="card empty">Nenhuma votação encontrada.</div>');
     const m = $('#mais'); if (m) m.onclick = () => { limite += 20; desenhar(); };
   };

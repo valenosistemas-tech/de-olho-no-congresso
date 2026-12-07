@@ -37,6 +37,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 CACHE = RAIZ / "coletor" / "cache"
 RESUMOS = RAIZ / "coletor" / "resumos"
 SITUACOES = RESUMOS / "situacao"
+# Nomes populares dos projetos, para a busca do site (edite à vontade): {"PEC 221/2019": ["fim da escala 6x1"]}
+APELIDOS = {k: v for k, v in (json.loads((RAIZ / "coletor" / "apelidos.json").read_text("utf-8"))
+                              if (RAIZ / "coletor" / "apelidos.json").exists() else {}).items() if not k.startswith("_")}
 SAIDA = RAIZ / "site" / "dados"
 ID_PLENARIO = 180
 PAUSA = float(os.environ.get("PAUSA", "0.15"))
@@ -128,10 +131,16 @@ def coletar_deputados():
 
 
 def tipo_da_votacao(descricao):
+    """Separa a votação do texto do projeto das votações de requerimentos e de destaques.
+    Cuidado com falsos sinais: "Proposta de Emenda à Constituição" não é emenda de Plenário,
+    e "ressalvados os destaques" aparece na votação do texto principal."""
     t = (descricao or "").lower()
+    t = re.sub(r"ressalvad[oa]s? (os |o |as |a )?destaques?", "", t)
+    t = t.replace("proposta de emenda à constituição", "pec").replace("proposta de emenda a constituição", "pec")
     if "requerimento" in t:
         return "requerimento"
-    if any(p in t for p in ("destaque", "emenda", "dvs", "mantido o texto", "suprimid")):
+    if ("mantido o texto" in t or "destaque" in t or "dvs" in t or "suprimid" in t
+            or re.search(r"\bemendas? (de plenário|n\s*[º°o.])", t)):
         return "destaque"
     return "principal"
 
@@ -301,7 +310,8 @@ Responda APENAS com um JSON neste formato:
   "muda": ["até 4 mudanças práticas, cada uma em uma frase curta"],
   "quem_afeta": "quem é mais afetado, em 1 frase",
   "a_favor": "o principal argumento de quem defende, em 1 ou 2 frases",
-  "contra": "a principal crítica ou preocupação de quem se opõe, em 1 ou 2 frases"}}"""
+  "contra": "a principal crítica ou preocupação de quem se opõe, em 1 ou 2 frases",
+  "apelidos": ["até 4 nomes ou expressões curtas pelas quais as pessoas procurariam este assunto, ex.: 'fim da escala 6x1', 'jornada de trabalho'"]}}"""
 
 
 def gerar_resumo(proj, votacoes_txt):
@@ -325,6 +335,7 @@ def gerar_resumo(proj, votacoes_txt):
                     "contexto": js.get("contexto", ""), "muda": [str(x) for x in js.get("muda", [])][:4],
                     "quem_afeta": js.get("quem_afeta", ""), "a_favor": js.get("a_favor", ""),
                     "contra": js.get("contra", ""), "leu_texto_completo": com_pdf,
+                    "apelidos": [str(x) for x in js.get("apelidos", [])][:4],
                     "revisado": False, "fonte": "ia", "versao": 2}
         except Exception as e:  # um resumo que falha não deve parar a coleta
             log(f"  resumo falhou para {proj['id']} ({'com' if com_pdf else 'sem'} texto completo): {e}")
@@ -737,7 +748,9 @@ def montar_saida(deputados, votacoes, aut=None):
         gravar(SAIDA / "projeto" / f"{pid}.json", saida)
         indice_proj[pid] = {"id": pid, "nome": f"{det['sigla']} {det['numero']}/{det['ano']}",
                             "titulo": (res or {}).get("titulo") or "", "resumo": (res or {}).get("resumo") or "",
-                            "ementa": det["ementa"], "etapa": etapa}
+                            "ementa": det["ementa"], "etapa": etapa, "palavras": det.get("palavras", ""),
+                            "apelidos": APELIDOS.get(f"{det['sigla']} {det['numero']}/{det['ano']}", [])
+                            + (res or {}).get("apelidos", [])}
 
     # Estatísticas de cada deputado.
     saida_deps = []
