@@ -291,11 +291,34 @@ def chamar_claude(conteudo, modelo, max_tokens=1500):
         log(f"  aviso: a API recusou a configuração ({e.read()[:200]!r}); tentando sem ela")
         resp = enviar({"max_tokens": max(max_tokens, 8000)})
     texto = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
-    achado = re.search(r"\{.*\}", texto, re.S)
-    if not achado:
+    inicio = texto.find("{")
+    if inicio < 0:
         raise ValueError(f"resposta sem JSON (stop_reason={resp.get('stop_reason')}, "
                          f"blocos={[b.get('type') for b in resp.get('content', [])]}, texto={texto[:120]!r})")
-    return json.loads(achado.group(0))
+    try:
+        # raw_decode lê só o primeiro objeto JSON e ignora o que vier depois dele
+        return json.JSONDecoder().raw_decode(texto[inicio:])[0]
+    except json.JSONDecodeError:
+        return consertar_json(texto[inicio:])
+
+
+def consertar_json(txt):
+    """Conserta o erro mais comum: aspas duplas dentro de um texto ("fim da "6x1""),
+    trocando-as por aspas simples. Só mexe em aspas que não abrem nem fecham um valor."""
+    saida, dentro = [], False
+    for i, c in enumerate(txt):
+        if c == '"' and (i == 0 or txt[i - 1] != "\\"):
+            if not dentro:
+                dentro = True
+            else:
+                resto = txt[i + 1:].lstrip()
+                if resto[:1] in (",", "}", "]", ":"):
+                    dentro = False
+                else:
+                    saida.append("'")
+                    continue
+        saida.append(c)
+    return json.JSONDecoder().raw_decode("".join(saida))[0]
 
 
 def baixar_pdf(url, limite=3 * 1024 * 1024):
@@ -330,7 +353,7 @@ Ementa detalhada: {ementaDetalhada}
 Palavras-chave: {palavras}
 Votações no Plenário da Câmara: {votacoes}
 
-Responda APENAS com um JSON neste formato:
+Responda APENAS com um JSON válido neste formato. Dentro dos textos, use aspas simples ('assim'), nunca aspas duplas:
 {{"titulo": "título claro do que o projeto faz, até 70 caracteres, sem número de lei",
   "resumo": "o que o projeto faz e para quê, em 2 ou 3 frases simples",
   "contexto": "por que esse assunto está em discussão: como é hoje e qual problema o projeto quer resolver, em 2 ou 3 frases",
