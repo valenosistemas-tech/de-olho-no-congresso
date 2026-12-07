@@ -259,16 +259,43 @@ def etapa_do_projeto(proj):
 
 # ---------------------------------------------------------------- IA (opcional)
 
+def config_modelo(modelo, max_tokens):
+    """Os modelos novos pensam antes de responder, e esse pensamento conta no max_tokens.
+    Para resumos não precisamos disso: desligamos o pensamento prévio e deixamos folga."""
+    if "sonnet-5-5" in modelo:
+        return {"max_tokens": max(max_tokens, 4000), "thinking": {"type": "between_tools"},
+                "output_config": {"effort": "medium"}}
+    if "haiku-5-5" in modelo:
+        return {"max_tokens": max(max_tokens, 2000), "thinking": {"type": "disabled"},
+                "output_config": {"effort": "medium"}}
+    return {"max_tokens": max(max_tokens, 8000)}
+
+
 def chamar_claude(conteudo, modelo, max_tokens=1500):
     chave = os.environ.get("ANTHROPIC_API_KEY")
-    corpo = json.dumps({"model": modelo, "max_tokens": max_tokens,
-                        "messages": [{"role": "user", "content": conteudo}]}).encode()
-    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=corpo, method="POST", headers={
-        "x-api-key": chave, "anthropic-version": "2023-06-01", "content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        resp = json.loads(r.read())
+
+    def enviar(extra):
+        corpo = json.dumps({"model": modelo, **extra,
+                            "messages": [{"role": "user", "content": conteudo}]}).encode()
+        req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=corpo, method="POST", headers={
+            "x-api-key": chave, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=240) as r:
+            return json.loads(r.read())
+
+    try:
+        resp = enviar(config_modelo(modelo, max_tokens))
+    except urllib.error.HTTPError as e:
+        if e.code != 400:
+            raise
+        # Configuração recusada por este modelo: tenta só com bastante espaço de resposta.
+        log(f"  aviso: a API recusou a configuração ({e.read()[:200]!r}); tentando sem ela")
+        resp = enviar({"max_tokens": max(max_tokens, 8000)})
     texto = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
-    return json.loads(re.search(r"\{.*\}", texto, re.S).group(0))
+    achado = re.search(r"\{.*\}", texto, re.S)
+    if not achado:
+        raise ValueError(f"resposta sem JSON (stop_reason={resp.get('stop_reason')}, "
+                         f"blocos={[b.get('type') for b in resp.get('content', [])]}, texto={texto[:120]!r})")
+    return json.loads(achado.group(0))
 
 
 def baixar_pdf(url, limite=3 * 1024 * 1024):
